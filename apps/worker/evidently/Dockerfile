@@ -23,7 +23,10 @@ COPY apps/worker/evidently/requirements.lock /opt/nunmai/requirements.lock
 RUN python -m pip install --no-cache-dir --only-binary=:all: \
         --require-hashes -r /opt/nunmai/requirements.lock \
     && python -m pip check \
-    && python -c "import evidently, numpy, pandas, sklearn; assert evidently.__version__ == '0.7.21'"
+    && python -c "import evidently, numpy, pandas, sklearn; assert evidently.__version__ == '0.7.21'" \
+    && python -m pip uninstall --yes setuptools wheel \
+    && python -m pip uninstall --yes pip \
+    && python -c "import importlib.util as u; assert u.find_spec('pip') is None; assert u.find_spec('setuptools') is None; assert u.find_spec('wheel') is None"
 
 COPY --chown=nunmai:nunmai packages/python/nunmai_adapters/monitoring.py /opt/nunmai/apps/worker/evidently/monitoring_adapter.py
 COPY --chown=nunmai:nunmai apps/worker/evidently/acceptance_fixture.py /opt/nunmai/apps/worker/evidently/acceptance_fixture.py

@@ -13,14 +13,14 @@
   },
   "lock": {
     "resolver": "uv 0.12.5",
-    "package_count": 132,
-    "sha256_hash_count": 2712,
-    "sha256": "92660901eeaa945e9acbaba19d8a2ff740b1480f2fa479b4ff6062a18eb790a1"
+    "package_count": 131,
+    "sha256_hash_count": 2710,
+    "sha256": "bfb12cccd33347fedaf4c73c46f78b5636def4599aa3b48de9f47ad8d80000b0"
   },
   "artifact_sha256": {
-    "requirements.in": "ab9fea4d96e9eaf310af56a62305c47632e6883083dafa497ce57977be47cf70",
-    "requirements.lock": "92660901eeaa945e9acbaba19d8a2ff740b1480f2fa479b4ff6062a18eb790a1",
-    "Dockerfile": "c4d19460aa5be2c9e48512dd2e18378777417886f1ad4349cc69cef0bcb72ddd",
+    "requirements.in": "29170c653f9ef5d78fe92ca094264e4b9195b1b6f8e136245334927cd5ce0108",
+    "requirements.lock": "bfb12cccd33347fedaf4c73c46f78b5636def4599aa3b48de9f47ad8d80000b0",
+    "Dockerfile": "b05f3abcde7bffb55eb90b3d98019f18dc3c045ace8399cf66de3693f295e4c6",
     "Dockerfile.dockerignore": "93798b9d51a985c2cf3c88da32d22b3444feae2c17e33fc864faaa2b65b95b11",
     "acceptance_fixture.py": "e9782485edb823896c0f14b667959aac99db77d3720bf74c2e3adbf8f6162afe",
     "durable_acceptance_fixture.py": "d2e6a52a28aead9fdf46bc2325d725d4bdbdbb17bbe66c95de889591eec3dbf7",

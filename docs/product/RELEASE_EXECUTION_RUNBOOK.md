@@ -129,19 +129,22 @@ run after any source, lock, workflow, or policy change.
 
 ## Current checkpoint
 
-GitHub `main` reached commit `b1d292a976f2214789a3afb0f48ddf343933141a`.
-Its CI run `32946832268` passed the Python and web jobs but failed three worker
-jobs: AutoGluon lacked `libgomp.so.1`; batch and Evidently each reported 36
-Debian HIGH/CRITICAL findings without fixed versions plus fixed-version findings
-for `msgpack 1.1.2` and `setuptools 70.3.0`. The local remediation adds the
-hash-locked patched Python packages to all worker images and links AutoGluon's
-bundled OpenMP runtime; local validators and focused tests pass. It has not yet
-received authoritative Linux CI evidence. The unfixed Debian findings require an
-explicit product/engineering policy decision, while the tracked LGPL/CC-BY
-license reviews and named release-owner assignment remain open. No release
-workflow has run and every runtime manifest remains `eligible: false`.
+GitHub `main` reached commit `84cd1b004140c8b0b94c79356cdd38ecc338fecc`.
+CI run `32948880290` passed Python, web, and AutoGluon. Batch and Evidently built
+and passed network-disabled acceptance, then failed only the vulnerability gate:
+36 Debian HIGH/CRITICAL findings have no fixed version, while four Python
+findings came from build tooling left in the runtime image. Trivy identified the
+old `msgpack`/`setuptools` records from pip's embedded vendored-dependency SBOM;
+the other two came from setuptools' vendored packages. The next local
+remediation removes pip, setuptools, and wheel from every final worker runtime,
+keeps the patched runtime `msgpack`, and passes all validators plus the full
+suite. It still needs authoritative Linux CI. The unfixed Debian findings require
+an explicit product/engineering policy decision; the tracked LGPL/CC-BY reviews
+and named release owner also remain open. No release workflow has run and every
+runtime manifest remains `eligible: false`.
 
 Official operational references:
 
 - <https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow>
 - <https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations>
+- <https://github.com/aquasecurity/trivy/discussions/11031>

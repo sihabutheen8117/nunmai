@@ -37,7 +37,6 @@ EXPECTED_PACKAGE_PINS = {
     "lightgbm": "4.7.0",
     "msgpack": "1.2.1",
     "pydantic": "2.13.4",
-    "setuptools": "78.1.1",
     "xgboost-cpu": "3.3.0",
 }
 REQUIREMENT_PATTERN = re.compile(
@@ -131,7 +130,6 @@ def _validate_direct_inputs() -> None:
         "autogluon.tabular[catboost,lightgbm,xgboost]==1.6.1",
         "msgpack==1.2.1",
         "pydantic==2.13.4",
-        "setuptools==78.1.1",
     }
     if requirements != expected:
         raise WorkerValidationError("requirements.in direct inputs changed")
@@ -146,6 +144,10 @@ def _validate_dockerfile() -> str:
         "--only-binary=:all:",
         "--require-hashes",
         "python -m pip check",
+        "python -m pip uninstall --yes pip",
+        "u.find_spec('pip') is None",
+        "u.find_spec('setuptools') is None",
+        "u.find_spec('wheel') is None",
         "scikit_learn.libs",
         "/usr/local/lib/libgomp.so.1",
         "LD_LIBRARY_PATH=/usr/local/lib",

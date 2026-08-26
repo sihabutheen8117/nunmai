@@ -36,7 +36,6 @@ EXPECTED_PACKAGE_PINS = {
     "pydantic": "2.13.4",
     "scikit-learn": "1.9.0",
     "scipy": "1.18.1",
-    "setuptools": "78.1.1",
 }
 REQUIREMENT_PATTERN = re.compile(
     r"^(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)==(?P<version>[^\s;]+)(?P<options>.*)$"
@@ -118,7 +117,6 @@ def _validate_direct_inputs() -> None:
         "numpy==2.5.1",
         "pandas==3.0.5",
         "pydantic==2.13.4",
-        "setuptools==78.1.1",
     }
     if requirements != expected:
         raise WorkerValidationError("requirements.in direct inputs changed")
@@ -133,6 +131,10 @@ def _validate_dockerfile() -> str:
         "--only-binary=:all:",
         "--require-hashes",
         "python -m pip check",
+        "python -m pip uninstall --yes pip",
+        "u.find_spec('pip') is None",
+        "u.find_spec('setuptools') is None",
+        "u.find_spec('wheel') is None",
         "evidently.__version__ == '0.7.21'",
         "USER 10001:10001",
         "PYTHONHASHSEED=0",

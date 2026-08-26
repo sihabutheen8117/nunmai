@@ -25,7 +25,10 @@ COPY apps/worker/dagster_batch/requirements.lock /opt/nunmai/requirements.lock
 RUN python -m pip install --no-cache-dir --only-binary=:all: \
         --require-hashes -r /opt/nunmai/requirements.lock \
     && python -m pip check \
-    && python -c "import importlib.metadata as m; import autogluon.tabular, bentoml, dagster, psycopg, pyarrow; assert m.version('autogluon.tabular') == '1.6.1'; assert m.version('bentoml') == '1.4.39'; assert m.version('dagster') == '1.13.15'; assert m.version('psycopg') == '3.3.4'"
+    && python -c "import importlib.metadata as m; import autogluon.tabular, bentoml, dagster, psycopg, pyarrow; assert m.version('autogluon.tabular') == '1.6.1'; assert m.version('bentoml') == '1.4.39'; assert m.version('dagster') == '1.13.15'; assert m.version('psycopg') == '3.3.4'" \
+    && python -m pip uninstall --yes setuptools wheel \
+    && python -m pip uninstall --yes pip \
+    && python -c "import importlib.util as u; assert u.find_spec('pip') is None; assert u.find_spec('setuptools') is None; assert u.find_spec('wheel') is None"
 
 RUN ln -s /usr/local/lib/python3.13/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0 /usr/local/lib/libgomp.so.1 \
     && LD_LIBRARY_PATH=/usr/local/lib python -c "import lightgbm; assert lightgbm.__version__ == '4.7.0'"
