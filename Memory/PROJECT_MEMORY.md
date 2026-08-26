@@ -669,3 +669,9 @@ Add a separate candidate-acceptance boundary for a retrained challenger that pas
 - Pushed `2e90b7e91befbf1f5d4bef7d2bf890414e2ed6c8`. CI run `32950082804` passes Python, web, AutoGluon, and both remaining workers' image build plus network-disabled acceptance paths.
 - Batch and Evidently fail only the unchanged Trivy OS gate: each has 36 Debian findings (31 HIGH, 5 CRITICAL) without fixed versions and zero Python findings after pip/setuptools/wheel removal. No ignore rule, tag, image publication, or eligibility change was made.
 - Next: name the release owner and record explicit unfixed-CVE and five pending license decisions before dispatching any of the four release workflows.
+
+### 2026-08-26 - Release gate decision packet and base-image comparison prepared
+
+- Added a named-owner security/legal decision packet and normalized base-image comparison. Trivy 0.70.0 with `ignore-unfixed=false` finds 16 unfixed occurrences after remediable findings are removed from official Python/Trixie; Google distroless removes critical findings but still has 16 unfixed HIGH occurrences and changes the interpreter to Python 3.13.5.
+- Scoped the five license-review groups to 17 locked entries and distinguished Python worker/package inputs from npm/web-lock decisions without treating scope as approval. No exception, workflow dispatch, image publication, or eligibility change was made.
+- Verification: comparison JSON parses with consistent counts; four release validators, the deterministic 123-dependency supply-chain check, and 11 focused worker/release tests pass. Next: a named release owner, security path, and legal decisions must be recorded before dispatch.

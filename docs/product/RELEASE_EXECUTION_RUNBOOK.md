@@ -1,7 +1,7 @@
 # Worker and BentoML Packager Release Execution Runbook
 
-Status: authoritative GitHub source published; first CI remediation in progress;
-release dispatch blocked by CI, legal/security review, and named-owner gates
+Status: code-remediable CI failures closed; release dispatch blocked by the
+unfixed-CVE decision, legal review, and named-owner gates
 
 ## Scope and authority
 
@@ -41,8 +41,11 @@ Do not dispatch until all of these are true:
 The authoritative public repository is `sihabutheen8117/nunmai`, its default
 branch is `main`, and authenticated Git SSH plus REST access are available. The
 GitHub CLI and a connected browser are absent. A named release owner is not yet
-recorded, the global license report remains `release_ready=false`, and the first
-authoritative CI run failed, so dispatch remains prohibited.
+recorded, the global license report remains `release_ready=false`, and the
+current worker images do not pass the unchanged vulnerability gate, so dispatch
+remains prohibited. Use the
+[release gate decision packet](RELEASE_GATE_DECISION_PACKET.md) to record the
+required security, legal, scope, and dispatch decisions.
 
 ## Local preflight
 

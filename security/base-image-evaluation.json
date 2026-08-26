@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "evaluated_at": "2026-08-26T14:35:15+05:30",
+  "status": "informational_not_release_evidence",
+  "release_gate_changed": false,
+  "scanner": {
+    "name": "Trivy",
+    "version": "0.70.0",
+    "database_updated_at": "2026-08-26T07:03:22.527318236Z",
+    "severity": [
+      "HIGH",
+      "CRITICAL"
+    ],
+    "ignore_unfixed": false
+  },
+  "current_candidate": {
+    "source_commit": "2e90b7e91befbf1f5d4bef7d2bf890414e2ed6c8",
+    "ci_run": "https://github.com/sihabutheen8117/nunmai/actions/runs/32950082804",
+    "base_image": "python:3.13.15-slim-bookworm@sha256:0f16c5d35fe6464ee471792ab3bb9116f911b65b3fbf10120c98d2bdc6332f48",
+    "runtime_python": "3.13.15",
+    "observed_in": [
+      "batch-scoring-worker",
+      "evidently-worker"
+    ],
+    "result": {
+      "os_occurrences": 36,
+      "high": 31,
+      "critical": 5,
+      "language_occurrences": 0,
+      "fixed_version_available": 0,
+      "unfixed": 36,
+      "policy_passed": false
+    }
+  },
+  "engineering_comparisons": [
+    {
+      "candidate": "official-python-slim-trixie",
+      "image": "python:3.13.15-slim-trixie@sha256:7e3a6aca9d74f93cca21a91d86a8dad8c34749afd5b4a98ee481c9c47b9f5ed4",
+      "image_id": "sha256:fd0662060d1fc5f1a0418aed793e8fc9f74f82d14313ba43e4f28da86703c1ef",
+      "runtime_python": "3.13.15",
+      "result": {
+        "os_occurrences": 19,
+        "language_occurrences": 2,
+        "high": 18,
+        "critical": 3,
+        "fixed_version_available": 5,
+        "unfixed": 16,
+        "policy_passed": false
+      },
+      "assessment": "Removing runtime build tools and applying available OS fixes should clear the five fixed-version findings, but 16 unfixed findings, including three critical findings, remain. This is an engineering inference, not release evidence."
+    },
+    {
+      "candidate": "google-distroless-python3-debian13",
+      "image": "gcr.io/distroless/python3-debian13@sha256:b742b1b8983a56efa08777a00f80305bd85ddc1a8d30bc80104d29343d7876a2",
+      "image_id": "sha256:79799a30d82294ed45106bfe574a0a572b023ae18d3c434735476a746b752ec1",
+      "runtime_python": "3.13.5",
+      "result": {
+        "os_occurrences": 17,
+        "language_occurrences": 0,
+        "high": 17,
+        "critical": 0,
+        "fixed_version_available": 1,
+        "unfixed": 16,
+        "policy_passed": false,
+        "unique_vulnerability_ids": [
+          "CVE-2025-69720",
+          "CVE-2026-11822",
+          "CVE-2026-11824",
+          "CVE-2026-11940",
+          "CVE-2026-14456",
+          "CVE-2026-15308",
+          "CVE-2026-7210"
+        ]
+      },
+      "assessment": "This removes all critical findings but does not pass the current zero-HIGH/CRITICAL gate. It also changes the exact interpreter patch version and requires a shell-free multi-stage runtime migration plus renewed acceptance evidence."
+    },
+    {
+      "candidate": "chainguard-python-3.13",
+      "status": "not_scanned_access_required",
+      "runtime_python": "3.13.15",
+      "assessment": "The vendor catalog lists versioned 3.13 images as access-controlled. Adopting this provider requires procurement, license, provenance, and architecture approval before a technical spike."
+    }
+  ]
+}

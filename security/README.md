@@ -33,6 +33,11 @@ The npm lock contains optional artifacts for several platforms. They remain in t
 inventory because a lock-level SBOM should not pretend they do not exist; the later
 image SBOM must record only what the concrete built image actually contains.
 
+The current worker-CVE and license decision boundary, alternative-base evidence,
+and required named-owner fields are summarized in
+[`docs/product/RELEASE_GATE_DECISION_PACKET.md`](../docs/product/RELEASE_GATE_DECISION_PACKET.md).
+That packet does not approve an exception or change release eligibility.
+
 ## Artifact scope and limitations
 
 - `generated/dependency-inventory.json` is the normalized lock inventory.
