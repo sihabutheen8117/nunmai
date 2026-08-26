@@ -645,3 +645,9 @@ Add a separate candidate-acceptance boundary for a retrained challenger that pas
 - Added `docs/product/RELEASE_EXECUTION_RUNBOOK.md` with dispatch prerequisites, evidence review, named-owner decision fields, and the rule that successful workflows cannot change release eligibility without separate approval; linked the worker/package documentation.
 - Verification: all four validators and YAML parses pass, 11 focused worker/release tests pass, the 123-dependency supply-chain check remains correctly `release_ready=false`, and the full suite reports 215 passed plus four opt-in skips out of 219 collected. No image was published and every worker remains `eligible: false`.
 - Blocker and next step: this checkout has no commit, tracked files, remote, GitHub CLI/token, connected browser, or named release owner. Publish the reviewed source to the authoritative GitHub default branch, connect authenticated write access, and assign the owner before dispatching and reviewing the four workflows.
+
+### 2026-08-26 - Authoritative GitHub repository created; source push pending
+
+- Verified clean local `main` at commit `e6a3dd9c530e4235ee8ebd993705117a9af5422b` with 349 tracked files and origin `git@github.com:sihabutheen8117/nunmai.git`; the committed release hardening is present.
+- GitHub's public API confirms `sihabutheen8117/nunmai` exists, is public, and names `main` as its default branch, but repeated checks return no `main` ref and repository size remains zero.
+- This shell's SSH authentication is rejected and no GitHub CLI/token or connected browser is available. Complete the source push, provide authenticated write access, and name the release owner before creating or pushing release tags; eligibility remains unchanged.
