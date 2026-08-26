@@ -39,13 +39,13 @@ The 2026-08-26 backend/release/retention checkpoint passes:
 - Python compilation, topology, data-safety, benchmark, supply-chain, all three worker integrity gates, and the BentoML packager release validator;
 - both TypeScript checks and the optimized Next.js 16.3.2 build.
 
-The reachable seven-service Compose stack passes all four opt-in integrations live, including comparison-to-package tenant/RLS evidence and guarded orphan deletion. All four release workflows parse and pass local fail-closed validation. Local `main` is clean at commit `e6a3dd9c530e4235ee8ebd993705117a9af5422b` with origin `git@github.com:sihabutheen8117/nunmai.git`; the public repository exists with default branch `main` but is still empty and returns no branch ref. This shell has no accepted GitHub SSH key, CLI/token, connected browser, or named release owner, so external execution remains blocked. Visual and accessibility inspection remains deferred to the final phase.
+The seven-service Compose stack passes all four opt-in integrations live. GitHub `main` is published at `b1d292a976f2214789a3afb0f48ddf343933141a`; authenticated Git SSH and REST access work. Its first CI passed Python/web but failed AutoGluon on missing `libgomp.so.1` and batch/Evidently on 36 unfixed Debian plus two fixable Python HIGH/CRITICAL findings. The local remediation links the bundled OpenMP runtime and hash-pins patched `msgpack`/`setuptools`; all validators and the full suite pass locally, but the changes await commit/push and authoritative Linux CI. Unfixed-CVE policy, five tracked license reviews, and a named release owner remain unresolved; GitHub CLI/browser are absent. No release workflow has run and eligibility remains false. Visual/accessibility inspection remains final-phase work.
 
 Retention is closed through checksum-current migrations 0020/0021, forced RLS, guarded live deletion, regenerated contracts, refreshed worker fingerprints, full regression, and product documentation. It is orphan cleanup, not legal retention or production scheduling.
 
 ## Next work, in priority order
 
-1. Complete the push of local commit `e6a3dd9` to the authoritative GitHub `main`, connect authenticated write access, assign a named release owner, then dispatch and review all four release workflows without changing eligibility before approval.
+1. Commit/push the worker CI remediation, review the authoritative rerun, decide the unfixed-CVE and license gates with named owners, then dispatch/review all four release workflows without changing eligibility before approval.
 2. Continue champion/promotion policy, deployment/canary/rollback, production identity/OPA, staging evidence, and serving SLO validation.
 3. Complete the guided customer journey and perform browser QA only in the final phase.
 

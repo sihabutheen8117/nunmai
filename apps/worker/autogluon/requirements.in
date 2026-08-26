@@ -1,3 +1,6 @@
 # Direct runtime inputs for the isolated governed candidate worker.
 autogluon.tabular[catboost,lightgbm,xgboost]==1.6.1
+# Explicit security pins replace vulnerable packages inherited from the Python base image.
+msgpack==1.2.1
 pydantic==2.13.4
+setuptools==78.1.1

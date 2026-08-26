@@ -11,14 +11,14 @@
   },
   "lock": {
     "resolver": "uv 0.12.5",
-    "package_count": 47,
-    "sha256_hash_count": 1121,
+    "package_count": 49,
+    "sha256_hash_count": 1189,
     "compile_command": "uv pip compile apps/worker/autogluon/requirements.in --python-platform x86_64-unknown-linux-gnu --python-version 3.13 --only-binary :all: --generate-hashes --no-annotate --output-file apps/worker/autogluon/requirements.lock"
   },
   "artifact_sha256": {
-    "requirements.in": "0cb0ddceb921f43dbc9f6998d33505ad4929862250853624e9caf8560c03eb4a",
-    "requirements.lock": "9f68c9874e09a040f962ca1de6ed0018d66f8c72499a4a0858aa610e9499dbc8",
-    "Dockerfile": "f1fe12ac0242510e742ce3c3e59d74627a5adf720f9d13c06423723c9e61e6b1",
+    "requirements.in": "5351cca6a9f50e48b90df6df1d9bba55d565ffcb47f9867c30c44cabcd020baf",
+    "requirements.lock": "5d92cedb32a8e55788ebfdc7cd090b2c74105a95433f862bb3616e399024a777",
+    "Dockerfile": "8a004fab3b5f5f579d370e9b8452e95cdb3ad3bb7d8e35be96374085a57b76c7",
     "Dockerfile.dockerignore": "73349ff797fd81537befc430123813e8bbcd45ef33d6885746f0b5d6e392e668",
     "acceptance_fixture.py": "a5b449bca14836abb844fb6d0e11057c41e78e4b8340ffea3f5c801434fb022a",
     "packages/python/nunmai_adapters": "d029b615e178fe7ed1b2507c20e62d7abc10ea3d2988d5db6553206995a9e27d",

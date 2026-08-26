@@ -29,12 +29,14 @@ EXPECTED_BASE_IMAGE = (
 )
 EXPECTED_PACKAGE_PINS = {
     "evidently": "0.7.21",
+    "msgpack": "1.2.1",
     "numpy": "2.5.1",
     "pandas": "3.0.5",
     "pyarrow": "25.0.1",
     "pydantic": "2.13.4",
     "scikit-learn": "1.9.0",
     "scipy": "1.18.1",
+    "setuptools": "78.1.1",
 }
 REQUIREMENT_PATTERN = re.compile(
     r"^(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)==(?P<version>[^\s;]+)(?P<options>.*)$"
@@ -112,9 +114,11 @@ def _validate_direct_inputs() -> None:
     }
     expected = {
         "evidently==0.7.21",
+        "msgpack==1.2.1",
         "numpy==2.5.1",
         "pandas==3.0.5",
         "pydantic==2.13.4",
+        "setuptools==78.1.1",
     }
     if requirements != expected:
         raise WorkerValidationError("requirements.in direct inputs changed")

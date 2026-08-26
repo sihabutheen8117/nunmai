@@ -15,8 +15,8 @@ from scripts.validate_autogluon_worker import (
 def test_autogluon_worker_boundary_is_reproducible() -> None:
     summary = validate_worker()
 
-    assert summary.package_count == 47
-    assert summary.hash_count == 1121
+    assert summary.package_count == 49
+    assert summary.hash_count == 1189
     assert summary.base_image == EXPECTED_BASE_IMAGE
     assert len(summary.lock_sha256) == 64
 

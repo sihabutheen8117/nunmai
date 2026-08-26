@@ -651,3 +651,9 @@ Add a separate candidate-acceptance boundary for a retrained challenger that pas
 - Verified clean local `main` at commit `e6a3dd9c530e4235ee8ebd993705117a9af5422b` with 349 tracked files and origin `git@github.com:sihabutheen8117/nunmai.git`; the committed release hardening is present.
 - GitHub's public API confirms `sihabutheen8117/nunmai` exists, is public, and names `main` as its default branch, but repeated checks return no `main` ref and repository size remains zero.
 - This shell's SSH authentication is rejected and no GitHub CLI/token or connected browser is available. Complete the source push, provide authenticated write access, and name the release owner before creating or pushing release tags; eligibility remains unchanged.
+
+### 2026-08-26 - First authoritative CI diagnosed; fixable worker failures remediated locally
+
+- Verified public `main` at `b1d292a976f2214789a3afb0f48ddf343933141a` and authenticated Git SSH/REST access. CI run `32946832268` passed Python/web; AutoGluon failed because `libgomp.so.1` was unavailable, while batch/Evidently failed on 36 unfixed Debian and two fixable Python HIGH/CRITICAL findings.
+- Linked AutoGluon's hash-installed scikit-learn OpenMP runtime and added hash-locked `msgpack==1.2.1`/`setuptools==78.1.1` security pins to all three worker images; refreshed validators, manifests, tests, and the release runbook. Eligibility remains false.
+- Verification: all four release validators, the 123-dependency supply-chain integrity check, 11 focused worker/release tests, and the full 219-test suite pass locally with four expected integration skips. Next: commit/push, review Linux CI, then obtain explicit unfixed-CVE/license decisions and a named release owner before dispatch.

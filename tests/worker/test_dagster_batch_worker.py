@@ -33,8 +33,8 @@ def test_dagster_batch_code_location_uses_opaque_command_and_durable_coordinator
 def test_batch_scoring_worker_boundary_is_reproducible() -> None:
     summary = validate_worker()
 
-    assert summary.package_count == 130
-    assert summary.hash_count == 2644
+    assert summary.package_count == 132
+    assert summary.hash_count == 2712
     assert summary.base_image == EXPECTED_BASE_IMAGE
     assert len(summary.lock_sha256) == 64
 

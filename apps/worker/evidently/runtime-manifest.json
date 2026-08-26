@@ -11,13 +11,13 @@
   },
   "lock": {
     "resolver": "uv 0.12.5",
-    "package_count": 75,
-    "sha256_hash_count": 1630,
+    "package_count": 77,
+    "sha256_hash_count": 1698,
     "compile_command": "uv --cache-dir .uv-cache pip compile apps/worker/evidently/requirements.in --python-platform x86_64-unknown-linux-gnu --python-version 3.13 --only-binary :all: --generate-hashes --no-annotate --output-file apps/worker/evidently/requirements.lock"
   },
   "artifact_sha256": {
-    "requirements.in": "b6fbd8a7f18d5021def6cfc735b99949e11dc8e7aaee93cb9f37c8d545a851fb",
-    "requirements.lock": "e37f7d76837339508c849df0db11a22cec06874c7301e8d536dbd1a67f7b214e",
+    "requirements.in": "6b31240d69f9ece2df34b1a78e867a71a5db045ba052e7a84bd384433d105db2",
+    "requirements.lock": "3b5b1e67b76121140c3ddd07034c7087650fd65d9350f5ac804114c8666f4fbf",
     "Dockerfile": "488f3f46eeff9675c16aa7f992944944f4283758764da06733a25033418d4b04",
     "Dockerfile.dockerignore": "d414d6cf3b5744a672a37beedb2f2c58873ec74fdb08b17bcf46c30b62571739",
     "acceptance_fixture.py": "f140041eedf3087b90760bf566f6d3a3ff2b9a8b83ba397fa0dae5960c67b24a",

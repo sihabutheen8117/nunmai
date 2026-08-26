@@ -1,7 +1,7 @@
 # Worker and BentoML Packager Release Execution Runbook
 
-Status: local preflight complete; external GitHub execution blocked pending an
-authoritative repository, authenticated write access, and a named release owner
+Status: authoritative GitHub source published; first CI remediation in progress;
+release dispatch blocked by CI, legal/security review, and named-owner gates
 
 ## Scope and authority
 
@@ -38,8 +38,11 @@ Do not dispatch until all of these are true:
 6. The selected source revision has passed the full repository regression and has
    no unreviewed source changes.
 
-The current local checkout does not satisfy items 1-4: it has no commit, tracked
-files, remote, GitHub CLI/token, connected browser, or named release owner.
+The authoritative public repository is `sihabutheen8117/nunmai`, its default
+branch is `main`, and authenticated Git SSH plus REST access are available. The
+GitHub CLI and a connected browser are absent. A named release owner is not yet
+recorded, the global license report remains `release_ready=false`, and the first
+authoritative CI run failed, so dispatch remains prohibited.
 
 ## Local preflight
 
@@ -126,14 +129,19 @@ run after any source, lock, workflow, or policy change.
 
 ## Current checkpoint
 
-Local preflight validates all four release definitions, parses all four workflow
-files, passes 11 focused worker/release tests, and validates the 123-dependency
-source-lock evidence with `release_ready=false`. GitHub dispatch and owner review
-have not run because this checkout has no Git repository history or external
-repository/authentication binding and no named release owner is recorded.
+GitHub `main` reached commit `b1d292a976f2214789a3afb0f48ddf343933141a`.
+Its CI run `32946832268` passed the Python and web jobs but failed three worker
+jobs: AutoGluon lacked `libgomp.so.1`; batch and Evidently each reported 36
+Debian HIGH/CRITICAL findings without fixed versions plus fixed-version findings
+for `msgpack 1.1.2` and `setuptools 70.3.0`. The local remediation adds the
+hash-locked patched Python packages to all worker images and links AutoGluon's
+bundled OpenMP runtime; local validators and focused tests pass. It has not yet
+received authoritative Linux CI evidence. The unfixed Debian findings require an
+explicit product/engineering policy decision, while the tracked LGPL/CC-BY
+license reviews and named release-owner assignment remain open. No release
+workflow has run and every runtime manifest remains `eligible: false`.
 
 Official operational references:
 
 - <https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow>
 - <https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations>
-

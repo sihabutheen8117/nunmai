@@ -23,8 +23,12 @@ COPY apps/worker/autogluon/requirements.lock /opt/nunmai/requirements.lock
 
 RUN python -m pip install --no-cache-dir --only-binary=:all: \
         --require-hashes -r /opt/nunmai/requirements.lock \
-    && python -m pip check \
-    && python -c "import autogluon.tabular, catboost, lightgbm, xgboost"
+    && python -m pip check
+
+RUN ln -s /usr/local/lib/python3.13/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0 /usr/local/lib/libgomp.so.1 \
+    && LD_LIBRARY_PATH=/usr/local/lib python -c "import autogluon.tabular, catboost, lightgbm, xgboost"
+
+ENV LD_LIBRARY_PATH=/usr/local/lib
 
 COPY --chown=nunmai:nunmai packages/python/nunmai_contracts /opt/nunmai/packages/python/nunmai_contracts
 COPY --chown=nunmai:nunmai packages/python/nunmai_adapters /opt/nunmai/packages/python/nunmai_adapters

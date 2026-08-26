@@ -12,7 +12,7 @@ from scripts.validate_bentoml_packager_release import (
 def test_bentoml_cli_packager_release_path_is_fail_closed() -> None:
     summary = validate_packager_release()
 
-    assert summary.package_count == 130
+    assert summary.package_count == 132
     assert len(summary.lock_sha256) == 64
     assert len(summary.workflow_sha256) == 64
 

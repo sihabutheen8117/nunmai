@@ -38,10 +38,12 @@ EXPECTED_PACKAGE_PINS = {
     "dagster": "1.13.15",
     "dagster-postgres": "0.29.15",
     "lightgbm": "4.7.0",
+    "msgpack": "1.2.1",
     "psycopg": "3.3.4",
     "psycopg-binary": "3.3.4",
     "pyarrow": "24.0.0",
     "pydantic": "2.13.4",
+    "setuptools": "78.1.1",
     "xgboost-cpu": "3.3.0",
 }
 REQUIREMENT_PATTERN = re.compile(
@@ -134,8 +136,10 @@ def _validate_direct_inputs() -> None:
         "bentoml==1.4.39",
         "dagster==1.13.15",
         "dagster-postgres==0.29.15",
+        "msgpack==1.2.1",
         "psycopg[binary]==3.3.4",
         "pydantic==2.13.4",
+        "setuptools==78.1.1",
     }
     if requirements != expected:
         raise WorkerValidationError("requirements.in direct inputs changed")

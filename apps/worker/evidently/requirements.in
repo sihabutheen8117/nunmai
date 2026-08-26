@@ -1,5 +1,8 @@
 # Direct runtime inputs for the isolated delayed-label monitoring worker.
 evidently==0.7.21
+# Explicit security pins replace vulnerable packages inherited from the Python base image.
+msgpack==1.2.1
 numpy==2.5.1
 pandas==3.0.5
 pydantic==2.13.4
+setuptools==78.1.1

@@ -15,8 +15,8 @@ from scripts.validate_evidently_worker import (
 def test_evidently_worker_boundary_is_reproducible() -> None:
     summary = validate_worker()
 
-    assert summary.package_count == 75
-    assert summary.hash_count == 1630
+    assert summary.package_count == 77
+    assert summary.hash_count == 1698
     assert summary.base_image == EXPECTED_BASE_IMAGE
     assert len(summary.lock_sha256) == 64
 
