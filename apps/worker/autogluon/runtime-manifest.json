@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "engine": {
+    "distribution": "autogluon.tabular",
+    "version": "1.6.1"
+  },
+  "target": {
+    "container_platform": "linux/amd64",
+    "python_version": "3.13.15",
+    "base_image": "python:3.13.15-slim-bookworm@sha256:0f16c5d35fe6464ee471792ab3bb9116f911b65b3fbf10120c98d2bdc6332f48"
+  },
+  "lock": {
+    "resolver": "uv 0.12.5",
+    "package_count": 47,
+    "sha256_hash_count": 1121,
+    "compile_command": "uv pip compile apps/worker/autogluon/requirements.in --python-platform x86_64-unknown-linux-gnu --python-version 3.13 --only-binary :all: --generate-hashes --no-annotate --output-file apps/worker/autogluon/requirements.lock"
+  },
+  "artifact_sha256": {
+    "requirements.in": "0cb0ddceb921f43dbc9f6998d33505ad4929862250853624e9caf8560c03eb4a",
+    "requirements.lock": "9f68c9874e09a040f962ca1de6ed0018d66f8c72499a4a0858aa610e9499dbc8",
+    "Dockerfile": "f1fe12ac0242510e742ce3c3e59d74627a5adf720f9d13c06423723c9e61e6b1",
+    "Dockerfile.dockerignore": "73349ff797fd81537befc430123813e8bbcd45ef33d6885746f0b5d6e392e668",
+    "acceptance_fixture.py": "a5b449bca14836abb844fb6d0e11057c41e78e4b8340ffea3f5c801434fb022a",
+    "packages/python/nunmai_adapters": "d029b615e178fe7ed1b2507c20e62d7abc10ea3d2988d5db6553206995a9e27d",
+    "packages/python/nunmai_contracts": "af6591f5b6fbb8911cd2c9a912f236513e372a1ce0c2b26f3ff999031316b8f9"
+  },
+  "acceptance": {
+    "model_types_installed": [
+      "GBM",
+      "CAT",
+      "XGB"
+    ],
+    "live_fixture_model_types": [
+      "GBM"
+    ],
+    "network_during_execution": "disabled",
+    "cpu_limit": 2,
+    "memory_limit_gb": 4,
+    "time_limit_seconds": 120,
+    "development_evidence": {
+      "verified_at": "2026-08-24",
+      "platform": "Windows AMD64",
+      "python_version": "3.12.9",
+      "engine_version": "1.6.1",
+      "passed": true,
+      "trained_model_count": 2,
+      "selected_model_name": "WeightedEnsemble_L2",
+      "feature_importance_count": 3,
+      "validation_row_count": 32,
+      "deployment_bundle_bytes": 31112,
+      "deployment_bundle_sha256": "b9a5ca093d6fa1f5c2952d828a98bbda568c74a9f841b05de1be1957481df3b1"
+    }
+  },
+  "release_gate": {
+    "eligible": false,
+    "open_requirements": [
+      "successful Linux container build and live acceptance run",
+      "generated SBOM and dependency-license approval",
+      "container vulnerability policy pass",
+      "signed image provenance and immutable registry digest"
+    ]
+  }
+}

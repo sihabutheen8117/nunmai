@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Operations fields for explicitly opening independent candidate review.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "actor_roles": {
+      "items": {
+        "$ref": "#/$defs/ActorRole"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Actor Roles",
+      "type": "array"
+    },
+    "rationale": {
+      "maxLength": 1000,
+      "minLength": 12,
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "actor_roles",
+    "rationale"
+  ],
+  "title": "RetrainedChallengerNominationRequest",
+  "type": "object"
+}

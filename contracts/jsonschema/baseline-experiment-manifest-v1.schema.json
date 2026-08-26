@@ -1,0 +1,443 @@
+{
+  "$defs": {
+    "BinaryClassificationMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "partition": {
+          "$ref": "#/$defs/PreparedPartitionKind"
+        },
+        "row_count": {
+          "exclusiveMinimum": 0,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "positive_count": {
+          "exclusiveMinimum": 0,
+          "title": "Positive Count",
+          "type": "integer"
+        },
+        "negative_count": {
+          "exclusiveMinimum": 0,
+          "title": "Negative Count",
+          "type": "integer"
+        },
+        "threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "roc_auc": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Roc Auc",
+          "type": "number"
+        },
+        "pr_auc": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Pr Auc",
+          "type": "number"
+        },
+        "brier_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Brier Score",
+          "type": "number"
+        },
+        "log_loss": {
+          "minimum": 0,
+          "title": "Log Loss",
+          "type": "number"
+        },
+        "accuracy": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Accuracy",
+          "type": "number"
+        },
+        "true_positive": {
+          "minimum": 0,
+          "title": "True Positive",
+          "type": "integer"
+        },
+        "false_positive": {
+          "minimum": 0,
+          "title": "False Positive",
+          "type": "integer"
+        },
+        "true_negative": {
+          "minimum": 0,
+          "title": "True Negative",
+          "type": "integer"
+        },
+        "false_negative": {
+          "minimum": 0,
+          "title": "False Negative",
+          "type": "integer"
+        },
+        "business_cost": {
+          "minimum": 0,
+          "title": "Business Cost",
+          "type": "number"
+        }
+      },
+      "required": [
+        "partition",
+        "row_count",
+        "positive_count",
+        "negative_count",
+        "threshold",
+        "roc_auc",
+        "pr_auc",
+        "brier_score",
+        "log_loss",
+        "accuracy",
+        "true_positive",
+        "false_positive",
+        "true_negative",
+        "false_negative",
+        "business_cost"
+      ],
+      "title": "BinaryClassificationMetrics",
+      "type": "object"
+    },
+    "ExperimentTrackingBackend": {
+      "enum": [
+        "local_evidence",
+        "mlflow_rest"
+      ],
+      "title": "ExperimentTrackingBackend",
+      "type": "string"
+    },
+    "LogisticHyperparameters": {
+      "additionalProperties": false,
+      "properties": {
+        "optimizer": {
+          "const": "adam",
+          "default": "adam",
+          "title": "Optimizer",
+          "type": "string"
+        },
+        "learning_rate": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Learning Rate",
+          "type": "number"
+        },
+        "l2_regularization": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "L2 Regularization",
+          "type": "number"
+        },
+        "batch_size": {
+          "exclusiveMinimum": 0,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "max_epochs": {
+          "exclusiveMinimum": 0,
+          "maximum": 10000,
+          "title": "Max Epochs",
+          "type": "integer"
+        },
+        "tolerance": {
+          "exclusiveMinimum": 0,
+          "title": "Tolerance",
+          "type": "number"
+        },
+        "random_seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Random Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "learning_rate",
+        "l2_regularization",
+        "batch_size",
+        "max_epochs",
+        "tolerance",
+        "random_seed"
+      ],
+      "title": "LogisticHyperparameters",
+      "type": "object"
+    },
+    "PreparedArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "enum": [
+            "application/vnd.apache.parquet",
+            "application/json"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "media_type",
+        "byte_size",
+        "sha256"
+      ],
+      "title": "PreparedArtifact",
+      "type": "object"
+    },
+    "PreparedPartitionKind": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "title": "PreparedPartitionKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "experiment_id": {
+      "pattern": "^exp_[0-9a-f-]{36}$",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "training_run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Training Run Id",
+      "type": "string"
+    },
+    "model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Model Version Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "plan_id": {
+      "pattern": "^pln_[0-9a-f-]{36}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "preparation_run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Preparation Run Id",
+      "type": "string"
+    },
+    "prepared_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prepared Manifest Sha256",
+      "type": "string"
+    },
+    "plan_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Sha256",
+      "type": "string"
+    },
+    "partition_sha256s": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/PreparedPartitionKind"
+      },
+      "title": "Partition Sha256S",
+      "type": "object"
+    },
+    "algorithm": {
+      "const": "logistic",
+      "default": "logistic",
+      "title": "Algorithm",
+      "type": "string"
+    },
+    "trainer_version": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Trainer Version",
+      "type": "string"
+    },
+    "hyperparameters": {
+      "$ref": "#/$defs/LogisticHyperparameters"
+    },
+    "converged": {
+      "title": "Converged",
+      "type": "boolean"
+    },
+    "completed_epochs": {
+      "exclusiveMinimum": 0,
+      "title": "Completed Epochs",
+      "type": "integer"
+    },
+    "final_training_loss": {
+      "minimum": 0,
+      "title": "Final Training Loss",
+      "type": "number"
+    },
+    "selected_threshold": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Selected Threshold",
+      "type": "number"
+    },
+    "threshold_selected_on": {
+      "const": "validation",
+      "default": "validation",
+      "title": "Threshold Selected On",
+      "type": "string"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/BinaryClassificationMetrics"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Metrics",
+      "type": "array"
+    },
+    "test_evaluated_once": {
+      "const": true,
+      "default": true,
+      "title": "Test Evaluated Once",
+      "type": "boolean"
+    },
+    "explanation_method": {
+      "const": "standardized_logistic_coefficients",
+      "default": "standardized_logistic_coefficients",
+      "title": "Explanation Method",
+      "type": "string"
+    },
+    "model_state": {
+      "const": "registered",
+      "default": "registered",
+      "title": "Model State",
+      "type": "string"
+    },
+    "tracking_backend": {
+      "$ref": "#/$defs/ExperimentTrackingBackend",
+      "default": "local_evidence"
+    },
+    "tracking_experiment_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tracking Experiment Id"
+    },
+    "tracking_run_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tracking Run Id"
+    },
+    "model_artifact": {
+      "$ref": "#/$defs/PreparedArtifact"
+    },
+    "signature_artifact": {
+      "$ref": "#/$defs/PreparedArtifact"
+    },
+    "metrics_artifact": {
+      "$ref": "#/$defs/PreparedArtifact"
+    },
+    "manifest_uri": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Manifest Uri",
+      "type": "string"
+    },
+    "code_image_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Code Image Digest",
+      "type": "string"
+    },
+    "authorized_at": {
+      "format": "date-time",
+      "title": "Authorized At",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    }
+  },
+  "required": [
+    "experiment_id",
+    "training_run_id",
+    "model_version_id",
+    "organization_id",
+    "project_id",
+    "plan_id",
+    "preparation_run_id",
+    "prepared_manifest_sha256",
+    "plan_sha256",
+    "partition_sha256s",
+    "trainer_version",
+    "hyperparameters",
+    "converged",
+    "completed_epochs",
+    "final_training_loss",
+    "selected_threshold",
+    "metrics",
+    "model_artifact",
+    "signature_artifact",
+    "metrics_artifact",
+    "manifest_uri",
+    "code_image_digest",
+    "authorized_at",
+    "created_at",
+    "created_by"
+  ],
+  "title": "BaselineExperimentManifest",
+  "type": "object"
+}

@@ -1,0 +1,205 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: nunmai
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d nunmai"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      NUNMAI_DATABASE_URL: postgresql://nunmai_app:nunmai_test@127.0.0.1:5432/nunmai
+      NUNMAI_TEST_ADMIN_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/nunmai
+      NUNMAI_TEST_DATABASE_URL: postgresql://nunmai_app:nunmai_test@127.0.0.1:5432/nunmai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pip install -e . --no-deps
+      - name: Create non-superuser application role
+        env:
+          PGPASSWORD: postgres
+        run: >-
+          psql -h 127.0.0.1 -U postgres -d nunmai -v ON_ERROR_STOP=1
+          -c "CREATE ROLE nunmai_app LOGIN PASSWORD 'nunmai_test'"
+          -c "GRANT CREATE ON SCHEMA public TO nunmai_app"
+      - name: Apply checksum-verified migrations as application role
+        run: python scripts/migrate.py
+      - name: Verify migration idempotency
+        run: python scripts/migrate.py
+      - run: python scripts/export_contracts.py
+      - run: python scripts/export_openapi.py
+      - run: python scripts/validate_topologies.py
+      - run: python scripts/validate_security_contracts.py
+      - run: python scripts/run_acceptance_benchmark.py
+      - run: python scripts/generate_supply_chain.py --check
+      - run: git diff --exit-code -- contracts/jsonschema contracts/openapi/nunmai-control-plane-v1.json
+      - run: python -m compileall apps packages scripts tests
+      - run: python -m pytest
+
+  autogluon-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Validate immutable worker inputs
+        run: python scripts/validate_autogluon_worker.py
+      - name: Build pinned AutoGluon worker image
+        run: >-
+          docker build
+          --file apps/worker/autogluon/Dockerfile
+          --tag nunmai-autogluon-worker:ci
+          .
+      - name: Run bounded live-engine acceptance without network access
+        run: >-
+          docker run --rm --network none --cpus 2 --memory 4g
+          nunmai-autogluon-worker:ci
+          | tee autogluon-acceptance.jsonl
+      - name: Preserve live acceptance evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: autogluon-worker-acceptance
+          path: autogluon-acceptance.jsonl
+          if-no-files-found: error
+          retention-days: 14
+
+  batch-scoring-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Validate immutable batch-scoring inputs
+        run: python scripts/validate_batch_scoring_worker.py
+      - name: Build pinned batch-scoring worker image
+        run: >-
+          docker build
+          --file apps/worker/dagster_batch/Dockerfile
+          --tag nunmai-batch-worker:ci
+          .
+      - name: Run bounded batch and Bento HTTP acceptance without network access
+        run: >-
+          docker run --rm --network none --cpus 2 --memory 4g
+          nunmai-batch-worker:ci
+          python /opt/nunmai/apps/worker/dagster_batch/acceptance_fixture.py
+          | tee batch-scoring-acceptance.jsonl
+      - name: Generate image SBOM and license evidence
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: nunmai-batch-worker:ci
+          format: cyclonedx
+          output: batch-scoring-worker-sbom.cdx.json
+          scanners: vuln,license
+          cache: "false"
+      - name: Enforce image vulnerability policy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: nunmai-batch-worker:ci
+          format: table
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: "false"
+          exit-code: "1"
+          skip-setup-trivy: "true"
+      - name: Preserve batch-scoring runtime and supply-chain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch-scoring-worker-acceptance
+          path: |
+            batch-scoring-acceptance.jsonl
+            batch-scoring-worker-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 14
+
+  evidently-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Validate immutable worker inputs
+        run: python scripts/validate_evidently_worker.py
+      - name: Build pinned Evidently worker image
+        run: >-
+          docker build
+          --file apps/worker/evidently/Dockerfile
+          --tag nunmai-evidently-worker:ci
+          .
+      - name: Run bounded live-engine acceptance without network access
+        run: >-
+          docker run --rm --network none --cpus 2 --memory 2g
+          nunmai-evidently-worker:ci
+          | tee evidently-acceptance.jsonl
+      - name: Generate image SBOM and license evidence
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: nunmai-evidently-worker:ci
+          format: cyclonedx
+          output: evidently-worker-sbom.cdx.json
+          scanners: vuln,license
+          cache: "false"
+      - name: Enforce image vulnerability policy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: nunmai-evidently-worker:ci
+          format: table
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: "false"
+          exit-code: "1"
+          skip-setup-trivy: "true"
+      - name: Preserve live acceptance and supply-chain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidently-worker-acceptance
+          path: |
+            evidently-acceptance.jsonl
+            evidently-worker-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 14
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run contracts:types
+      - run: git diff --exit-code -- packages/typescript/api-client/src/schema.d.ts
+      - run: npm run typecheck:contracts
+      - run: npm run typecheck:web
+      - run: npm run build:web

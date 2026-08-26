@@ -1,0 +1,102 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "benchmark_id": {
+      "pattern": "^bmk_[0-9a-f-]{36}$",
+      "title": "Benchmark Id",
+      "type": "string"
+    },
+    "generator_version": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Generator Version",
+      "type": "string"
+    },
+    "partition_fingerprints": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Partition Fingerprints",
+      "type": "object"
+    },
+    "replay_fingerprints_match": {
+      "title": "Replay Fingerprints Match",
+      "type": "boolean"
+    },
+    "temporal_split_valid": {
+      "title": "Temporal Split Valid",
+      "type": "boolean"
+    },
+    "detected_leakage_columns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Detected Leakage Columns",
+      "type": "array"
+    },
+    "leakage_recall": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Leakage Recall",
+      "type": "number"
+    },
+    "random_baseline_auc": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Random Baseline Auc",
+      "type": "number"
+    },
+    "reference_auc": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Reference Auc",
+      "type": "number"
+    },
+    "detected_drift_columns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Detected Drift Columns",
+      "type": "array"
+    },
+    "scoring_ms_per_1000_rows": {
+      "minimum": 0,
+      "title": "Scoring Ms Per 1000 Rows",
+      "type": "number"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "failures": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Failures",
+      "type": "array"
+    }
+  },
+  "required": [
+    "benchmark_id",
+    "generator_version",
+    "partition_fingerprints",
+    "replay_fingerprints_match",
+    "temporal_split_valid",
+    "detected_leakage_columns",
+    "leakage_recall",
+    "random_baseline_auc",
+    "reference_auc",
+    "detected_drift_columns",
+    "scoring_ms_per_1000_rows",
+    "passed",
+    "failures"
+  ],
+  "title": "BenchmarkReport",
+  "type": "object"
+}

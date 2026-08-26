@@ -1,0 +1,5 @@
+# Direct runtime inputs for the isolated delayed-label monitoring worker.
+evidently==0.7.21
+numpy==2.5.1
+pandas==3.0.5
+pydantic==2.13.4

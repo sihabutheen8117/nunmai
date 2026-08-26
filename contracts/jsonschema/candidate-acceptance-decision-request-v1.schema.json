@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    },
+    "ApprovalDecisionKind": {
+      "enum": [
+        "approve",
+        "reject"
+      ],
+      "title": "ApprovalDecisionKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Reviewer fields only; identity and time must come from trusted context.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/ApprovalDecisionKind"
+    },
+    "actor_roles": {
+      "items": {
+        "$ref": "#/$defs/ActorRole"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Actor Roles",
+      "type": "array"
+    },
+    "rationale": {
+      "maxLength": 1000,
+      "minLength": 10,
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision",
+    "actor_roles",
+    "rationale"
+  ],
+  "title": "CandidateAcceptanceDecisionRequest",
+  "type": "object"
+}

@@ -1,0 +1,194 @@
+{
+  "$defs": {
+    "DataCategory": {
+      "enum": [
+        "public_information",
+        "operational",
+        "business_confidential",
+        "direct_identifier",
+        "quasi_identifier",
+        "contact",
+        "precise_location",
+        "demographic",
+        "financial",
+        "health",
+        "biometric",
+        "credential",
+        "authentication",
+        "device_network",
+        "free_text",
+        "target_label",
+        "prediction",
+        "unknown"
+      ],
+      "title": "DataCategory",
+      "type": "string"
+    },
+    "DetectionSource": {
+      "enum": [
+        "source_declaration",
+        "name_rule",
+        "value_pattern",
+        "statistical_profile",
+        "human_confirmation"
+      ],
+      "title": "DetectionSource",
+      "type": "string"
+    },
+    "FieldClassification": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^ast_[0-9a-f-]{36}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "column_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Column Name",
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/$defs/DataCategory"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Categories",
+          "type": "array"
+        },
+        "sensitivity": {
+          "$ref": "#/$defs/SensitivityLevel"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "detection_sources": {
+          "items": {
+            "$ref": "#/$defs/DetectionSource"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Detection Sources",
+          "type": "array"
+        },
+        "review_status": {
+          "$ref": "#/$defs/ReviewStatus"
+        }
+      },
+      "required": [
+        "asset_id",
+        "column_name",
+        "categories",
+        "sensitivity",
+        "confidence",
+        "detection_sources",
+        "review_status"
+      ],
+      "title": "FieldClassification",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "not_required",
+        "required",
+        "confirmed"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "SensitivityLevel": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ],
+      "title": "SensitivityLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "classification_id": {
+      "pattern": "^cls_[0-9a-f-]{36}$",
+      "title": "Classification Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "pattern": "^dsv_[0-9a-f-]{36}$",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "snapshot_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Snapshot Manifest Sha256",
+      "type": "string"
+    },
+    "policy_version": {
+      "const": "data-handling-v1",
+      "default": "data-handling-v1",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    },
+    "overall_sensitivity": {
+      "$ref": "#/$defs/SensitivityLevel"
+    },
+    "contains_personal_data": {
+      "title": "Contains Personal Data",
+      "type": "boolean"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/FieldClassification"
+      },
+      "minItems": 1,
+      "title": "Fields",
+      "type": "array"
+    }
+  },
+  "required": [
+    "classification_id",
+    "organization_id",
+    "project_id",
+    "dataset_version_id",
+    "snapshot_manifest_sha256",
+    "created_at",
+    "created_by",
+    "overall_sensitivity",
+    "contains_personal_data",
+    "fields"
+  ],
+  "title": "DataClassificationManifest",
+  "type": "object"
+}

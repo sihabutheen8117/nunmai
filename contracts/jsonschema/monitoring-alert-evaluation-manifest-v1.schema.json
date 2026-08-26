@@ -1,0 +1,623 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    },
+    "ApprovalKind": {
+      "enum": [
+        "data_use",
+        "prediction_design",
+        "candidate_acceptance",
+        "production_promotion",
+        "retraining_promotion",
+        "retraining_proposal"
+      ],
+      "title": "ApprovalKind",
+      "type": "string"
+    },
+    "ApprovalPolicySnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/ApprovalRequirement"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Requirements",
+          "type": "array"
+        },
+        "required_distinct_approvers": {
+          "default": 1,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Required Distinct Approvers",
+          "type": "integer"
+        },
+        "allow_requester_decision": {
+          "default": false,
+          "title": "Allow Requester Decision",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policy_version",
+        "requirements"
+      ],
+      "title": "ApprovalPolicySnapshot",
+      "type": "object"
+    },
+    "ApprovalRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ApprovalKind"
+        },
+        "subject": {
+          "$ref": "#/$defs/ResourceReference"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/ResourceReference"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "policy": {
+          "$ref": "#/$defs/ApprovalPolicySnapshot"
+        },
+        "requested_by": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Requested By",
+          "type": "string"
+        },
+        "requested_at": {
+          "format": "date-time",
+          "title": "Requested At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+          "title": "Idempotency Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approval_id",
+        "organization_id",
+        "project_id",
+        "kind",
+        "subject",
+        "evidence",
+        "policy",
+        "requested_by",
+        "requested_at",
+        "expires_at",
+        "correlation_id",
+        "idempotency_key"
+      ],
+      "title": "ApprovalRequest",
+      "type": "object"
+    },
+    "ApprovalRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/ActorRole"
+        },
+        "count": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "ApprovalRequirement",
+      "type": "object"
+    },
+    "MonitoringAlert": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "alert_id": {
+          "pattern": "^alt_[0-9a-f-]{36}$",
+          "title": "Alert Id",
+          "type": "string"
+        },
+        "monitoring_report_id": {
+          "pattern": "^mon_[0-9a-f-]{36}$",
+          "title": "Monitoring Report Id",
+          "type": "string"
+        },
+        "metric": {
+          "$ref": "#/$defs/MonitoringAlertMetric"
+        },
+        "observed_value": {
+          "minimum": 0,
+          "title": "Observed Value",
+          "type": "number"
+        },
+        "threshold": {
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "comparison": {
+          "const": ">=",
+          "default": ">=",
+          "title": "Comparison",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "warning",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alert_id",
+        "monitoring_report_id",
+        "metric",
+        "observed_value",
+        "threshold",
+        "severity"
+      ],
+      "title": "MonitoringAlert",
+      "type": "object"
+    },
+    "MonitoringAlertMetric": {
+      "enum": [
+        "dataset_drift_share",
+        "prediction_positive_rate_delta",
+        "roc_auc_drop",
+        "pr_auc_drop",
+        "brier_score_increase",
+        "log_loss_increase",
+        "accuracy_drop"
+      ],
+      "title": "MonitoringAlertMetric",
+      "type": "string"
+    },
+    "ResourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_type": {
+          "$ref": "#/$defs/ResourceType"
+        },
+        "resource_id": {
+          "maxLength": 40,
+          "minLength": 40,
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Sha256"
+        }
+      },
+      "required": [
+        "resource_type",
+        "resource_id"
+      ],
+      "title": "ResourceReference",
+      "type": "object"
+    },
+    "ResourceType": {
+      "enum": [
+        "organization",
+        "project",
+        "source",
+        "dataset_version",
+        "profile",
+        "pipeline_plan",
+        "run",
+        "model_version",
+        "deployment",
+        "approval",
+        "promotion",
+        "label_batch",
+        "monitoring_window",
+        "monitoring_evaluation",
+        "retraining_proposal",
+        "artifact"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    },
+    "RetrainingProposal": {
+      "additionalProperties": false,
+      "description": "Review request only; it never authorizes execution or production traffic.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "proposal_id": {
+          "pattern": "^rtp_[0-9a-f-]{36}$",
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "monitoring_report_id": {
+          "pattern": "^mon_[0-9a-f-]{36}$",
+          "title": "Monitoring Report Id",
+          "type": "string"
+        },
+        "monitoring_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Monitoring Report Sha256",
+          "type": "string"
+        },
+        "plan_id": {
+          "pattern": "^pln_[0-9a-f-]{36}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "plan_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan Sha256",
+          "type": "string"
+        },
+        "deployment_id": {
+          "pattern": "^dep_[0-9a-f-]{36}$",
+          "title": "Deployment Id",
+          "type": "string"
+        },
+        "model_version_id": {
+          "pattern": "^mdl_[0-9a-f-]{36}$",
+          "title": "Model Version Id",
+          "type": "string"
+        },
+        "trigger_alert_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 7,
+          "minItems": 1,
+          "title": "Trigger Alert Ids",
+          "type": "array"
+        },
+        "trigger_alert_sha256s": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 7,
+          "minItems": 1,
+          "title": "Trigger Alert Sha256S",
+          "type": "array"
+        },
+        "proposal_status": {
+          "const": "pending_review",
+          "default": "pending_review",
+          "title": "Proposal Status",
+          "type": "string"
+        },
+        "approval_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Approval Request Sha256",
+          "type": "string"
+        },
+        "approval_request": {
+          "$ref": "#/$defs/ApprovalRequest"
+        },
+        "training_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Training Authorized",
+          "type": "boolean"
+        },
+        "promotion_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Promotion Authorized",
+          "type": "boolean"
+        },
+        "traffic_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Traffic Authorized",
+          "type": "boolean"
+        },
+        "automatic_execution": {
+          "const": false,
+          "default": false,
+          "title": "Automatic Execution",
+          "type": "boolean"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "created_by": {
+          "pattern": "^svc_[0-9a-f-]{36}$",
+          "title": "Created By",
+          "type": "string"
+        },
+        "requested_by": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Requested By",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "organization_id",
+        "project_id",
+        "monitoring_report_id",
+        "monitoring_report_sha256",
+        "plan_id",
+        "plan_sha256",
+        "deployment_id",
+        "model_version_id",
+        "trigger_alert_ids",
+        "trigger_alert_sha256s",
+        "approval_request_sha256",
+        "approval_request",
+        "created_at",
+        "created_by",
+        "requested_by",
+        "correlation_id"
+      ],
+      "title": "RetrainingProposal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable threshold evaluation for one retained monitoring report.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "evaluation_id": {
+      "pattern": "^ale_[0-9a-f-]{36}$",
+      "title": "Evaluation Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "monitoring_report_id": {
+      "pattern": "^mon_[0-9a-f-]{36}$",
+      "title": "Monitoring Report Id",
+      "type": "string"
+    },
+    "monitoring_report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Monitoring Report Sha256",
+      "type": "string"
+    },
+    "plan_id": {
+      "pattern": "^pln_[0-9a-f-]{36}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "plan_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Sha256",
+      "type": "string"
+    },
+    "deployment_id": {
+      "pattern": "^dep_[0-9a-f-]{36}$",
+      "title": "Deployment Id",
+      "type": "string"
+    },
+    "model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Model Version Id",
+      "type": "string"
+    },
+    "policy_version": {
+      "const": "monitoring-alert-v1",
+      "default": "monitoring-alert-v1",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "evaluated_thresholds": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Evaluated Thresholds",
+      "type": "object"
+    },
+    "alerts": {
+      "items": {
+        "$ref": "#/$defs/MonitoringAlert"
+      },
+      "maxItems": 7,
+      "title": "Alerts",
+      "type": "array"
+    },
+    "retraining_proposal_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Retraining Proposal Sha256"
+    },
+    "retraining_proposal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RetrainingProposal"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^svc_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    },
+    "requested_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "raw_rows_logged": {
+      "const": false,
+      "default": false,
+      "title": "Raw Rows Logged",
+      "type": "boolean"
+    },
+    "training_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Training Authorized",
+      "type": "boolean"
+    },
+    "promotion_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Promotion Authorized",
+      "type": "boolean"
+    },
+    "traffic_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Traffic Authorized",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "evaluation_id",
+    "organization_id",
+    "project_id",
+    "monitoring_report_id",
+    "monitoring_report_sha256",
+    "plan_id",
+    "plan_sha256",
+    "deployment_id",
+    "model_version_id",
+    "evaluated_thresholds",
+    "evaluated_at",
+    "created_by",
+    "requested_by",
+    "correlation_id",
+    "idempotency_key"
+  ],
+  "title": "MonitoringAlertEvaluationManifest",
+  "type": "object"
+}

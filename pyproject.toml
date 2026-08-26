@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=80.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nunmai-platform"
+version = "0.1.0"
+description = "Governed predictive intelligence platform control-plane foundation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.141.1",
+  "numpy==2.5.1",
+  "pyarrow==25.0.1",
+  "psycopg[binary]==3.3.4",
+  "pydantic==2.13.4",
+  "uvicorn[standard]==0.52.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx2==2.10.0",
+  "pytest==9.1.1",
+]
+
+[tool.setuptools]
+package-dir = { nunmai_api = "apps/api/nunmai_api", nunmai_adapters = "packages/python/nunmai_adapters", nunmai_benchmarks = "packages/python/nunmai_benchmarks", nunmai_contracts = "packages/python/nunmai_contracts" }
+packages = ["nunmai_api", "nunmai_adapters", "nunmai_benchmarks", "nunmai_contracts"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+markers = [
+  "integration: requires an explicitly configured external test service",
+]

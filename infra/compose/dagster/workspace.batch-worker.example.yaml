@@ -1,0 +1,5 @@
+load_from:
+  - grpc_server:
+      host: batch-worker
+      port: 4000
+      location_name: nunmai_batch_worker

@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "pln_11111111-1111-4111-8111-111111111111",
+  "organization_id": "org_22222222-2222-4222-8222-222222222222",
+  "project_id": "prj_33333333-3333-4333-8333-333333333333",
+  "objective": {
+    "task_type": "binary_classification",
+    "entity_keys": ["customer_id"],
+    "target": "churned",
+    "positive_class": true,
+    "as_of_column": "snapshot_at",
+    "horizon": null,
+    "business_cost": {
+      "false_negative": 5.0,
+      "false_positive": 1.0
+    }
+  },
+  "snapshot": {
+    "dataset_version_id": "dsv_44444444-4444-4444-8444-444444444444",
+    "selected_assets": ["customer_snapshot"],
+    "row_count": 200000,
+    "column_count": 200,
+    "observation_start": "2025-01-01T00:00:00Z",
+    "observation_end": "2026-06-30T23:59:59Z"
+  },
+  "split": {
+    "strategy": "time",
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "grouping_keys": ["customer_id"],
+    "random_seed": 42,
+    "leakage_embargo_days": 7
+  },
+  "preparation": [
+    {
+      "step_id": "step_impute_tenure",
+      "kind": "impute",
+      "inputs": ["tenure_months"],
+      "outputs": ["tenure_months"],
+      "parameters": {
+        "strategy": "median"
+      },
+      "reversible": true,
+      "expected_row_impact": "none"
+    }
+  ],
+  "quality": [
+    {
+      "expectation": "target_not_null",
+      "columns": ["churned"],
+      "severity": "error",
+      "failure_behavior": "block",
+      "parameters": {
+        "max_null_fraction": 0.0
+      }
+    }
+  ],
+  "features": [
+    {
+      "name": "tenure_months",
+      "source_columns": ["tenure_months"],
+      "availability_column": "snapshot_at",
+      "encoding": null,
+      "point_in_time_safe": true
+    }
+  ],
+  "training": {
+    "baseline": "logistic",
+    "candidate_families": ["lightgbm", "catboost"],
+    "time_budget_seconds": 3600,
+    "primary_metric": "pr_auc",
+    "secondary_metrics": ["roc_auc", "brier_score"],
+    "materiality_threshold": 0.02
+  },
+  "evaluation": {
+    "segment_columns": ["region"],
+    "require_calibration": true,
+    "require_explanations": true,
+    "require_baseline_improvement": true,
+    "max_inference_latency_ms": 300
+  },
+  "deployment": {
+    "modes": ["batch", "online"],
+    "canary_percentage": 10,
+    "rollback_model_version_id": null
+  },
+  "monitoring": {
+    "reference_window": "training_holdout",
+    "drift_metrics": ["psi", "prediction_share"],
+    "label_join_keys": ["customer_id", "snapshot_at"],
+    "alert_thresholds": {
+      "psi": 0.2
+    },
+    "retraining_policy": "proposal_only"
+  }
+}
+

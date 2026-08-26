@@ -1,0 +1,198 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    },
+    "ApprovalEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "request_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Fingerprint",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ApprovalStatus"
+        },
+        "evaluated_at": {
+          "format": "date-time",
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "qualifying_decision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Qualifying Decision Ids",
+          "type": "array"
+        },
+        "unsatisfied_roles": {
+          "items": {
+            "$ref": "#/$defs/ActorRole"
+          },
+          "title": "Unsatisfied Roles",
+          "type": "array"
+        },
+        "remaining_distinct_approvers": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Remaining Distinct Approvers",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "approval_id",
+        "request_fingerprint",
+        "status",
+        "evaluated_at"
+      ],
+      "title": "ApprovalEvaluation",
+      "type": "object"
+    },
+    "ApprovalStatus": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Append-only evidence for one terminal candidate lifecycle transition.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "transition_id": {
+      "pattern": "^mst_[0-9a-f-]{36}$",
+      "title": "Transition Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "experiment_id": {
+      "pattern": "^exp_[0-9a-f-]{36}$",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Model Version Id",
+      "type": "string"
+    },
+    "approval_id": {
+      "pattern": "^apr_[0-9a-f-]{36}$",
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "candidate_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Candidate Manifest Sha256",
+      "type": "string"
+    },
+    "approval_request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Approval Request Sha256",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "accept",
+        "reject"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "from_state": {
+      "const": "candidate",
+      "default": "candidate",
+      "title": "From State",
+      "type": "string"
+    },
+    "to_state": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "title": "To State",
+      "type": "string"
+    },
+    "approval_evaluation": {
+      "$ref": "#/$defs/ApprovalEvaluation"
+    },
+    "triggering_decision_id": {
+      "pattern": "^apd_[0-9a-f-]{36}$",
+      "title": "Triggering Decision Id",
+      "type": "string"
+    },
+    "transitioned_at": {
+      "format": "date-time",
+      "title": "Transitioned At",
+      "type": "string"
+    },
+    "transitioned_by": {
+      "pattern": "^usr_[0-9a-f-]{36}$",
+      "title": "Transitioned By",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "transition_id",
+    "organization_id",
+    "project_id",
+    "experiment_id",
+    "model_version_id",
+    "approval_id",
+    "candidate_manifest_sha256",
+    "approval_request_sha256",
+    "action",
+    "to_state",
+    "approval_evaluation",
+    "triggering_decision_id",
+    "transitioned_at",
+    "transitioned_by",
+    "correlation_id"
+  ],
+  "title": "CandidateAcceptanceTransition",
+  "type": "object"
+}

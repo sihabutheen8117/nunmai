@@ -1,0 +1,130 @@
+{
+  "$defs": {
+    "HandlingOutcome": {
+      "enum": [
+        "allow",
+        "require_controls",
+        "require_human_approval",
+        "deny"
+      ],
+      "title": "HandlingOutcome",
+      "type": "string"
+    },
+    "HandlingReason": {
+      "enum": [
+        "destination_not_allowed",
+        "field_not_classified",
+        "classification_review_required",
+        "credential_use_prohibited",
+        "identifier_as_feature_prohibited",
+        "target_use_mismatch",
+        "row_values_prohibited",
+        "third_party_data_prohibited",
+        "support_values_must_be_protected",
+        "data_use_approval_required",
+        "data_use_authorization_invalid",
+        "required_controls_missing",
+        "policy_satisfied"
+      ],
+      "title": "HandlingReason",
+      "type": "string"
+    },
+    "ProtectionControl": {
+      "enum": [
+        "tenant_scope",
+        "access_logging",
+        "encryption_at_rest",
+        "encryption_in_transit",
+        "retention_bound",
+        "workload_identity",
+        "tokenization",
+        "column_masking",
+        "redaction",
+        "aggregation_only",
+        "purpose_binding"
+      ],
+      "title": "ProtectionControl",
+      "type": "string"
+    },
+    "SensitivityLevel": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ],
+      "title": "SensitivityLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^dhq_[0-9a-f-]{36}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "request_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Fingerprint",
+      "type": "string"
+    },
+    "policy_version": {
+      "const": "data-handling-v1",
+      "default": "data-handling-v1",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "#/$defs/HandlingOutcome"
+    },
+    "effective_sensitivity": {
+      "$ref": "#/$defs/SensitivityLevel"
+    },
+    "required_controls": {
+      "items": {
+        "$ref": "#/$defs/ProtectionControl"
+      },
+      "title": "Required Controls",
+      "type": "array"
+    },
+    "missing_controls": {
+      "items": {
+        "$ref": "#/$defs/ProtectionControl"
+      },
+      "title": "Missing Controls",
+      "type": "array"
+    },
+    "reasons": {
+      "items": {
+        "$ref": "#/$defs/HandlingReason"
+      },
+      "minItems": 1,
+      "title": "Reasons",
+      "type": "array"
+    }
+  },
+  "required": [
+    "request_id",
+    "request_fingerprint",
+    "evaluated_at",
+    "outcome",
+    "effective_sensitivity",
+    "required_controls",
+    "missing_controls",
+    "reasons"
+  ],
+  "title": "DataHandlingDecision",
+  "type": "object"
+}

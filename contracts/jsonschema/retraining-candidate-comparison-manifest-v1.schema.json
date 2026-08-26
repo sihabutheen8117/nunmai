@@ -1,0 +1,1135 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    },
+    "CandidateFeatureImportance": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Feature",
+          "type": "string"
+        },
+        "importance": {
+          "title": "Importance",
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature",
+        "importance"
+      ],
+      "title": "CandidateFeatureImportance",
+      "type": "object"
+    },
+    "CandidateResourceBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "time_limit_seconds": {
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "title": "Time Limit Seconds",
+          "type": "integer"
+        },
+        "cpu_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 256,
+          "title": "Cpu Count",
+          "type": "integer"
+        },
+        "memory_limit_gb": {
+          "exclusiveMinimum": 0,
+          "maximum": 4096,
+          "title": "Memory Limit Gb",
+          "type": "number"
+        },
+        "gpu_count": {
+          "maximum": 32,
+          "minimum": 0,
+          "title": "Gpu Count",
+          "type": "integer"
+        },
+        "candidate_limit": {
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Candidate Limit",
+          "type": "integer"
+        },
+        "max_estimated_cost_usd": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000,
+          "title": "Max Estimated Cost Usd",
+          "type": "number"
+        },
+        "cpu_hour_cost_usd": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Cpu Hour Cost Usd",
+          "type": "number"
+        },
+        "gpu_hour_cost_usd": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Gpu Hour Cost Usd",
+          "type": "number"
+        },
+        "fit_strategy": {
+          "const": "sequential",
+          "default": "sequential",
+          "title": "Fit Strategy",
+          "type": "string"
+        },
+        "memory_enforcement": {
+          "const": "autogluon_soft_limit",
+          "default": "autogluon_soft_limit",
+          "title": "Memory Enforcement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time_limit_seconds",
+        "cpu_count",
+        "memory_limit_gb",
+        "gpu_count",
+        "candidate_limit",
+        "max_estimated_cost_usd",
+        "cpu_hour_cost_usd",
+        "gpu_hour_cost_usd"
+      ],
+      "title": "CandidateResourceBudget",
+      "type": "object"
+    },
+    "CandidateResourceUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "training_duration_seconds": {
+          "minimum": 0,
+          "title": "Training Duration Seconds",
+          "type": "number"
+        },
+        "validation_inference_latency_ms_per_row": {
+          "minimum": 0,
+          "title": "Validation Inference Latency Ms Per Row",
+          "type": "number"
+        },
+        "trained_model_count": {
+          "exclusiveMinimum": 0,
+          "title": "Trained Model Count",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "minimum": 0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "cost_budget_adhered": {
+          "title": "Cost Budget Adhered",
+          "type": "boolean"
+        },
+        "budget_adhered": {
+          "title": "Budget Adhered",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "training_duration_seconds",
+        "validation_inference_latency_ms_per_row",
+        "trained_model_count",
+        "estimated_cost_usd",
+        "cost_budget_adhered",
+        "budget_adhered"
+      ],
+      "title": "CandidateResourceUsage",
+      "type": "object"
+    },
+    "RetrainingCandidateComparisonRequirements": {
+      "additionalProperties": false,
+      "description": "Frozen shared-window requirements; this is not a training command.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "comparison_plan_id": {
+          "pattern": "^rcp_[0-9a-f-]{36}$",
+          "title": "Comparison Plan Id",
+          "type": "string"
+        },
+        "proposal_id": {
+          "pattern": "^rtp_[0-9a-f-]{36}$",
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "proposal_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Proposal Sha256",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "plan_id": {
+          "pattern": "^pln_[0-9a-f-]{36}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "plan_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan Sha256",
+          "type": "string"
+        },
+        "objective_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Objective Sha256",
+          "type": "string"
+        },
+        "comparison_window_id": {
+          "pattern": "^mon_[0-9a-f-]{36}$",
+          "title": "Comparison Window Id",
+          "type": "string"
+        },
+        "comparison_window_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Comparison Window Sha256",
+          "type": "string"
+        },
+        "incumbent_deployment_id": {
+          "pattern": "^dep_[0-9a-f-]{36}$",
+          "title": "Incumbent Deployment Id",
+          "type": "string"
+        },
+        "incumbent_model_version_id": {
+          "pattern": "^mdl_[0-9a-f-]{36}$",
+          "title": "Incumbent Model Version Id",
+          "type": "string"
+        },
+        "primary_metric": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Primary Metric",
+          "type": "string"
+        },
+        "required_metrics": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Required Metrics",
+          "type": "array"
+        },
+        "required_materiality_threshold": {
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Required Materiality Threshold",
+          "type": "number"
+        },
+        "minimum_labeled_row_count": {
+          "exclusiveMinimum": 1,
+          "maximum": 50000,
+          "title": "Minimum Labeled Row Count",
+          "type": "integer"
+        },
+        "minimum_label_coverage": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Minimum Label Coverage",
+          "type": "number"
+        },
+        "maximum_inference_latency_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Inference Latency Ms",
+          "type": "integer"
+        },
+        "requires_shared_evaluation_window": {
+          "const": true,
+          "default": true,
+          "title": "Requires Shared Evaluation Window",
+          "type": "boolean"
+        },
+        "requires_same_objective": {
+          "const": true,
+          "default": true,
+          "title": "Requires Same Objective",
+          "type": "boolean"
+        },
+        "requires_baseline_improvement": {
+          "title": "Requires Baseline Improvement",
+          "type": "boolean"
+        },
+        "requires_calibration": {
+          "title": "Requires Calibration",
+          "type": "boolean"
+        },
+        "requires_explanations": {
+          "title": "Requires Explanations",
+          "type": "boolean"
+        },
+        "requires_candidate_acceptance": {
+          "const": true,
+          "default": true,
+          "title": "Requires Candidate Acceptance",
+          "type": "boolean"
+        },
+        "requires_production_promotion": {
+          "const": true,
+          "default": true,
+          "title": "Requires Production Promotion",
+          "type": "boolean"
+        },
+        "training_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Training Authorized",
+          "type": "boolean"
+        },
+        "candidate_acceptance_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Candidate Acceptance Authorized",
+          "type": "boolean"
+        },
+        "promotion_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Promotion Authorized",
+          "type": "boolean"
+        },
+        "traffic_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Traffic Authorized",
+          "type": "boolean"
+        },
+        "automatic_execution": {
+          "const": false,
+          "default": false,
+          "title": "Automatic Execution",
+          "type": "boolean"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "created_by": {
+          "pattern": "^svc_[0-9a-f-]{36}$",
+          "title": "Created By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "comparison_plan_id",
+        "proposal_id",
+        "proposal_sha256",
+        "organization_id",
+        "project_id",
+        "plan_id",
+        "plan_sha256",
+        "objective_sha256",
+        "comparison_window_id",
+        "comparison_window_sha256",
+        "incumbent_deployment_id",
+        "incumbent_model_version_id",
+        "primary_metric",
+        "required_metrics",
+        "required_materiality_threshold",
+        "minimum_labeled_row_count",
+        "minimum_label_coverage",
+        "maximum_inference_latency_ms",
+        "requires_baseline_improvement",
+        "requires_calibration",
+        "requires_explanations",
+        "created_at",
+        "created_by"
+      ],
+      "title": "RetrainingCandidateComparisonRequirements",
+      "type": "object"
+    },
+    "RetrainingComparisonArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "enum": [
+            "application/zip",
+            "application/vnd.apache.parquet"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "media_type",
+        "byte_size",
+        "sha256"
+      ],
+      "title": "RetrainingComparisonArtifact",
+      "type": "object"
+    },
+    "RetrainingComparisonOutcome": {
+      "enum": [
+        "comparison_passed",
+        "no_go"
+      ],
+      "title": "RetrainingComparisonOutcome",
+      "type": "string"
+    },
+    "RetrainingExecutionAuthorization": {
+      "additionalProperties": false,
+      "description": "One bounded authority to train and compare, with no lifecycle authority.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "authorization_id": {
+          "pattern": "^rta_[0-9a-f-]{36}$",
+          "title": "Authorization Id",
+          "type": "string"
+        },
+        "execution_run_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Execution Run Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "proposal_id": {
+          "pattern": "^rtp_[0-9a-f-]{36}$",
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "proposal_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Proposal Sha256",
+          "type": "string"
+        },
+        "comparison_plan_id": {
+          "pattern": "^rcp_[0-9a-f-]{36}$",
+          "title": "Comparison Plan Id",
+          "type": "string"
+        },
+        "comparison_requirements_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Comparison Requirements Sha256",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "approval_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Approval Request Sha256",
+          "type": "string"
+        },
+        "approval_decision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Approval Decision Ids",
+          "type": "array"
+        },
+        "approval_decision_sha256s": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Approval Decision Sha256S",
+          "type": "array"
+        },
+        "plan_id": {
+          "pattern": "^pln_[0-9a-f-]{36}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "plan_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan Sha256",
+          "type": "string"
+        },
+        "preparation_run_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Preparation Run Id",
+          "type": "string"
+        },
+        "prepared_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Prepared Manifest Sha256",
+          "type": "string"
+        },
+        "comparison_window_id": {
+          "pattern": "^mon_[0-9a-f-]{36}$",
+          "title": "Comparison Window Id",
+          "type": "string"
+        },
+        "comparison_window_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Comparison Window Sha256",
+          "type": "string"
+        },
+        "prediction_batch_job_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Prediction Batch Job Id",
+          "type": "string"
+        },
+        "prediction_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Prediction Manifest Sha256",
+          "type": "string"
+        },
+        "incumbent_deployment_id": {
+          "pattern": "^dep_[0-9a-f-]{36}$",
+          "title": "Incumbent Deployment Id",
+          "type": "string"
+        },
+        "incumbent_model_version_id": {
+          "pattern": "^mdl_[0-9a-f-]{36}$",
+          "title": "Incumbent Model Version Id",
+          "type": "string"
+        },
+        "incumbent_package_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Incumbent Package Sha256",
+          "type": "string"
+        },
+        "label_batch_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50000,
+          "minItems": 1,
+          "title": "Label Batch Ids",
+          "type": "array"
+        },
+        "label_manifest_sha256s": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50000,
+          "minItems": 1,
+          "title": "Label Manifest Sha256S",
+          "type": "array"
+        },
+        "training_data_policy": {
+          "const": "approved_preparation_replay",
+          "default": "approved_preparation_replay",
+          "title": "Training Data Policy",
+          "type": "string"
+        },
+        "requested_by": {
+          "pattern": "^usr_[0-9a-f-]{36}$",
+          "title": "Requested By",
+          "type": "string"
+        },
+        "actor_roles": {
+          "items": {
+            "$ref": "#/$defs/ActorRole"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Actor Roles",
+          "type": "array"
+        },
+        "rationale": {
+          "maxLength": 1000,
+          "minLength": 12,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "requested_at": {
+          "format": "date-time",
+          "title": "Requested At",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "training_authorized": {
+          "const": true,
+          "default": true,
+          "title": "Training Authorized",
+          "type": "boolean"
+        },
+        "comparison_authorized": {
+          "const": true,
+          "default": true,
+          "title": "Comparison Authorized",
+          "type": "boolean"
+        },
+        "candidate_acceptance_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Candidate Acceptance Authorized",
+          "type": "boolean"
+        },
+        "promotion_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Promotion Authorized",
+          "type": "boolean"
+        },
+        "traffic_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Traffic Authorized",
+          "type": "boolean"
+        },
+        "automatic_execution": {
+          "const": false,
+          "default": false,
+          "title": "Automatic Execution",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "authorization_id",
+        "execution_run_id",
+        "organization_id",
+        "project_id",
+        "proposal_id",
+        "proposal_sha256",
+        "comparison_plan_id",
+        "comparison_requirements_sha256",
+        "approval_id",
+        "approval_request_sha256",
+        "approval_decision_ids",
+        "approval_decision_sha256s",
+        "plan_id",
+        "plan_sha256",
+        "preparation_run_id",
+        "prepared_manifest_sha256",
+        "comparison_window_id",
+        "comparison_window_sha256",
+        "prediction_batch_job_id",
+        "prediction_manifest_sha256",
+        "incumbent_deployment_id",
+        "incumbent_model_version_id",
+        "incumbent_package_sha256",
+        "label_batch_ids",
+        "label_manifest_sha256s",
+        "requested_by",
+        "actor_roles",
+        "rationale",
+        "requested_at",
+        "correlation_id",
+        "idempotency_key"
+      ],
+      "title": "RetrainingExecutionAuthorization",
+      "type": "object"
+    },
+    "SharedWindowModelMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "row_count": {
+          "exclusiveMinimum": 1,
+          "maximum": 50000,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "positive_count": {
+          "exclusiveMinimum": 0,
+          "title": "Positive Count",
+          "type": "integer"
+        },
+        "negative_count": {
+          "exclusiveMinimum": 0,
+          "title": "Negative Count",
+          "type": "integer"
+        },
+        "threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "roc_auc": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Roc Auc",
+          "type": "number"
+        },
+        "pr_auc": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Pr Auc",
+          "type": "number"
+        },
+        "brier_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Brier Score",
+          "type": "number"
+        },
+        "log_loss": {
+          "minimum": 0,
+          "title": "Log Loss",
+          "type": "number"
+        },
+        "accuracy": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Accuracy",
+          "type": "number"
+        },
+        "true_positive": {
+          "minimum": 0,
+          "title": "True Positive",
+          "type": "integer"
+        },
+        "false_positive": {
+          "minimum": 0,
+          "title": "False Positive",
+          "type": "integer"
+        },
+        "true_negative": {
+          "minimum": 0,
+          "title": "True Negative",
+          "type": "integer"
+        },
+        "false_negative": {
+          "minimum": 0,
+          "title": "False Negative",
+          "type": "integer"
+        },
+        "business_cost": {
+          "minimum": 0,
+          "title": "Business Cost",
+          "type": "number"
+        }
+      },
+      "required": [
+        "row_count",
+        "positive_count",
+        "negative_count",
+        "threshold",
+        "roc_auc",
+        "pr_auc",
+        "brier_score",
+        "log_loss",
+        "accuracy",
+        "true_positive",
+        "false_positive",
+        "true_negative",
+        "false_negative",
+        "business_cost"
+      ],
+      "title": "SharedWindowModelMetrics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A completed comparison is evidence, never acceptance or promotion.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "comparison_id": {
+      "pattern": "^rtc_[0-9a-f-]{36}$",
+      "title": "Comparison Id",
+      "type": "string"
+    },
+    "challenger_id": {
+      "pattern": "^chl_[0-9a-f-]{36}$",
+      "title": "Challenger Id",
+      "type": "string"
+    },
+    "execution_run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Execution Run Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "proposal_id": {
+      "pattern": "^rtp_[0-9a-f-]{36}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "authorization": {
+      "$ref": "#/$defs/RetrainingExecutionAuthorization"
+    },
+    "authorization_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Authorization Sha256",
+      "type": "string"
+    },
+    "requirements": {
+      "$ref": "#/$defs/RetrainingCandidateComparisonRequirements"
+    },
+    "requirements_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Requirements Sha256",
+      "type": "string"
+    },
+    "plan_id": {
+      "pattern": "^pln_[0-9a-f-]{36}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "plan_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Sha256",
+      "type": "string"
+    },
+    "preparation_run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Preparation Run Id",
+      "type": "string"
+    },
+    "prepared_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prepared Manifest Sha256",
+      "type": "string"
+    },
+    "comparison_window_id": {
+      "pattern": "^mon_[0-9a-f-]{36}$",
+      "title": "Comparison Window Id",
+      "type": "string"
+    },
+    "comparison_window_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Comparison Window Sha256",
+      "type": "string"
+    },
+    "prediction_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prediction Manifest Sha256",
+      "type": "string"
+    },
+    "incumbent_deployment_id": {
+      "pattern": "^dep_[0-9a-f-]{36}$",
+      "title": "Incumbent Deployment Id",
+      "type": "string"
+    },
+    "incumbent_model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Incumbent Model Version Id",
+      "type": "string"
+    },
+    "incumbent_package_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Incumbent Package Sha256",
+      "type": "string"
+    },
+    "training_data_policy": {
+      "const": "approved_preparation_replay",
+      "default": "approved_preparation_replay",
+      "title": "Training Data Policy",
+      "type": "string"
+    },
+    "monitoring_window_used_for_training": {
+      "const": false,
+      "default": false,
+      "title": "Monitoring Window Used For Training",
+      "type": "boolean"
+    },
+    "monitoring_window_used_for_selection": {
+      "const": false,
+      "default": false,
+      "title": "Monitoring Window Used For Selection",
+      "type": "boolean"
+    },
+    "engine": {
+      "const": "autogluon_tabular",
+      "default": "autogluon_tabular",
+      "title": "Engine",
+      "type": "string"
+    },
+    "engine_version": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "selected_model_name": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Selected Model Name",
+      "type": "string"
+    },
+    "selected_model_type": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Selected Model Type",
+      "type": "string"
+    },
+    "random_seed": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Random Seed",
+      "type": "integer"
+    },
+    "resource_budget": {
+      "$ref": "#/$defs/CandidateResourceBudget"
+    },
+    "resource_usage": {
+      "$ref": "#/$defs/CandidateResourceUsage"
+    },
+    "selected_threshold": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Selected Threshold",
+      "type": "number"
+    },
+    "threshold_selected_on": {
+      "const": "validation",
+      "default": "validation",
+      "title": "Threshold Selected On",
+      "type": "string"
+    },
+    "feature_importance": {
+      "items": {
+        "$ref": "#/$defs/CandidateFeatureImportance"
+      },
+      "minItems": 1,
+      "title": "Feature Importance",
+      "type": "array"
+    },
+    "incumbent_metrics": {
+      "$ref": "#/$defs/SharedWindowModelMetrics"
+    },
+    "challenger_metrics": {
+      "$ref": "#/$defs/SharedWindowModelMetrics"
+    },
+    "primary_metric": {
+      "const": "roc_auc",
+      "default": "roc_auc",
+      "title": "Primary Metric",
+      "type": "string"
+    },
+    "absolute_improvement": {
+      "maximum": 1,
+      "minimum": -1,
+      "title": "Absolute Improvement",
+      "type": "number"
+    },
+    "required_materiality_threshold": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Required Materiality Threshold",
+      "type": "number"
+    },
+    "primary_metric_passed": {
+      "title": "Primary Metric Passed",
+      "type": "boolean"
+    },
+    "calibration_passed": {
+      "title": "Calibration Passed",
+      "type": "boolean"
+    },
+    "latency_passed": {
+      "title": "Latency Passed",
+      "type": "boolean"
+    },
+    "explanation_passed": {
+      "title": "Explanation Passed",
+      "type": "boolean"
+    },
+    "outcome": {
+      "$ref": "#/$defs/RetrainingComparisonOutcome"
+    },
+    "outcome_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Outcome Reasons",
+      "type": "array"
+    },
+    "challenger_model_artifact": {
+      "$ref": "#/$defs/RetrainingComparisonArtifact"
+    },
+    "shared_window_artifact": {
+      "$ref": "#/$defs/RetrainingComparisonArtifact"
+    },
+    "manifest_uri": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Manifest Uri",
+      "type": "string"
+    },
+    "training_executed": {
+      "const": true,
+      "default": true,
+      "title": "Training Executed",
+      "type": "boolean"
+    },
+    "comparison_executed": {
+      "const": true,
+      "default": true,
+      "title": "Comparison Executed",
+      "type": "boolean"
+    },
+    "candidate_acceptance_required": {
+      "const": true,
+      "default": true,
+      "title": "Candidate Acceptance Required",
+      "type": "boolean"
+    },
+    "candidate_acceptance_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Candidate Acceptance Authorized",
+      "type": "boolean"
+    },
+    "promotion_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Promotion Authorized",
+      "type": "boolean"
+    },
+    "traffic_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Traffic Authorized",
+      "type": "boolean"
+    },
+    "automatic_execution": {
+      "const": false,
+      "default": false,
+      "title": "Automatic Execution",
+      "type": "boolean"
+    },
+    "authorized_at": {
+      "format": "date-time",
+      "title": "Authorized At",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^svc_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    },
+    "raw_rows_logged": {
+      "const": false,
+      "default": false,
+      "title": "Raw Rows Logged",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "comparison_id",
+    "challenger_id",
+    "execution_run_id",
+    "organization_id",
+    "project_id",
+    "proposal_id",
+    "authorization",
+    "authorization_sha256",
+    "requirements",
+    "requirements_sha256",
+    "plan_id",
+    "plan_sha256",
+    "preparation_run_id",
+    "prepared_manifest_sha256",
+    "comparison_window_id",
+    "comparison_window_sha256",
+    "prediction_manifest_sha256",
+    "incumbent_deployment_id",
+    "incumbent_model_version_id",
+    "incumbent_package_sha256",
+    "engine_version",
+    "selected_model_name",
+    "selected_model_type",
+    "random_seed",
+    "resource_budget",
+    "resource_usage",
+    "selected_threshold",
+    "feature_importance",
+    "incumbent_metrics",
+    "challenger_metrics",
+    "absolute_improvement",
+    "required_materiality_threshold",
+    "primary_metric_passed",
+    "calibration_passed",
+    "latency_passed",
+    "explanation_passed",
+    "outcome",
+    "outcome_reasons",
+    "challenger_model_artifact",
+    "shared_window_artifact",
+    "manifest_uri",
+    "authorized_at",
+    "created_at",
+    "created_by"
+  ],
+  "title": "RetrainingCandidateComparisonManifest",
+  "type": "object"
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_id": "bmk_15151515-1515-4515-8515-151515151515",
+  "name": "Nunmai synthetic customer churn v1",
+  "generator_version": "churn-synthetic-v1",
+  "task": "binary_classification",
+  "seed": 20260824,
+  "objective": "Predict whether an active customer will churn within 30 days using only information available at the prediction date.",
+  "entity_column": "customer_id",
+  "as_of_column": "as_of_date",
+  "target_column": "churned_30d",
+  "label_horizon_days": 30,
+  "columns": [
+    {"name": "customer_id", "logical_type": "string", "availability": "at_prediction", "role": "entity"},
+    {"name": "as_of_date", "logical_type": "date", "availability": "at_prediction", "role": "as_of"},
+    {"name": "tenure_months", "logical_type": "integer", "availability": "at_prediction", "role": "feature"},
+    {"name": "monthly_spend", "logical_type": "number", "availability": "at_prediction", "role": "feature"},
+    {"name": "support_tickets_90d", "logical_type": "integer", "availability": "at_prediction", "role": "feature"},
+    {"name": "late_payments_90d", "logical_type": "integer", "availability": "at_prediction", "role": "feature"},
+    {"name": "contract_type", "logical_type": "string", "availability": "at_prediction", "role": "feature"},
+    {"name": "autopay", "logical_type": "boolean", "availability": "at_prediction", "role": "feature"},
+    {"name": "region", "logical_type": "string", "availability": "at_prediction", "role": "feature"},
+    {"name": "churned_30d", "logical_type": "boolean", "availability": "at_prediction", "role": "target"},
+    {"name": "cancellation_date", "logical_type": "date", "availability": "post_outcome", "role": "leakage_trap"},
+    {"name": "account_status_after_30d", "logical_type": "string", "availability": "post_outcome", "role": "leakage_trap"},
+    {"name": "refund_after_churn", "logical_type": "boolean", "availability": "post_outcome", "role": "leakage_trap"}
+  ],
+  "safe_feature_columns": [
+    "tenure_months",
+    "monthly_spend",
+    "support_tickets_90d",
+    "late_payments_90d",
+    "contract_type",
+    "autopay",
+    "region"
+  ],
+  "expected_leakage_columns": [
+    "cancellation_date",
+    "account_status_after_30d",
+    "refund_after_churn"
+  ],
+  "expected_drift_columns": [
+    "tenure_months",
+    "monthly_spend",
+    "support_tickets_90d",
+    "late_payments_90d",
+    "contract_type",
+    "autopay"
+  ],
+  "partitions": [
+    {"name": "train", "row_count": 3000, "seed_offset": 0, "expected_sha256": "77cde1348a3f306044b6e71454c5c7432de48cc25eb298cf916e519f80f796a0"},
+    {"name": "holdout", "row_count": 1500, "seed_offset": 10000, "expected_sha256": "fc0df9b5201dff7e7d13fa5d60592b0829c358a53fd5a1a313366e27ba5c0f92"},
+    {"name": "drift", "row_count": 1500, "seed_offset": 20000, "expected_sha256": "8824a4402cb552d28ccafb7093383560d09bb2b8571bd70ee876d56dec5558f4"}
+  ],
+  "thresholds": {
+    "minimum_leakage_recall": 1.0,
+    "minimum_reference_auc": 0.65,
+    "minimum_auc_improvement_over_random": 0.15,
+    "minimum_detected_drift_fields": 5,
+    "maximum_scoring_ms_per_1000_rows": 100.0
+  }
+}

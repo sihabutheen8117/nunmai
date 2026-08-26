@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    },
+    "ApprovalStatus": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "approval_id": {
+      "pattern": "^apr_[0-9a-f-]{36}$",
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "request_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Fingerprint",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/ApprovalStatus"
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "qualifying_decision_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Qualifying Decision Ids",
+      "type": "array"
+    },
+    "unsatisfied_roles": {
+      "items": {
+        "$ref": "#/$defs/ActorRole"
+      },
+      "title": "Unsatisfied Roles",
+      "type": "array"
+    },
+    "remaining_distinct_approvers": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Remaining Distinct Approvers",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "approval_id",
+    "request_fingerprint",
+    "status",
+    "evaluated_at"
+  ],
+  "title": "ApprovalEvaluation",
+  "type": "object"
+}

@@ -1,0 +1,225 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    },
+    "ApprovalKind": {
+      "enum": [
+        "data_use",
+        "prediction_design",
+        "candidate_acceptance",
+        "production_promotion",
+        "retraining_promotion",
+        "retraining_proposal"
+      ],
+      "title": "ApprovalKind",
+      "type": "string"
+    },
+    "ApprovalPolicySnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/ApprovalRequirement"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Requirements",
+          "type": "array"
+        },
+        "required_distinct_approvers": {
+          "default": 1,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Required Distinct Approvers",
+          "type": "integer"
+        },
+        "allow_requester_decision": {
+          "default": false,
+          "title": "Allow Requester Decision",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policy_version",
+        "requirements"
+      ],
+      "title": "ApprovalPolicySnapshot",
+      "type": "object"
+    },
+    "ApprovalRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/ActorRole"
+        },
+        "count": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "ApprovalRequirement",
+      "type": "object"
+    },
+    "ResourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_type": {
+          "$ref": "#/$defs/ResourceType"
+        },
+        "resource_id": {
+          "maxLength": 40,
+          "minLength": 40,
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Sha256"
+        }
+      },
+      "required": [
+        "resource_type",
+        "resource_id"
+      ],
+      "title": "ResourceReference",
+      "type": "object"
+    },
+    "ResourceType": {
+      "enum": [
+        "organization",
+        "project",
+        "source",
+        "dataset_version",
+        "profile",
+        "pipeline_plan",
+        "run",
+        "model_version",
+        "deployment",
+        "approval",
+        "promotion",
+        "label_batch",
+        "monitoring_window",
+        "monitoring_evaluation",
+        "retraining_proposal",
+        "artifact"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "approval_id": {
+      "pattern": "^apr_[0-9a-f-]{36}$",
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/ApprovalKind"
+    },
+    "subject": {
+      "$ref": "#/$defs/ResourceReference"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/ResourceReference"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "policy": {
+      "$ref": "#/$defs/ApprovalPolicySnapshot"
+    },
+    "requested_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "requested_at": {
+      "format": "date-time",
+      "title": "Requested At",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "approval_id",
+    "organization_id",
+    "project_id",
+    "kind",
+    "subject",
+    "evidence",
+    "policy",
+    "requested_by",
+    "requested_at",
+    "expires_at",
+    "correlation_id",
+    "idempotency_key"
+  ],
+  "title": "ApprovalRequest",
+  "type": "object"
+}

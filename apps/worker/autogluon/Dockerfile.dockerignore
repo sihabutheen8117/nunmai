@@ -1,0 +1,15 @@
+**
+!apps/
+!apps/worker/
+!apps/worker/autogluon/
+!apps/worker/autogluon/requirements.lock
+!apps/worker/autogluon/acceptance_fixture.py
+!packages/
+!packages/python/
+!packages/python/nunmai_contracts/
+!packages/python/nunmai_contracts/**
+!packages/python/nunmai_adapters/
+!packages/python/nunmai_adapters/**
+**/__pycache__/
+**/*.pyc
+**/*.pyo

@@ -1,0 +1,40 @@
+{
+  "$defs": {
+    "OrchestrationSystem": {
+      "enum": [
+        "inline",
+        "dagster"
+      ],
+      "title": "OrchestrationSystem",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "system": {
+      "$ref": "#/$defs/OrchestrationSystem"
+    },
+    "run_id": {
+      "pattern": "^[A-Za-z0-9._:-]{1,200}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "submitted_at": {
+      "format": "date-time",
+      "title": "Submitted At",
+      "type": "string"
+    },
+    "executes_inline": {
+      "title": "Executes Inline",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "system",
+    "run_id",
+    "submitted_at",
+    "executes_inline"
+  ],
+  "title": "BatchOrchestrationHandle",
+  "type": "object"
+}

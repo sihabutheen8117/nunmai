@@ -1,0 +1,226 @@
+{
+  "$defs": {
+    "ColumnDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "logical_type": {
+          "$ref": "#/$defs/LogicalType"
+        },
+        "nullable": {
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "ordinal": {
+          "minimum": 0,
+          "title": "Ordinal",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "logical_type",
+        "nullable",
+        "ordinal"
+      ],
+      "title": "ColumnDefinition",
+      "type": "object"
+    },
+    "DiscoveredAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^ast_[0-9a-f-]{36}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "display_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "locator": {
+          "discriminator": {
+            "mapping": {
+              "file": "#/$defs/FileAssetLocator",
+              "postgresql_table": "#/$defs/PostgreSQLTableLocator"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FileAssetLocator"
+            },
+            {
+              "$ref": "#/$defs/PostgreSQLTableLocator"
+            }
+          ],
+          "title": "Locator"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/ColumnDefinition"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "estimated_row_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Row Count"
+        },
+        "estimated_byte_size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Byte Size"
+        },
+        "supports_incremental": {
+          "default": false,
+          "title": "Supports Incremental",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id",
+        "display_name",
+        "locator"
+      ],
+      "title": "DiscoveredAsset",
+      "type": "object"
+    },
+    "FileAssetLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file",
+          "default": "file",
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_uri": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Object Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_uri"
+      ],
+      "title": "FileAssetLocator",
+      "type": "object"
+    },
+    "LogicalType": {
+      "enum": [
+        "boolean",
+        "integer",
+        "number",
+        "string",
+        "date",
+        "datetime",
+        "binary",
+        "json",
+        "unknown"
+      ],
+      "title": "LogicalType",
+      "type": "string"
+    },
+    "PostgreSQLTableLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql_table",
+          "default": "postgresql_table",
+          "title": "Kind",
+          "type": "string"
+        },
+        "schema_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Schema Name",
+          "type": "string"
+        },
+        "table_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Table Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_name",
+        "table_name"
+      ],
+      "title": "PostgreSQLTableLocator",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^src_[0-9a-f-]{36}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "adapter_name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Adapter Name",
+      "type": "string"
+    },
+    "adapter_version": {
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Adapter Version",
+      "type": "string"
+    },
+    "discovered_at": {
+      "format": "date-time",
+      "title": "Discovered At",
+      "type": "string"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/DiscoveredAsset"
+      },
+      "title": "Assets",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source_id",
+    "adapter_name",
+    "adapter_version",
+    "discovered_at"
+  ],
+  "title": "DiscoveryResult",
+  "type": "object"
+}

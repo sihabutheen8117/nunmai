@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "AuditAction": {
+      "enum": [
+        "organization.created",
+        "project.created",
+        "source.created",
+        "source.tested",
+        "source.discovered",
+        "snapshot.requested",
+        "snapshot.published",
+        "snapshot.failed",
+        "plan.validated",
+        "approval.requested",
+        "approval.decided",
+        "preparation.completed",
+        "model.registered",
+        "model.nominated",
+        "model.accepted",
+        "model.rejected",
+        "deployment.packaged",
+        "prediction.batch_submitted",
+        "prediction.batch_queued",
+        "prediction.batch_started",
+        "prediction.batch_retry_requested",
+        "prediction.batch_cancellation_requested",
+        "prediction.batch_cancelled",
+        "prediction.batch_failed",
+        "prediction.batch_completed",
+        "label.batch_ingested",
+        "monitoring.report_created",
+        "monitoring.alerts_evaluated",
+        "retraining.proposal_created",
+        "retraining.execution_authorized",
+        "retraining.comparison_completed",
+        "model.archived",
+        "champion.promoted",
+        "champion.rolled_back",
+        "artifact.orphan_registered",
+        "artifact.orphan_resolved"
+      ],
+      "title": "AuditAction",
+      "type": "string"
+    },
+    "AuditOutcome": {
+      "enum": [
+        "success",
+        "denied",
+        "failure"
+      ],
+      "title": "AuditOutcome",
+      "type": "string"
+    },
+    "ResourceType": {
+      "enum": [
+        "organization",
+        "project",
+        "source",
+        "dataset_version",
+        "profile",
+        "pipeline_plan",
+        "run",
+        "model_version",
+        "deployment",
+        "approval",
+        "promotion",
+        "label_batch",
+        "monitoring_window",
+        "monitoring_evaluation",
+        "retraining_proposal",
+        "artifact"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^aud_[0-9a-f-]{36}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "actor_id": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Actor Id",
+      "type": "string"
+    },
+    "action": {
+      "$ref": "#/$defs/AuditAction"
+    },
+    "resource_type": {
+      "$ref": "#/$defs/ResourceType"
+    },
+    "resource_id": {
+      "maxLength": 40,
+      "minLength": 40,
+      "title": "Resource Id",
+      "type": "string"
+    },
+    "resource_evidence_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resource Evidence Sha256"
+    },
+    "outcome": {
+      "$ref": "#/$defs/AuditOutcome"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_.-]{1,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason Code"
+    },
+    "policy_version": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Policy Version"
+    },
+    "previous_event_id": {
+      "anyOf": [
+        {
+          "pattern": "^aud_[0-9a-f-]{36}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Event Id"
+    },
+    "payload_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Payload Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "organization_id",
+    "actor_id",
+    "action",
+    "resource_type",
+    "resource_id",
+    "outcome",
+    "occurred_at",
+    "correlation_id",
+    "payload_sha256"
+  ],
+  "title": "AuditEventContract",
+  "type": "object"
+}

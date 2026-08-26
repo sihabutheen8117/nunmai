@@ -1,0 +1,113 @@
+name: AutoGluon worker release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - autogluon-worker-v*
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out immutable source revision
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Validate immutable worker inputs
+        run: python3 scripts/validate_autogluon_worker.py
+      - name: Derive lowercase registry name
+        id: image
+        shell: bash
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}/autogluon-worker" >> "$GITHUB_OUTPUT"
+      - name: Authenticate to GitHub Container Registry
+        uses: docker/login-action@af1e73f918a031802d376d3c8bbc3fe56130a9b0 # v4.4.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build, publish, and attach BuildKit SBOM/provenance
+        id: push
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # immutable reviewed revision
+        with:
+          context: .
+          file: apps/worker/autogluon/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.image.outputs.name }}:sha-${{ github.sha }}
+          provenance: mode=max
+          sbom: true
+      - name: Record immutable image identity
+        shell: bash
+        run: printf '%s@%s\n' '${{ steps.image.outputs.name }}' '${{ steps.push.outputs.digest }}' > autogluon-release-image.txt
+      - name: Run released digest without network access
+        run: >-
+          docker run --rm --network none --cpus 2 --memory 4g
+          ${{ steps.image.outputs.name }}@${{ steps.push.outputs.digest }}
+          | tee autogluon-release-acceptance.jsonl
+      - name: Generate release SBOM and license evidence
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.image.outputs.name }}@${{ steps.push.outputs.digest }}
+          format: cyclonedx
+          output: autogluon-release-sbom.cdx.json
+          scanners: vuln,license
+          cache: "false"
+      - name: Generate machine-readable vulnerability evidence
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.image.outputs.name }}@${{ steps.push.outputs.digest }}
+          format: json
+          output: autogluon-release-vulnerabilities.json
+          scanners: vuln
+          exit-code: "0"
+          skip-setup-trivy: "true"
+      - name: Enforce release vulnerability policy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.image.outputs.name }}@${{ steps.push.outputs.digest }}
+          format: table
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: "false"
+          exit-code: "1"
+          skip-setup-trivy: "true"
+      - name: Install reviewed Cosign release
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Sign immutable image digest with GitHub OIDC
+        run: cosign sign --yes "${{ steps.image.outputs.name }}@${{ steps.push.outputs.digest }}"
+      - name: Verify keyless image signature
+        run: >-
+          cosign verify --output json
+          --certificate-identity-regexp
+          "^https://github.com/${GITHUB_REPOSITORY}/.github/workflows/autogluon-worker-release.yml@"
+          --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+          "${{ steps.image.outputs.name }}@${{ steps.push.outputs.digest }}"
+          | tee autogluon-release-signature.json
+      - name: Add GitHub build-provenance attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-name: ${{ steps.image.outputs.name }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+      - name: Preserve release evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: autogluon-worker-release-evidence
+          path: |
+            autogluon-release-image.txt
+            autogluon-release-acceptance.jsonl
+            autogluon-release-sbom.cdx.json
+            autogluon-release-vulnerabilities.json
+            autogluon-release-signature.json
+          if-no-files-found: error
+          retention-days: 90

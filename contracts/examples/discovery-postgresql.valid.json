@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "source_id": "src_33333333-3333-4333-8333-333333333333",
+  "adapter_name": "nunmai-postgresql",
+  "adapter_version": "1.0.0",
+  "discovered_at": "2026-08-24T05:20:00Z",
+  "assets": [
+    {
+      "asset_id": "ast_55555555-5555-4555-8555-555555555555",
+      "display_name": "analytics.customer_events",
+      "locator": {
+        "kind": "postgresql_table",
+        "schema_name": "analytics",
+        "table_name": "customer_events"
+      },
+      "columns": [
+        {
+          "name": "customer_id",
+          "logical_type": "string",
+          "nullable": false,
+          "ordinal": 0
+        },
+        {
+          "name": "updated_at",
+          "logical_type": "datetime",
+          "nullable": false,
+          "ordinal": 1
+        }
+      ],
+      "estimated_row_count": 200000,
+      "estimated_byte_size": 32000000,
+      "supports_incremental": true
+    }
+  ]
+}

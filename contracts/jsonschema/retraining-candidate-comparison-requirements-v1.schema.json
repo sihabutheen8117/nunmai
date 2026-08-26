@@ -1,0 +1,213 @@
+{
+  "additionalProperties": false,
+  "description": "Frozen shared-window requirements; this is not a training command.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "comparison_plan_id": {
+      "pattern": "^rcp_[0-9a-f-]{36}$",
+      "title": "Comparison Plan Id",
+      "type": "string"
+    },
+    "proposal_id": {
+      "pattern": "^rtp_[0-9a-f-]{36}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "proposal_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Proposal Sha256",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "plan_id": {
+      "pattern": "^pln_[0-9a-f-]{36}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "plan_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Sha256",
+      "type": "string"
+    },
+    "objective_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Objective Sha256",
+      "type": "string"
+    },
+    "comparison_window_id": {
+      "pattern": "^mon_[0-9a-f-]{36}$",
+      "title": "Comparison Window Id",
+      "type": "string"
+    },
+    "comparison_window_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Comparison Window Sha256",
+      "type": "string"
+    },
+    "incumbent_deployment_id": {
+      "pattern": "^dep_[0-9a-f-]{36}$",
+      "title": "Incumbent Deployment Id",
+      "type": "string"
+    },
+    "incumbent_model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Incumbent Model Version Id",
+      "type": "string"
+    },
+    "primary_metric": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Primary Metric",
+      "type": "string"
+    },
+    "required_metrics": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Required Metrics",
+      "type": "array"
+    },
+    "required_materiality_threshold": {
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Required Materiality Threshold",
+      "type": "number"
+    },
+    "minimum_labeled_row_count": {
+      "exclusiveMinimum": 1,
+      "maximum": 50000,
+      "title": "Minimum Labeled Row Count",
+      "type": "integer"
+    },
+    "minimum_label_coverage": {
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Minimum Label Coverage",
+      "type": "number"
+    },
+    "maximum_inference_latency_ms": {
+      "exclusiveMinimum": 0,
+      "title": "Maximum Inference Latency Ms",
+      "type": "integer"
+    },
+    "requires_shared_evaluation_window": {
+      "const": true,
+      "default": true,
+      "title": "Requires Shared Evaluation Window",
+      "type": "boolean"
+    },
+    "requires_same_objective": {
+      "const": true,
+      "default": true,
+      "title": "Requires Same Objective",
+      "type": "boolean"
+    },
+    "requires_baseline_improvement": {
+      "title": "Requires Baseline Improvement",
+      "type": "boolean"
+    },
+    "requires_calibration": {
+      "title": "Requires Calibration",
+      "type": "boolean"
+    },
+    "requires_explanations": {
+      "title": "Requires Explanations",
+      "type": "boolean"
+    },
+    "requires_candidate_acceptance": {
+      "const": true,
+      "default": true,
+      "title": "Requires Candidate Acceptance",
+      "type": "boolean"
+    },
+    "requires_production_promotion": {
+      "const": true,
+      "default": true,
+      "title": "Requires Production Promotion",
+      "type": "boolean"
+    },
+    "training_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Training Authorized",
+      "type": "boolean"
+    },
+    "candidate_acceptance_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Candidate Acceptance Authorized",
+      "type": "boolean"
+    },
+    "promotion_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Promotion Authorized",
+      "type": "boolean"
+    },
+    "traffic_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Traffic Authorized",
+      "type": "boolean"
+    },
+    "automatic_execution": {
+      "const": false,
+      "default": false,
+      "title": "Automatic Execution",
+      "type": "boolean"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^svc_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    }
+  },
+  "required": [
+    "comparison_plan_id",
+    "proposal_id",
+    "proposal_sha256",
+    "organization_id",
+    "project_id",
+    "plan_id",
+    "plan_sha256",
+    "objective_sha256",
+    "comparison_window_id",
+    "comparison_window_sha256",
+    "incumbent_deployment_id",
+    "incumbent_model_version_id",
+    "primary_metric",
+    "required_metrics",
+    "required_materiality_threshold",
+    "minimum_labeled_row_count",
+    "minimum_label_coverage",
+    "maximum_inference_latency_ms",
+    "requires_baseline_improvement",
+    "requires_calibration",
+    "requires_explanations",
+    "created_at",
+    "created_by"
+  ],
+  "title": "RetrainingCandidateComparisonRequirements",
+  "type": "object"
+}

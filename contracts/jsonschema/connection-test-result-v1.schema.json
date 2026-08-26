@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^src_[0-9a-f-]{36}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "adapter_name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Adapter Name",
+      "type": "string"
+    },
+    "adapter_version": {
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Adapter Version",
+      "type": "string"
+    },
+    "checked_at": {
+      "format": "date-time",
+      "title": "Checked At",
+      "type": "string"
+    },
+    "latency_ms": {
+      "minimum": 0,
+      "title": "Latency Ms",
+      "type": "integer"
+    },
+    "status": {
+      "const": "reachable",
+      "default": "reachable",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "adapter_name",
+    "adapter_version",
+    "checked_at",
+    "latency_ms"
+  ],
+  "title": "ConnectionTestResult",
+  "type": "object"
+}

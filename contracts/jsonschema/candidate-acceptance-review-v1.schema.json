@@ -1,0 +1,1336 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    },
+    "ApprovalDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision_id": {
+          "pattern": "^apd_[0-9a-f-]{36}$",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ApprovalDecisionKind"
+        },
+        "decided_by": {
+          "pattern": "^usr_[0-9a-f-]{36}$",
+          "title": "Decided By",
+          "type": "string"
+        },
+        "actor_roles": {
+          "items": {
+            "$ref": "#/$defs/ActorRole"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Actor Roles",
+          "type": "array"
+        },
+        "decided_at": {
+          "format": "date-time",
+          "title": "Decided At",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 1000,
+          "minLength": 10,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "request_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Fingerprint",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "approval_id",
+        "organization_id",
+        "project_id",
+        "decision",
+        "decided_by",
+        "actor_roles",
+        "decided_at",
+        "rationale",
+        "request_fingerprint",
+        "correlation_id"
+      ],
+      "title": "ApprovalDecision",
+      "type": "object"
+    },
+    "ApprovalDecisionKind": {
+      "enum": [
+        "approve",
+        "reject"
+      ],
+      "title": "ApprovalDecisionKind",
+      "type": "string"
+    },
+    "ApprovalEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "request_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Fingerprint",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ApprovalStatus"
+        },
+        "evaluated_at": {
+          "format": "date-time",
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "qualifying_decision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Qualifying Decision Ids",
+          "type": "array"
+        },
+        "unsatisfied_roles": {
+          "items": {
+            "$ref": "#/$defs/ActorRole"
+          },
+          "title": "Unsatisfied Roles",
+          "type": "array"
+        },
+        "remaining_distinct_approvers": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Remaining Distinct Approvers",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "approval_id",
+        "request_fingerprint",
+        "status",
+        "evaluated_at"
+      ],
+      "title": "ApprovalEvaluation",
+      "type": "object"
+    },
+    "ApprovalKind": {
+      "enum": [
+        "data_use",
+        "prediction_design",
+        "candidate_acceptance",
+        "production_promotion",
+        "retraining_promotion",
+        "retraining_proposal"
+      ],
+      "title": "ApprovalKind",
+      "type": "string"
+    },
+    "ApprovalPolicySnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/ApprovalRequirement"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Requirements",
+          "type": "array"
+        },
+        "required_distinct_approvers": {
+          "default": 1,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Required Distinct Approvers",
+          "type": "integer"
+        },
+        "allow_requester_decision": {
+          "default": false,
+          "title": "Allow Requester Decision",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policy_version",
+        "requirements"
+      ],
+      "title": "ApprovalPolicySnapshot",
+      "type": "object"
+    },
+    "ApprovalRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ApprovalKind"
+        },
+        "subject": {
+          "$ref": "#/$defs/ResourceReference"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/ResourceReference"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "policy": {
+          "$ref": "#/$defs/ApprovalPolicySnapshot"
+        },
+        "requested_by": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Requested By",
+          "type": "string"
+        },
+        "requested_at": {
+          "format": "date-time",
+          "title": "Requested At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+          "title": "Idempotency Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approval_id",
+        "organization_id",
+        "project_id",
+        "kind",
+        "subject",
+        "evidence",
+        "policy",
+        "requested_by",
+        "requested_at",
+        "expires_at",
+        "correlation_id",
+        "idempotency_key"
+      ],
+      "title": "ApprovalRequest",
+      "type": "object"
+    },
+    "ApprovalRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/ActorRole"
+        },
+        "count": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "ApprovalRequirement",
+      "type": "object"
+    },
+    "ApprovalStatus": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    },
+    "BaselineComparison": {
+      "additionalProperties": false,
+      "properties": {
+        "partition": {
+          "enum": [
+            "validation",
+            "test"
+          ],
+          "title": "Partition",
+          "type": "string"
+        },
+        "metric": {
+          "const": "roc_auc",
+          "default": "roc_auc",
+          "title": "Metric",
+          "type": "string"
+        },
+        "baseline_value": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Baseline Value",
+          "type": "number"
+        },
+        "candidate_value": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Candidate Value",
+          "type": "number"
+        },
+        "absolute_improvement": {
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Absolute Improvement",
+          "type": "number"
+        },
+        "required_improvement": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Required Improvement",
+          "type": "number"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "partition",
+        "baseline_value",
+        "candidate_value",
+        "absolute_improvement",
+        "required_improvement",
+        "passed"
+      ],
+      "title": "BaselineComparison",
+      "type": "object"
+    },
+    "BinaryClassificationMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "partition": {
+          "$ref": "#/$defs/PreparedPartitionKind"
+        },
+        "row_count": {
+          "exclusiveMinimum": 0,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "positive_count": {
+          "exclusiveMinimum": 0,
+          "title": "Positive Count",
+          "type": "integer"
+        },
+        "negative_count": {
+          "exclusiveMinimum": 0,
+          "title": "Negative Count",
+          "type": "integer"
+        },
+        "threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "roc_auc": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Roc Auc",
+          "type": "number"
+        },
+        "pr_auc": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Pr Auc",
+          "type": "number"
+        },
+        "brier_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Brier Score",
+          "type": "number"
+        },
+        "log_loss": {
+          "minimum": 0,
+          "title": "Log Loss",
+          "type": "number"
+        },
+        "accuracy": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Accuracy",
+          "type": "number"
+        },
+        "true_positive": {
+          "minimum": 0,
+          "title": "True Positive",
+          "type": "integer"
+        },
+        "false_positive": {
+          "minimum": 0,
+          "title": "False Positive",
+          "type": "integer"
+        },
+        "true_negative": {
+          "minimum": 0,
+          "title": "True Negative",
+          "type": "integer"
+        },
+        "false_negative": {
+          "minimum": 0,
+          "title": "False Negative",
+          "type": "integer"
+        },
+        "business_cost": {
+          "minimum": 0,
+          "title": "Business Cost",
+          "type": "number"
+        }
+      },
+      "required": [
+        "partition",
+        "row_count",
+        "positive_count",
+        "negative_count",
+        "threshold",
+        "roc_auc",
+        "pr_auc",
+        "brier_score",
+        "log_loss",
+        "accuracy",
+        "true_positive",
+        "false_positive",
+        "true_negative",
+        "false_negative",
+        "business_cost"
+      ],
+      "title": "BinaryClassificationMetrics",
+      "type": "object"
+    },
+    "CandidateAcceptanceTransition": {
+      "additionalProperties": false,
+      "description": "Append-only evidence for one terminal candidate lifecycle transition.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "transition_id": {
+          "pattern": "^mst_[0-9a-f-]{36}$",
+          "title": "Transition Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "experiment_id": {
+          "pattern": "^exp_[0-9a-f-]{36}$",
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "model_version_id": {
+          "pattern": "^mdl_[0-9a-f-]{36}$",
+          "title": "Model Version Id",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "candidate_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Candidate Manifest Sha256",
+          "type": "string"
+        },
+        "approval_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Approval Request Sha256",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "accept",
+            "reject"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "from_state": {
+          "const": "candidate",
+          "default": "candidate",
+          "title": "From State",
+          "type": "string"
+        },
+        "to_state": {
+          "enum": [
+            "accepted",
+            "rejected"
+          ],
+          "title": "To State",
+          "type": "string"
+        },
+        "approval_evaluation": {
+          "$ref": "#/$defs/ApprovalEvaluation"
+        },
+        "triggering_decision_id": {
+          "pattern": "^apd_[0-9a-f-]{36}$",
+          "title": "Triggering Decision Id",
+          "type": "string"
+        },
+        "transitioned_at": {
+          "format": "date-time",
+          "title": "Transitioned At",
+          "type": "string"
+        },
+        "transitioned_by": {
+          "pattern": "^usr_[0-9a-f-]{36}$",
+          "title": "Transitioned By",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transition_id",
+        "organization_id",
+        "project_id",
+        "experiment_id",
+        "model_version_id",
+        "approval_id",
+        "candidate_manifest_sha256",
+        "approval_request_sha256",
+        "action",
+        "to_state",
+        "approval_evaluation",
+        "triggering_decision_id",
+        "transitioned_at",
+        "transitioned_by",
+        "correlation_id"
+      ],
+      "title": "CandidateAcceptanceTransition",
+      "type": "object"
+    },
+    "CandidateArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "enum": [
+            "application/zip",
+            "application/json",
+            "text/markdown"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "media_type",
+        "byte_size",
+        "sha256"
+      ],
+      "title": "CandidateArtifact",
+      "type": "object"
+    },
+    "CandidateExperimentManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "experiment_id": {
+          "pattern": "^exp_[0-9a-f-]{36}$",
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "training_run_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Training Run Id",
+          "type": "string"
+        },
+        "model_version_id": {
+          "pattern": "^mdl_[0-9a-f-]{36}$",
+          "title": "Model Version Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "plan_id": {
+          "pattern": "^pln_[0-9a-f-]{36}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "preparation_run_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Preparation Run Id",
+          "type": "string"
+        },
+        "baseline_experiment_id": {
+          "pattern": "^exp_[0-9a-f-]{36}$",
+          "title": "Baseline Experiment Id",
+          "type": "string"
+        },
+        "baseline_model_version_id": {
+          "pattern": "^mdl_[0-9a-f-]{36}$",
+          "title": "Baseline Model Version Id",
+          "type": "string"
+        },
+        "baseline_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Baseline Manifest Sha256",
+          "type": "string"
+        },
+        "prepared_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Prepared Manifest Sha256",
+          "type": "string"
+        },
+        "plan_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan Sha256",
+          "type": "string"
+        },
+        "partition_sha256s": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/PreparedPartitionKind"
+          },
+          "title": "Partition Sha256S",
+          "type": "object"
+        },
+        "engine": {
+          "const": "autogluon_tabular",
+          "default": "autogluon_tabular",
+          "title": "Engine",
+          "type": "string"
+        },
+        "engine_version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "random_seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Random Seed",
+          "type": "integer"
+        },
+        "reproducibility": {
+          "const": "seeded_best_effort",
+          "default": "seeded_best_effort",
+          "title": "Reproducibility",
+          "type": "string"
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/CandidateResourceBudget"
+        },
+        "resource_usage": {
+          "$ref": "#/$defs/CandidateResourceUsage"
+        },
+        "allowed_model_types": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Allowed Model Types",
+          "type": "array"
+        },
+        "selected_model_name": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Selected Model Name",
+          "type": "string"
+        },
+        "selected_model_type": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Selected Model Type",
+          "type": "string"
+        },
+        "primary_metric": {
+          "const": "roc_auc",
+          "default": "roc_auc",
+          "title": "Primary Metric",
+          "type": "string"
+        },
+        "leaderboard": {
+          "items": {
+            "$ref": "#/$defs/CandidateLeaderboardEntry"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Leaderboard",
+          "type": "array"
+        },
+        "selected_threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Selected Threshold",
+          "type": "number"
+        },
+        "threshold_selected_on": {
+          "const": "validation",
+          "default": "validation",
+          "title": "Threshold Selected On",
+          "type": "string"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/BinaryClassificationMetrics"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "baseline_comparisons": {
+          "items": {
+            "$ref": "#/$defs/BaselineComparison"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Baseline Comparisons",
+          "type": "array"
+        },
+        "test_evaluated_once": {
+          "const": true,
+          "default": true,
+          "title": "Test Evaluated Once",
+          "type": "boolean"
+        },
+        "selection_used_test_data": {
+          "const": false,
+          "default": false,
+          "title": "Selection Used Test Data",
+          "type": "boolean"
+        },
+        "explanation_method": {
+          "const": "autogluon_feature_importance",
+          "default": "autogluon_feature_importance",
+          "title": "Explanation Method",
+          "type": "string"
+        },
+        "feature_importance": {
+          "items": {
+            "$ref": "#/$defs/CandidateFeatureImportance"
+          },
+          "minItems": 1,
+          "title": "Feature Importance",
+          "type": "array"
+        },
+        "recommendation": {
+          "$ref": "#/$defs/CandidateRecommendation"
+        },
+        "recommendation_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Recommendation Reasons",
+          "type": "array"
+        },
+        "model_state": {
+          "enum": [
+            "registered",
+            "candidate"
+          ],
+          "title": "Model State",
+          "type": "string"
+        },
+        "approval_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ApprovalRequest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "approval_request_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approval Request Sha256"
+        },
+        "tracking_backend": {
+          "$ref": "#/$defs/ExperimentTrackingBackend",
+          "default": "local_evidence"
+        },
+        "tracking_experiment_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tracking Experiment Id"
+        },
+        "tracking_run_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tracking Run Id"
+        },
+        "model_artifact": {
+          "$ref": "#/$defs/CandidateArtifact"
+        },
+        "signature_artifact": {
+          "$ref": "#/$defs/CandidateArtifact"
+        },
+        "metrics_artifact": {
+          "$ref": "#/$defs/CandidateArtifact"
+        },
+        "leaderboard_artifact": {
+          "$ref": "#/$defs/CandidateArtifact"
+        },
+        "explanation_artifact": {
+          "$ref": "#/$defs/CandidateArtifact"
+        },
+        "model_card_artifact": {
+          "$ref": "#/$defs/CandidateArtifact"
+        },
+        "manifest_uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Manifest Uri",
+          "type": "string"
+        },
+        "code_image_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Code Image Digest",
+          "type": "string"
+        },
+        "authorized_at": {
+          "format": "date-time",
+          "title": "Authorized At",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "created_by": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Created By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "training_run_id",
+        "model_version_id",
+        "organization_id",
+        "project_id",
+        "plan_id",
+        "preparation_run_id",
+        "baseline_experiment_id",
+        "baseline_model_version_id",
+        "baseline_manifest_sha256",
+        "prepared_manifest_sha256",
+        "plan_sha256",
+        "partition_sha256s",
+        "engine_version",
+        "random_seed",
+        "resource_budget",
+        "resource_usage",
+        "allowed_model_types",
+        "selected_model_name",
+        "selected_model_type",
+        "leaderboard",
+        "selected_threshold",
+        "metrics",
+        "baseline_comparisons",
+        "feature_importance",
+        "recommendation",
+        "recommendation_reasons",
+        "model_state",
+        "model_artifact",
+        "signature_artifact",
+        "metrics_artifact",
+        "leaderboard_artifact",
+        "explanation_artifact",
+        "model_card_artifact",
+        "manifest_uri",
+        "code_image_digest",
+        "authorized_at",
+        "created_at",
+        "created_by"
+      ],
+      "title": "CandidateExperimentManifest",
+      "type": "object"
+    },
+    "CandidateFeatureImportance": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Feature",
+          "type": "string"
+        },
+        "importance": {
+          "title": "Importance",
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature",
+        "importance"
+      ],
+      "title": "CandidateFeatureImportance",
+      "type": "object"
+    },
+    "CandidateLeaderboardEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "exclusiveMinimum": 0,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "model_name": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_type": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Model Type",
+          "type": "string"
+        },
+        "validation_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Validation Score",
+          "type": "number"
+        },
+        "fit_time_seconds": {
+          "minimum": 0,
+          "title": "Fit Time Seconds",
+          "type": "number"
+        },
+        "validation_prediction_time_seconds": {
+          "minimum": 0,
+          "title": "Validation Prediction Time Seconds",
+          "type": "number"
+        },
+        "selected": {
+          "title": "Selected",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rank",
+        "model_name",
+        "model_type",
+        "validation_score",
+        "fit_time_seconds",
+        "validation_prediction_time_seconds",
+        "selected"
+      ],
+      "title": "CandidateLeaderboardEntry",
+      "type": "object"
+    },
+    "CandidateRecommendation": {
+      "enum": [
+        "nominate",
+        "no_go"
+      ],
+      "title": "CandidateRecommendation",
+      "type": "string"
+    },
+    "CandidateResourceBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "time_limit_seconds": {
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "title": "Time Limit Seconds",
+          "type": "integer"
+        },
+        "cpu_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 256,
+          "title": "Cpu Count",
+          "type": "integer"
+        },
+        "memory_limit_gb": {
+          "exclusiveMinimum": 0,
+          "maximum": 4096,
+          "title": "Memory Limit Gb",
+          "type": "number"
+        },
+        "gpu_count": {
+          "maximum": 32,
+          "minimum": 0,
+          "title": "Gpu Count",
+          "type": "integer"
+        },
+        "candidate_limit": {
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Candidate Limit",
+          "type": "integer"
+        },
+        "max_estimated_cost_usd": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000,
+          "title": "Max Estimated Cost Usd",
+          "type": "number"
+        },
+        "cpu_hour_cost_usd": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Cpu Hour Cost Usd",
+          "type": "number"
+        },
+        "gpu_hour_cost_usd": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Gpu Hour Cost Usd",
+          "type": "number"
+        },
+        "fit_strategy": {
+          "const": "sequential",
+          "default": "sequential",
+          "title": "Fit Strategy",
+          "type": "string"
+        },
+        "memory_enforcement": {
+          "const": "autogluon_soft_limit",
+          "default": "autogluon_soft_limit",
+          "title": "Memory Enforcement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time_limit_seconds",
+        "cpu_count",
+        "memory_limit_gb",
+        "gpu_count",
+        "candidate_limit",
+        "max_estimated_cost_usd",
+        "cpu_hour_cost_usd",
+        "gpu_hour_cost_usd"
+      ],
+      "title": "CandidateResourceBudget",
+      "type": "object"
+    },
+    "CandidateResourceUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "training_duration_seconds": {
+          "minimum": 0,
+          "title": "Training Duration Seconds",
+          "type": "number"
+        },
+        "validation_inference_latency_ms_per_row": {
+          "minimum": 0,
+          "title": "Validation Inference Latency Ms Per Row",
+          "type": "number"
+        },
+        "trained_model_count": {
+          "exclusiveMinimum": 0,
+          "title": "Trained Model Count",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "minimum": 0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "cost_budget_adhered": {
+          "title": "Cost Budget Adhered",
+          "type": "boolean"
+        },
+        "budget_adhered": {
+          "title": "Budget Adhered",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "training_duration_seconds",
+        "validation_inference_latency_ms_per_row",
+        "trained_model_count",
+        "estimated_cost_usd",
+        "cost_budget_adhered",
+        "budget_adhered"
+      ],
+      "title": "CandidateResourceUsage",
+      "type": "object"
+    },
+    "ExperimentTrackingBackend": {
+      "enum": [
+        "local_evidence",
+        "mlflow_rest"
+      ],
+      "title": "ExperimentTrackingBackend",
+      "type": "string"
+    },
+    "PreparedPartitionKind": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "title": "PreparedPartitionKind",
+      "type": "string"
+    },
+    "ResourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_type": {
+          "$ref": "#/$defs/ResourceType"
+        },
+        "resource_id": {
+          "maxLength": 40,
+          "minLength": 40,
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Sha256"
+        }
+      },
+      "required": [
+        "resource_type",
+        "resource_id"
+      ],
+      "title": "ResourceReference",
+      "type": "object"
+    },
+    "ResourceType": {
+      "enum": [
+        "organization",
+        "project",
+        "source",
+        "dataset_version",
+        "profile",
+        "pipeline_plan",
+        "run",
+        "model_version",
+        "deployment",
+        "approval",
+        "promotion",
+        "label_batch",
+        "monitoring_window",
+        "monitoring_evaluation",
+        "retraining_proposal",
+        "artifact"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Candidate, immutable decisions, current state, and freshly derived outcome.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "candidate": {
+      "$ref": "#/$defs/CandidateExperimentManifest"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/ApprovalDecision"
+      },
+      "title": "Decisions",
+      "type": "array"
+    },
+    "evaluation": {
+      "$ref": "#/$defs/ApprovalEvaluation"
+    },
+    "model_state": {
+      "enum": [
+        "candidate",
+        "accepted",
+        "rejected"
+      ],
+      "title": "Model State",
+      "type": "string"
+    },
+    "transition": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CandidateAcceptanceTransition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "candidate",
+    "evaluation",
+    "model_state"
+  ],
+  "title": "CandidateAcceptanceReview",
+  "type": "object"
+}

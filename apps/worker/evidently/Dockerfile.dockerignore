@@ -1,0 +1,13 @@
+**
+!apps/
+!apps/worker/
+!apps/worker/evidently/
+!apps/worker/evidently/requirements.lock
+!apps/worker/evidently/acceptance_fixture.py
+!packages/
+!packages/python/
+!packages/python/nunmai_adapters/
+!packages/python/nunmai_adapters/monitoring.py
+**/__pycache__/
+**/*.pyc
+**/*.pyo

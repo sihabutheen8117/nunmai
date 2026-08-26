@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "environment": "staging",
+  "deployment_model": "hosted_kubernetes",
+  "runtime": "kubernetes",
+  "namespace": "nunmai-staging",
+  "security": {
+    "identity_provider": "keycloak_oidc",
+    "authorization_provider": "opa",
+    "secret_provider": "openbao",
+    "development_tenant_header_enabled": false,
+    "tls_required": true,
+    "default_deny_network_policy": true,
+    "postgres_rls_forced": true,
+    "workload_identity_required": true,
+    "image_digests_required": true,
+    "signed_images_required": false,
+    "unrestricted_egress_allowed": false
+  },
+  "data_protection": {
+    "region": "non-production-region",
+    "residency_policy_reference": "policy://staging/synthetic-data-only",
+    "encrypted_in_transit": true,
+    "encrypted_at_rest": true,
+    "backups_enabled": true,
+    "restore_test_evidence_reference": null
+  },
+  "services": [
+    {"name": "web", "enabled": true, "mode": "workload", "exposure": "public_ingress", "replicas": 2, "image": "registry.example.invalid/nunmai/web@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "service_account": "nunmai-web", "handles_tenant_data": false},
+    {"name": "api", "enabled": true, "mode": "workload", "exposure": "public_ingress", "replicas": 2, "image": "registry.example.invalid/nunmai/api@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "service_account": "nunmai-api", "handles_tenant_data": true},
+    {"name": "worker", "enabled": true, "mode": "workload", "exposure": "cluster_internal", "replicas": 2, "image": "registry.example.invalid/nunmai/worker@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "service_account": "nunmai-worker", "handles_tenant_data": true},
+    {"name": "serving", "enabled": true, "mode": "workload", "exposure": "public_ingress", "replicas": 2, "image": "registry.example.invalid/nunmai/serving@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "service_account": "nunmai-serving", "handles_tenant_data": true},
+    {"name": "postgresql", "enabled": true, "mode": "workload", "exposure": "cluster_internal", "replicas": 1, "image": "registry.example.invalid/platform/postgresql@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "service_account": "nunmai-postgresql", "handles_tenant_data": true},
+    {"name": "object_storage", "enabled": true, "mode": "workload", "exposure": "cluster_internal", "replicas": 1, "image": "registry.example.invalid/platform/object-storage@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "service_account": "nunmai-object-storage", "handles_tenant_data": true},
+    {"name": "orchestrator", "enabled": true, "mode": "workload", "exposure": "cluster_internal", "replicas": 1, "image": "registry.example.invalid/platform/orchestrator@sha256:1111111111111111111111111111111111111111111111111111111111111111", "service_account": "nunmai-orchestrator", "handles_tenant_data": true},
+    {"name": "model_tracking", "enabled": true, "mode": "workload", "exposure": "cluster_internal", "replicas": 1, "image": "registry.example.invalid/platform/model-tracking@sha256:2222222222222222222222222222222222222222222222222222222222222222", "service_account": "nunmai-model-tracking", "handles_tenant_data": true},
+    {"name": "identity", "enabled": true, "mode": "workload", "exposure": "cluster_internal", "replicas": 1, "image": "registry.example.invalid/platform/identity@sha256:3333333333333333333333333333333333333333333333333333333333333333", "service_account": "nunmai-identity", "handles_tenant_data": false},
+    {"name": "policy", "enabled": true, "mode": "workload", "exposure": "cluster_internal", "replicas": 1, "image": "registry.example.invalid/platform/policy@sha256:4444444444444444444444444444444444444444444444444444444444444444", "service_account": "nunmai-policy", "handles_tenant_data": false},
+    {"name": "secrets", "enabled": true, "mode": "workload", "exposure": "cluster_internal", "replicas": 1, "image": "registry.example.invalid/platform/secrets@sha256:5555555555555555555555555555555555555555555555555555555555555555", "service_account": "nunmai-secrets", "handles_tenant_data": false},
+    {"name": "telemetry", "enabled": true, "mode": "workload", "exposure": "cluster_internal", "replicas": 1, "image": "registry.example.invalid/platform/telemetry@sha256:6666666666666666666666666666666666666666666666666666666666666666", "service_account": "nunmai-telemetry", "handles_tenant_data": true}
+  ],
+  "network_flows": [
+    {"source": "web", "destination": "api", "ports": [8000], "purpose": "Product API calls"},
+    {"source": "api", "destination": "postgresql", "ports": [5432], "purpose": "Authoritative metadata persistence"},
+    {"source": "api", "destination": "object_storage", "ports": [9000], "purpose": "Signed artifact operations"},
+    {"source": "api", "destination": "orchestrator", "ports": [3000], "purpose": "Submit and inspect governed runs"},
+    {"source": "api", "destination": "identity", "ports": [8080], "purpose": "OIDC identity operations"},
+    {"source": "api", "destination": "policy", "ports": [8181], "purpose": "Authorization decisions"},
+    {"source": "api", "destination": "secrets", "ports": [8200], "purpose": "Resolve short-lived secret references"},
+    {"source": "api", "destination": "telemetry", "ports": [4317], "purpose": "Export control-plane telemetry"},
+    {"source": "worker", "destination": "postgresql", "ports": [5432], "purpose": "Tenant-scoped task metadata"},
+    {"source": "worker", "destination": "object_storage", "ports": [9000], "purpose": "Immutable artifact publication"},
+    {"source": "worker", "destination": "model_tracking", "ports": [5000], "purpose": "Experiment and model evidence"},
+    {"source": "worker", "destination": "secrets", "ports": [8200], "purpose": "Resolve scoped source credentials"},
+    {"source": "worker", "destination": "telemetry", "ports": [4317], "purpose": "Export task telemetry"},
+    {"source": "serving", "destination": "model_tracking", "ports": [5000], "purpose": "Resolve approved model metadata"},
+    {"source": "serving", "destination": "telemetry", "ports": [4317], "purpose": "Export inference telemetry"}
+  ],
+  "external_egress": [
+    {"source": "worker", "destination_class": "customer_source", "enabled": true, "approval_required": true, "purpose": "Approved source snapshot extraction"},
+    {"source": "worker", "destination_class": "llm_provider", "enabled": false, "approval_required": true, "purpose": "Optional sanitized metadata planning"}
+  ],
+  "release": {
+    "release_eligible": false,
+    "open_decisions": ["staging_uses_placeholder_images", "restore_exercise_pending"]
+  }
+}

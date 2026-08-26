@@ -1,0 +1,155 @@
+name: BentoML packager release acceptance
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - bentoml-packager-v*
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      BENTOML_DO_NOT_TRACK: "true"
+      PYTHONHASHSEED: "0"
+    steps:
+      - name: Check out immutable source revision
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install the governed Python runtime
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: apps/worker/dagster_batch/requirements.lock
+      - name: Validate immutable packager release inputs
+        run: python scripts/validate_bentoml_packager_release.py
+      - name: Install the hash-locked packaging runtime
+        run: >-
+          python -m pip install --only-binary=:all: --require-hashes
+          -r apps/worker/dagster_batch/requirements.lock
+      - name: Verify the resolved packaging environment
+        run: python -m pip check
+      - name: Derive lowercase registry name
+        id: image
+        shell: bash
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}/bentoml-packager-acceptance" >> "$GITHUB_OUTPUT"
+      - name: Authenticate to GitHub Container Registry
+        uses: docker/login-action@af1e73f918a031802d376d3c8bbc3fe56130a9b0 # v4.4.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and verify through the real BentoML CLI packager
+        id: package
+        shell: bash
+        env:
+          PYTHONPATH: packages/python:apps/api:apps/worker/dagster_batch
+        run: |
+          set -euo pipefail
+          python apps/worker/dagster_batch/packager_acceptance_fixture.py \
+            --probe-path bentoml-packager-probe.json \
+            | tee bentoml-packager-release-build.jsonl
+      - name: Publish the generated image and record its registry digest
+        id: publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="${{ steps.image.outputs.name }}:sha-${GITHUB_SHA}"
+          docker tag "${{ steps.package.outputs.local_image_id }}" "$target"
+          docker push "$target"
+          published="$(docker image inspect --format='{{index .RepoDigests 0}}' "$target")"
+          case "$published" in
+            "${{ steps.image.outputs.name }}@sha256:"*) ;;
+            *) echo "registry did not return the expected immutable digest" >&2; exit 1 ;;
+          esac
+          digest="${published##*@}"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$published" > bentoml-packager-release-image.txt
+      - name: Run the published digest without external network access
+        shell: bash
+        run: |
+          set -euo pipefail
+          container="nunmai-bentoml-packager-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cleanup() { docker rm -f "$container" >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          docker run -d --network none --cpus 2 --memory 4g --name "$container" \
+            "${{ steps.image.outputs.name }}@${{ steps.publish.outputs.digest }}"
+          docker cp bentoml-packager-probe.json "$container:/tmp/nunmai-packager-probe.json"
+          docker cp apps/worker/dagster_batch/packager_image_acceptance.py \
+            "$container:/tmp/nunmai-packager-image-acceptance.py"
+          docker exec "$container" python /tmp/nunmai-packager-image-acceptance.py \
+            --probe-path /tmp/nunmai-packager-probe.json \
+            | tee bentoml-packager-release-runtime.jsonl
+      - name: Generate release SBOM and license evidence
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.image.outputs.name }}@${{ steps.publish.outputs.digest }}
+          format: cyclonedx
+          output: bentoml-packager-release-sbom.cdx.json
+          scanners: vuln,license
+          cache: "false"
+      - name: Generate machine-readable vulnerability evidence
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.image.outputs.name }}@${{ steps.publish.outputs.digest }}
+          format: json
+          output: bentoml-packager-release-vulnerabilities.json
+          scanners: vuln
+          exit-code: "0"
+          skip-setup-trivy: "true"
+      - name: Enforce release vulnerability policy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.image.outputs.name }}@${{ steps.publish.outputs.digest }}
+          format: table
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: "false"
+          exit-code: "1"
+          skip-setup-trivy: "true"
+      - name: Install reviewed Cosign release
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Sign immutable image digest with GitHub OIDC
+        run: cosign sign --yes "${{ steps.image.outputs.name }}@${{ steps.publish.outputs.digest }}"
+      - name: Verify keyless image signature
+        run: >-
+          cosign verify --output json
+          --certificate-identity-regexp
+          "^https://github.com/${GITHUB_REPOSITORY}/.github/workflows/bentoml-packager-release.yml@"
+          --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+          "${{ steps.image.outputs.name }}@${{ steps.publish.outputs.digest }}"
+          | tee bentoml-packager-release-signature.json
+      - name: Add GitHub build-provenance attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-name: ${{ steps.image.outputs.name }}
+          subject-digest: ${{ steps.publish.outputs.digest }}
+          push-to-registry: true
+      - name: Remove the ephemeral synthetic probe
+        if: always()
+        shell: bash
+        run: rm -f bentoml-packager-probe.json
+      - name: Preserve release evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: bentoml-packager-release-evidence
+          path: |
+            bentoml-packager-release-image.txt
+            bentoml-packager-release-build.jsonl
+            bentoml-packager-release-runtime.jsonl
+            bentoml-packager-release-sbom.cdx.json
+            bentoml-packager-release-vulnerabilities.json
+            bentoml-packager-release-signature.json
+          if-no-files-found: error
+          retention-days: 90

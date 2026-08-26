@@ -1,0 +1,439 @@
+{
+  "$defs": {
+    "DataProtectionTopology": {
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 2,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "residency_policy_reference": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residency Policy Reference"
+        },
+        "encrypted_in_transit": {
+          "title": "Encrypted In Transit",
+          "type": "boolean"
+        },
+        "encrypted_at_rest": {
+          "title": "Encrypted At Rest",
+          "type": "boolean"
+        },
+        "backups_enabled": {
+          "title": "Backups Enabled",
+          "type": "boolean"
+        },
+        "restore_test_evidence_reference": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Restore Test Evidence Reference"
+        }
+      },
+      "required": [
+        "encrypted_in_transit",
+        "encrypted_at_rest",
+        "backups_enabled"
+      ],
+      "title": "DataProtectionTopology",
+      "type": "object"
+    },
+    "DeploymentModel": {
+      "enum": [
+        "developer_workstation",
+        "hosted_kubernetes",
+        "customer_managed_kubernetes"
+      ],
+      "title": "DeploymentModel",
+      "type": "string"
+    },
+    "EnvironmentKind": {
+      "enum": [
+        "local",
+        "staging",
+        "production"
+      ],
+      "title": "EnvironmentKind",
+      "type": "string"
+    },
+    "Exposure": {
+      "enum": [
+        "public_ingress",
+        "cluster_internal",
+        "host_loopback",
+        "none"
+      ],
+      "title": "Exposure",
+      "type": "string"
+    },
+    "ExternalEgressRule": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/ServiceName"
+        },
+        "destination_class": {
+          "enum": [
+            "customer_source",
+            "identity_provider",
+            "notification_provider",
+            "llm_provider"
+          ],
+          "title": "Destination Class",
+          "type": "string"
+        },
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "approval_required": {
+          "title": "Approval Required",
+          "type": "boolean"
+        },
+        "purpose": {
+          "maxLength": 200,
+          "minLength": 3,
+          "title": "Purpose",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "destination_class",
+        "enabled",
+        "approval_required",
+        "purpose"
+      ],
+      "title": "ExternalEgressRule",
+      "type": "object"
+    },
+    "NetworkFlow": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/ServiceName"
+        },
+        "destination": {
+          "$ref": "#/$defs/ServiceName"
+        },
+        "ports": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Ports",
+          "type": "array"
+        },
+        "purpose": {
+          "maxLength": 200,
+          "minLength": 3,
+          "title": "Purpose",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "destination",
+        "ports",
+        "purpose"
+      ],
+      "title": "NetworkFlow",
+      "type": "object"
+    },
+    "ReleaseTopology": {
+      "additionalProperties": false,
+      "properties": {
+        "release_eligible": {
+          "title": "Release Eligible",
+          "type": "boolean"
+        },
+        "open_decisions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Open Decisions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "release_eligible"
+      ],
+      "title": "ReleaseTopology",
+      "type": "object"
+    },
+    "RuntimeKind": {
+      "enum": [
+        "docker_compose",
+        "kubernetes"
+      ],
+      "title": "RuntimeKind",
+      "type": "string"
+    },
+    "SecurityTopology": {
+      "additionalProperties": false,
+      "properties": {
+        "identity_provider": {
+          "enum": [
+            "development_headers",
+            "keycloak_oidc"
+          ],
+          "title": "Identity Provider",
+          "type": "string"
+        },
+        "authorization_provider": {
+          "enum": [
+            "development_checks",
+            "opa"
+          ],
+          "title": "Authorization Provider",
+          "type": "string"
+        },
+        "secret_provider": {
+          "enum": [
+            "local_environment",
+            "openbao"
+          ],
+          "title": "Secret Provider",
+          "type": "string"
+        },
+        "development_tenant_header_enabled": {
+          "title": "Development Tenant Header Enabled",
+          "type": "boolean"
+        },
+        "tls_required": {
+          "title": "Tls Required",
+          "type": "boolean"
+        },
+        "default_deny_network_policy": {
+          "title": "Default Deny Network Policy",
+          "type": "boolean"
+        },
+        "postgres_rls_forced": {
+          "title": "Postgres Rls Forced",
+          "type": "boolean"
+        },
+        "workload_identity_required": {
+          "title": "Workload Identity Required",
+          "type": "boolean"
+        },
+        "image_digests_required": {
+          "title": "Image Digests Required",
+          "type": "boolean"
+        },
+        "signed_images_required": {
+          "title": "Signed Images Required",
+          "type": "boolean"
+        },
+        "unrestricted_egress_allowed": {
+          "title": "Unrestricted Egress Allowed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "identity_provider",
+        "authorization_provider",
+        "secret_provider",
+        "development_tenant_header_enabled",
+        "tls_required",
+        "default_deny_network_policy",
+        "postgres_rls_forced",
+        "workload_identity_required",
+        "image_digests_required",
+        "signed_images_required",
+        "unrestricted_egress_allowed"
+      ],
+      "title": "SecurityTopology",
+      "type": "object"
+    },
+    "ServiceMode": {
+      "enum": [
+        "workload",
+        "host_process",
+        "managed_external"
+      ],
+      "title": "ServiceMode",
+      "type": "string"
+    },
+    "ServiceName": {
+      "enum": [
+        "web",
+        "api",
+        "worker",
+        "serving",
+        "postgresql",
+        "object_storage",
+        "orchestrator",
+        "model_tracking",
+        "identity",
+        "policy",
+        "secrets",
+        "telemetry"
+      ],
+      "title": "ServiceName",
+      "type": "string"
+    },
+    "ServiceTopology": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/ServiceName"
+        },
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "mode": {
+          "$ref": "#/$defs/ServiceMode"
+        },
+        "exposure": {
+          "$ref": "#/$defs/Exposure"
+        },
+        "replicas": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Replicas",
+          "type": "integer"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image"
+        },
+        "service_account": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service Account"
+        },
+        "handles_tenant_data": {
+          "title": "Handles Tenant Data",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "enabled",
+        "mode",
+        "exposure",
+        "replicas",
+        "handles_tenant_data"
+      ],
+      "title": "ServiceTopology",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "environment": {
+      "$ref": "#/$defs/EnvironmentKind"
+    },
+    "deployment_model": {
+      "$ref": "#/$defs/DeploymentModel"
+    },
+    "runtime": {
+      "$ref": "#/$defs/RuntimeKind"
+    },
+    "namespace": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Namespace",
+      "type": "string"
+    },
+    "security": {
+      "$ref": "#/$defs/SecurityTopology"
+    },
+    "data_protection": {
+      "$ref": "#/$defs/DataProtectionTopology"
+    },
+    "services": {
+      "items": {
+        "$ref": "#/$defs/ServiceTopology"
+      },
+      "minItems": 1,
+      "title": "Services",
+      "type": "array"
+    },
+    "network_flows": {
+      "items": {
+        "$ref": "#/$defs/NetworkFlow"
+      },
+      "title": "Network Flows",
+      "type": "array"
+    },
+    "external_egress": {
+      "items": {
+        "$ref": "#/$defs/ExternalEgressRule"
+      },
+      "title": "External Egress",
+      "type": "array"
+    },
+    "release": {
+      "$ref": "#/$defs/ReleaseTopology"
+    }
+  },
+  "required": [
+    "environment",
+    "deployment_model",
+    "runtime",
+    "namespace",
+    "security",
+    "data_protection",
+    "services",
+    "release"
+  ],
+  "title": "EnvironmentTopology",
+  "type": "object"
+}

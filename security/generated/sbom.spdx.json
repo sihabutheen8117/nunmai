@@ -1,0 +1,2985 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "creationInfo": {
+    "created": "2026-08-24T12:00:00Z",
+    "creators": [
+      "Tool: Nunmai deterministic supply-chain generator v1"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://sbom.nunmai.invalid/spdx/nunmai-platform/0.1.0/e6b8eafb5b2ad8b129f54e24ab9c3a39775f9f0016730cf17373bc5936d206e1",
+  "name": "nunmai-platform-0.1.0-sbom",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-npm-agent-base-59e6fe78cfca48d8",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/agent-base@7.1.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "agent-base",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "7.1.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-ansi-colors-590faf3d830ec0f0",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/ansi-colors/-/ansi-colors-4.1.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/ansi-colors@4.1.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "ansi-colors",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "4.1.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-argparse-399f6cf9ddf3d48a",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/argparse@2.0.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Python-2.0",
+      "name": "argparse",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.0.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-babel-code-frame-343859aabe9ceb89",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.7.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40babel/code-frame@7.29.7",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@babel/code-frame",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "7.29.7"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-babel-helper-validator-identifier-ef74316a9ccb4931",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.29.7.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40babel/helper-validator-identifier@7.29.7",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@babel/helper-validator-identifier",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "7.29.7"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-balanced-match-e01b4e5a5ae2db64",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/balanced-match@1.0.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "balanced-match",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.0.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-baseline-browser-mapping-90192396dc82e713",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.18.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/baseline-browser-mapping@2.11.18",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "baseline-browser-mapping",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.11.18"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-brace-expansion-35884d19207ebd88",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.4.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/brace-expansion@2.1.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "brace-expansion",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.1.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-caniuse-lite-00841169ec2a8e4b",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001809.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/caniuse-lite@1.0.30001809",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "CC-BY-4.0",
+      "name": "caniuse-lite",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.0.30001809"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-change-case-0a2f117e984fd5fc",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/change-case/-/change-case-5.4.4.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/change-case@5.4.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "change-case",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "5.4.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-client-only-08c6bfad165c5f2d",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/client-only/-/client-only-0.0.1.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/client-only@0.0.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "client-only",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.0.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-colorette-5c2e7cfaa4fabf99",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/colorette/-/colorette-1.4.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/colorette@1.4.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "colorette",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.4.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-csstype-4521817f218734bd",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/csstype@3.2.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "csstype",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "3.2.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-debug-82131a0549135bd3",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/debug@4.4.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "debug",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "4.4.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-detect-libc-01c88833bd91541a",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/detect-libc@2.1.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "detect-libc",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.1.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-emnapi-runtime-159b7d555142bd5f",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40emnapi/runtime@1.11.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@emnapi/runtime",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.11.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-fast-deep-equal-bd28a7907e884f4e",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/fast-deep-equal@3.1.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "fast-deep-equal",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "3.1.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-https-proxy-agent-1a0c3f37dc056e96",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/https-proxy-agent@7.0.6",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "https-proxy-agent",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "7.0.6"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-colour-ad02a4dd1c663178",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/colour@1.1.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@img/colour",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.1.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-darwin-arm64-71af680e41ba8b24",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-darwin-arm64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-darwin-arm64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-darwin-x64-458fa591623963f6",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-darwin-x64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-darwin-x64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-freebsd-wasm32-b744b067fe54b92c",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-freebsd-wasm32@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-freebsd-wasm32",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-darwin-arm64-238eca3e496f991f",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-darwin-arm64@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-darwin-arm64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-darwin-x64-b66915546056d1c2",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-darwin-x64/-/sharp-libvips-darwin-x64-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-darwin-x64@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-darwin-x64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-linux-arm-09d73b7000e3c54c",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm/-/sharp-libvips-linux-arm-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-linux-arm@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-linux-arm",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-linux-arm64-9e0c230c0fc77822",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm64/-/sharp-libvips-linux-arm64-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-linux-arm64@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-linux-arm64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-linux-ppc64-e87d7fa5a5c25575",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-linux-ppc64/-/sharp-libvips-linux-ppc64-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-linux-ppc64@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-linux-ppc64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-linux-riscv64-780bdcdce71cb7a8",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-linux-riscv64/-/sharp-libvips-linux-riscv64-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-linux-riscv64@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-linux-riscv64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-linux-s390x-c1f2b114887a42ce",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-linux-s390x/-/sharp-libvips-linux-s390x-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-linux-s390x@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-linux-s390x",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-linux-x64-4b08d8f5236ba8d3",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-linux-x64@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-linux-x64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-linuxmusl-arm64-bdd3ed1d5482cc75",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-arm64/-/sharp-libvips-linuxmusl-arm64-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-linuxmusl-arm64@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-linuxmusl-arm64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-libvips-linuxmusl-x64-0a65d33d764336cf",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-linuxmusl-x64@1.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-or-later",
+      "name": "@img/sharp-libvips-linuxmusl-x64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-linux-arm-e38511e22d187e3f",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-linux-arm/-/sharp-linux-arm-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-linux-arm@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-linux-arm",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-linux-arm64-6ed6068595d2541e",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-linux-arm64/-/sharp-linux-arm64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-linux-arm64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-linux-arm64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-linux-ppc64-5d6326ef607167dd",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-linux-ppc64/-/sharp-linux-ppc64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-linux-ppc64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-linux-ppc64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-linux-riscv64-71b4467968079c57",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-linux-riscv64/-/sharp-linux-riscv64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-linux-riscv64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-linux-riscv64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-linux-s390x-3dc64c53570a950e",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-linux-s390x/-/sharp-linux-s390x-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-linux-s390x@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-linux-s390x",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-linux-x64-5c4b7ae7b5953bd7",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-linux-x64/-/sharp-linux-x64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-linux-x64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-linux-x64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-linuxmusl-arm64-9a5ee00bf35af58c",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-linuxmusl-arm64/-/sharp-linuxmusl-arm64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-linuxmusl-arm64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-linuxmusl-arm64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-linuxmusl-x64-1c770a69daa196c5",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-linuxmusl-x64/-/sharp-linuxmusl-x64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-linuxmusl-x64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-linuxmusl-x64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-wasm32-12adcc86811a9b0b",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-wasm32@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+      "name": "@img/sharp-wasm32",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-webcontainers-wasm32-3df721799742a14d",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-webcontainers-wasm32/-/sharp-webcontainers-wasm32-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-webcontainers-wasm32@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@img/sharp-webcontainers-wasm32",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-win32-arm64-e90e5e532ffcf403",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-win32-arm64/-/sharp-win32-arm64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-win32-arm64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0 AND LGPL-3.0-or-later",
+      "name": "@img/sharp-win32-arm64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-win32-ia32-001bbe656240a0e9",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-win32-ia32/-/sharp-win32-ia32-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-win32-ia32@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0 AND LGPL-3.0-or-later",
+      "name": "@img/sharp-win32-ia32",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-img-sharp-win32-x64-01b0648037edef10",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40img/sharp-win32-x64@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0 AND LGPL-3.0-or-later",
+      "name": "@img/sharp-win32-x64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-index-to-position-5429bc41e0f7c61d",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/index-to-position/-/index-to-position-1.2.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/index-to-position@1.2.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "index-to-position",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.2.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-js-levenshtein-2395d543a42fa778",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/js-levenshtein/-/js-levenshtein-1.1.6.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/js-levenshtein@1.1.6",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "js-levenshtein",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.1.6"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-js-tokens-0e4f05d26010299a",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/js-tokens@4.0.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "js-tokens",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "4.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-js-yaml-fb10816f27a1a087",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.1.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/js-yaml@4.3.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "js-yaml",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "4.3.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-json-schema-traverse-03a77abcb16040b9",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/json-schema-traverse@1.0.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "json-schema-traverse",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-minimatch-1477ccc40a2fb86b",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/minimatch/-/minimatch-5.1.9.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/minimatch@5.1.9",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "ISC",
+      "name": "minimatch",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "5.1.9"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-ms-8f9a0f49530faa3b",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/ms@2.1.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "ms",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.1.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-nanoid-8616cf920cb2ee2c",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.18.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/nanoid@3.3.18",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "nanoid",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "3.3.18"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-6d1869b1c20b495f",
+      "comment": "lock ecosystem=npm; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/next/-/next-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/next@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "next",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-env-b00e44182b7bb603",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@next/env/-/env-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40next/env@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@next/env",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-swc-darwin-arm64-6039ec1e7cc72ffa",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40next/swc-darwin-arm64@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@next/swc-darwin-arm64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-swc-darwin-x64-71420e5b4826dcf8",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40next/swc-darwin-x64@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@next/swc-darwin-x64",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-swc-linux-arm64-gnu-42c7cf40dc185eb9",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40next/swc-linux-arm64-gnu@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@next/swc-linux-arm64-gnu",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-swc-linux-arm64-musl-d25f4e594f4d2ac1",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40next/swc-linux-arm64-musl@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@next/swc-linux-arm64-musl",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-swc-linux-x64-gnu-1bab6469b024af66",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40next/swc-linux-x64-gnu@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@next/swc-linux-x64-gnu",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-swc-linux-x64-musl-cb9f736be0349168",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40next/swc-linux-x64-musl@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@next/swc-linux-x64-musl",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-swc-win32-arm64-msvc-3bb880b2f775d9ff",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40next/swc-win32-arm64-msvc@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@next/swc-win32-arm64-msvc",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-next-swc-win32-x64-msvc-ac213554b6dcaa41",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.3.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40next/swc-win32-x64-msvc@16.3.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@next/swc-win32-x64-msvc",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "16.3.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-openapi-typescript-68cbf6f6bf8d3374",
+      "comment": "lock ecosystem=npm; direct=true; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/openapi-typescript/-/openapi-typescript-7.13.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/openapi-typescript@7.13.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "openapi-typescript",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "7.13.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-parse-json-102a008c00eea323",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/parse-json/-/parse-json-8.3.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/parse-json@8.3.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "parse-json",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "8.3.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-picocolors-a88a90f108bb49f6",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/picocolors@1.1.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "ISC",
+      "name": "picocolors",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.1.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-pluralize-d1920374e8a66402",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/pluralize/-/pluralize-8.0.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/pluralize@8.0.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "pluralize",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "8.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-postcss-25cc0a9e6bde8fd2",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/postcss/-/postcss-8.5.23.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/postcss@8.5.23",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "postcss",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "8.5.23"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-react-9fbe44c6feb7f288",
+      "comment": "lock ecosystem=npm; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/react/-/react-19.2.8.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/react@19.2.8",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "react",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "19.2.8"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-react-dom-bea7598eba69130f",
+      "comment": "lock ecosystem=npm; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.8.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/react-dom@19.2.8",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "react-dom",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "19.2.8"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-redocly-ajv-77d038c6698acff9",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@redocly/ajv/-/ajv-8.11.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40redocly/ajv@8.11.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@redocly/ajv",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "8.11.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-redocly-config-fb99cf816109e822",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@redocly/config/-/config-0.22.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40redocly/config@0.22.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@redocly/config",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.22.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-redocly-openapi-core-bec07ab273e52973",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@redocly/openapi-core/-/openapi-core-1.34.19.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40redocly/openapi-core@1.34.19",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@redocly/openapi-core",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.34.19"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-require-from-string-34728cb1d06e69a4",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/require-from-string@2.0.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "require-from-string",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.0.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-scheduler-f73ff41c8cdf6e19",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/scheduler@0.27.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "scheduler",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.27.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-semver-bc87149f1662bf33",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/semver@7.8.5",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "ISC",
+      "name": "semver",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "7.8.5"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-sharp-1052e31332566df4",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=true; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/sharp/-/sharp-0.35.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/sharp@0.35.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "sharp",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.35.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-source-map-js-0b60547f0974ced4",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/source-map-js@1.2.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "source-map-js",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.2.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-styled-jsx-a347891c6d793025",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/styled-jsx/-/styled-jsx-5.1.6.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/styled-jsx@5.1.6",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "styled-jsx",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "5.1.6"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-supports-color-268acdf4c5382286",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/supports-color/-/supports-color-10.2.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/supports-color@10.2.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "supports-color",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "10.2.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-swc-helpers-6e7d4559e8b39a5e",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.23.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40swc/helpers@0.5.23",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "@swc/helpers",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.5.23"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-tslib-c240f4de307d7ec8",
+      "comment": "lock ecosystem=npm; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/tslib@2.8.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "0BSD",
+      "name": "tslib",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.8.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-type-fest-5fe2ef148f3b5cdc",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/type-fest/-/type-fest-4.41.0.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/type-fest@4.41.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "(MIT OR CC0-1.0)",
+      "name": "type-fest",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "4.41.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-types-node-0029b1265edc22c5",
+      "comment": "lock ecosystem=npm; direct=true; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@types/node/-/node-24.13.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40types/node@24.13.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@types/node",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "24.13.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-types-react-dom-f0e11885e4627042",
+      "comment": "lock ecosystem=npm; direct=true; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.5.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40types/react-dom@19.2.5",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@types/react-dom",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "19.2.5"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-types-react-e1f16f1060d8ee7b",
+      "comment": "lock ecosystem=npm; direct=true; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/@types/react/-/react-19.2.18.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40types/react@19.2.18",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "@types/react",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "19.2.18"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-typescript-d9260897aa1c5296",
+      "comment": "lock ecosystem=npm; direct=true; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/typescript@5.9.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "typescript",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "5.9.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-undici-types-3edf397b9d6b1349",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/undici-types/-/undici-types-7.18.2.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/undici-types@7.18.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "undici-types",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "7.18.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-uri-js-replace-a283cb0fd31ca0cf",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/uri-js-replace/-/uri-js-replace-1.0.1.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/uri-js-replace@1.0.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "uri-js-replace",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.0.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-yaml-ast-parser-8b18b7cc47b2e383",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/yaml-ast-parser/-/yaml-ast-parser-0.0.43.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/yaml-ast-parser@0.0.43",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "yaml-ast-parser",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.0.43"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-npm-yargs-parser-4f6ecaa8bec002b9",
+      "comment": "lock ecosystem=npm; direct=false; development=true; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/yargs-parser@21.1.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "ISC",
+      "name": "yargs-parser",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "21.1.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-nunmai-platform",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "nunmai-platform",
+      "primaryPackagePurpose": "APPLICATION",
+      "versionInfo": "0.1.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-annotated-doc-2750b3108d02eac7",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/annotated-doc@0.0.5",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "annotated-doc",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.0.5"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-annotated-types-f4293a3a17f88402",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/annotated-types@0.8.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "annotated-types",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.8.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-anyio-21a3e1c88bf87478",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/anyio@4.14.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "anyio",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "4.14.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-click-21fe63a4ba9c1d1c",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/click@8.4.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "click",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "8.4.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-colorama-3712c69c81a7eb25",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/colorama@0.4.6",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "colorama",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.4.6"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-fastapi-99b1dee6cd0b0ea7",
+      "comment": "lock ecosystem=pypi; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/fastapi@0.141.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "fastapi",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.141.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-h11-a23c38d462a751e9",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/h11@0.16.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "h11",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.16.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-httpcore2-9d92e1dccad5d17c",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/httpcore2@2.10.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "httpcore2",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.10.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-httptools-bfc946d88628702b",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/httptools@0.8.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "httptools",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.8.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-httpx2-be5403482489f6cb",
+      "comment": "lock ecosystem=pypi; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/httpx2@2.10.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "httpx2",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.10.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-idna-b464899e755efdc2",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/idna@3.19",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "idna",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "3.19"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-iniconfig-d6610d68a0e8040c",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/iniconfig@2.3.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "iniconfig",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.3.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-numpy-01ed7fc2f4d6e471",
+      "comment": "lock ecosystem=pypi; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/numpy@2.5.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "name": "numpy",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.5.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-packaging-823403dfa0ae966f",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/packaging@26.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0 OR BSD-2-Clause",
+      "name": "packaging",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "26.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-pluggy-c674c43e163103da",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/pluggy@1.6.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "pluggy",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.6.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-psycopg-aa504b05066a57b6",
+      "comment": "lock ecosystem=pypi; direct=true; development=false; optional=false; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/psycopg@3.3.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-only",
+      "name": "psycopg",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "3.3.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-psycopg-binary-977425dbef84aa74",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=pending_legal_review",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/psycopg-binary@3.3.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-3.0-only",
+      "name": "psycopg-binary",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "3.3.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-pyarrow-1ff318295b902888",
+      "comment": "lock ecosystem=pypi; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/pyarrow@25.0.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "pyarrow",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "25.0.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-pydantic-9b6a143b3f95bec4",
+      "comment": "lock ecosystem=pypi; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/pydantic@2.13.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "pydantic",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.13.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-pydantic-core-1e414874b408a8d8",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/pydantic-core@2.46.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "pydantic-core",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.46.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-pygments-d4d34ef12ec37a34",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/pygments@2.21.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-2-Clause",
+      "name": "pygments",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.21.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-pytest-d0face3e4be4157c",
+      "comment": "lock ecosystem=pypi; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/pytest@9.1.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "pytest",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "9.1.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-python-dotenv-995989e3ca46a50c",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/python-dotenv@1.2.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "python-dotenv",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.2.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-pyyaml-022c4f8abc675551",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/pyyaml@6.0.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "pyyaml",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "6.0.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-starlette-d0aa748e96e88acf",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/starlette@1.6.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "starlette",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.6.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-truststore-5430df32adb04087",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/truststore@0.10.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "truststore",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.10.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-typing-extensions-22d02d9f9becbdd2",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/typing-extensions@4.16.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "PSF-2.0",
+      "name": "typing-extensions",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "4.16.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-typing-inspection-5fb182681a58b1ff",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/typing-inspection@0.4.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "typing-inspection",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.4.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-tzdata-1a0cf0d93219e100",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/tzdata@2026.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "name": "tzdata",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2026.3"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-uvicorn-7a435e9423acbc01",
+      "comment": "lock ecosystem=pypi; direct=true; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/uvicorn@0.52.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "uvicorn",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "0.52.1"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-watchfiles-eb9e9730b409df38",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/watchfiles@1.2.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "name": "watchfiles",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.2.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pypi-websockets-bfcceab2dc5fba36",
+      "comment": "lock ecosystem=pypi; direct=false; development=false; optional=false; license_status=allowed",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:pypi/websockets@17.0.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "websockets",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "17.0.1"
+    }
+  ],
+  "relationships": [
+    {
+      "relatedSpdxElement": "SPDXRef-Package-nunmai-platform",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-agent-base-59e6fe78cfca48d8",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-ansi-colors-590faf3d830ec0f0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-argparse-399f6cf9ddf3d48a",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-babel-code-frame-343859aabe9ceb89",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-babel-helper-validator-identifier-ef74316a9ccb4931",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-balanced-match-e01b4e5a5ae2db64",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-baseline-browser-mapping-90192396dc82e713",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-brace-expansion-35884d19207ebd88",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-caniuse-lite-00841169ec2a8e4b",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-change-case-0a2f117e984fd5fc",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-client-only-08c6bfad165c5f2d",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-colorette-5c2e7cfaa4fabf99",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-csstype-4521817f218734bd",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-debug-82131a0549135bd3",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-detect-libc-01c88833bd91541a",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-emnapi-runtime-159b7d555142bd5f",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-fast-deep-equal-bd28a7907e884f4e",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-https-proxy-agent-1a0c3f37dc056e96",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-colour-ad02a4dd1c663178",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-darwin-arm64-71af680e41ba8b24",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-darwin-x64-458fa591623963f6",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-freebsd-wasm32-b744b067fe54b92c",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-darwin-arm64-238eca3e496f991f",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-darwin-x64-b66915546056d1c2",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-linux-arm-09d73b7000e3c54c",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-linux-arm64-9e0c230c0fc77822",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-linux-ppc64-e87d7fa5a5c25575",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-linux-riscv64-780bdcdce71cb7a8",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-linux-s390x-c1f2b114887a42ce",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-linux-x64-4b08d8f5236ba8d3",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-linuxmusl-arm64-bdd3ed1d5482cc75",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-libvips-linuxmusl-x64-0a65d33d764336cf",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-linux-arm-e38511e22d187e3f",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-linux-arm64-6ed6068595d2541e",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-linux-ppc64-5d6326ef607167dd",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-linux-riscv64-71b4467968079c57",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-linux-s390x-3dc64c53570a950e",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-linux-x64-5c4b7ae7b5953bd7",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-linuxmusl-arm64-9a5ee00bf35af58c",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-linuxmusl-x64-1c770a69daa196c5",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-wasm32-12adcc86811a9b0b",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-webcontainers-wasm32-3df721799742a14d",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-win32-arm64-e90e5e532ffcf403",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-win32-ia32-001bbe656240a0e9",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-img-sharp-win32-x64-01b0648037edef10",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-index-to-position-5429bc41e0f7c61d",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-js-levenshtein-2395d543a42fa778",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-js-tokens-0e4f05d26010299a",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-js-yaml-fb10816f27a1a087",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-json-schema-traverse-03a77abcb16040b9",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-minimatch-1477ccc40a2fb86b",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-ms-8f9a0f49530faa3b",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-nanoid-8616cf920cb2ee2c",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-6d1869b1c20b495f",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-env-b00e44182b7bb603",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-swc-darwin-arm64-6039ec1e7cc72ffa",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-swc-darwin-x64-71420e5b4826dcf8",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-swc-linux-arm64-gnu-42c7cf40dc185eb9",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-swc-linux-arm64-musl-d25f4e594f4d2ac1",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-swc-linux-x64-gnu-1bab6469b024af66",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-swc-linux-x64-musl-cb9f736be0349168",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-swc-win32-arm64-msvc-3bb880b2f775d9ff",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-next-swc-win32-x64-msvc-ac213554b6dcaa41",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-openapi-typescript-68cbf6f6bf8d3374",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-parse-json-102a008c00eea323",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-picocolors-a88a90f108bb49f6",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-pluralize-d1920374e8a66402",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-postcss-25cc0a9e6bde8fd2",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-react-9fbe44c6feb7f288",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-react-dom-bea7598eba69130f",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-redocly-ajv-77d038c6698acff9",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-redocly-config-fb99cf816109e822",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-redocly-openapi-core-bec07ab273e52973",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-require-from-string-34728cb1d06e69a4",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-scheduler-f73ff41c8cdf6e19",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-semver-bc87149f1662bf33",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-sharp-1052e31332566df4",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-source-map-js-0b60547f0974ced4",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-styled-jsx-a347891c6d793025",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-supports-color-268acdf4c5382286",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-swc-helpers-6e7d4559e8b39a5e",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-tslib-c240f4de307d7ec8",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-type-fest-5fe2ef148f3b5cdc",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-types-node-0029b1265edc22c5",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-types-react-dom-f0e11885e4627042",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-types-react-e1f16f1060d8ee7b",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-typescript-d9260897aa1c5296",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-undici-types-3edf397b9d6b1349",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-uri-js-replace-a283cb0fd31ca0cf",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-yaml-ast-parser-8b18b7cc47b2e383",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-npm-yargs-parser-4f6ecaa8bec002b9",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-annotated-doc-2750b3108d02eac7",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-annotated-types-f4293a3a17f88402",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-anyio-21a3e1c88bf87478",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-click-21fe63a4ba9c1d1c",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-colorama-3712c69c81a7eb25",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-fastapi-99b1dee6cd0b0ea7",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-h11-a23c38d462a751e9",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-httpcore2-9d92e1dccad5d17c",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-httptools-bfc946d88628702b",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-httpx2-be5403482489f6cb",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-idna-b464899e755efdc2",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-iniconfig-d6610d68a0e8040c",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-numpy-01ed7fc2f4d6e471",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-packaging-823403dfa0ae966f",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-pluggy-c674c43e163103da",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-psycopg-aa504b05066a57b6",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-psycopg-binary-977425dbef84aa74",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-pyarrow-1ff318295b902888",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-pydantic-9b6a143b3f95bec4",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-pydantic-core-1e414874b408a8d8",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-pygments-d4d34ef12ec37a34",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-pytest-d0face3e4be4157c",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-python-dotenv-995989e3ca46a50c",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-pyyaml-022c4f8abc675551",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-starlette-d0aa748e96e88acf",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-truststore-5430df32adb04087",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-typing-extensions-22d02d9f9becbdd2",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-typing-inspection-5fb182681a58b1ff",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-tzdata-1a0cf0d93219e100",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-uvicorn-7a435e9423acbc01",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-watchfiles-eb9e9730b409df38",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-pypi-websockets-bfcceab2dc5fba36",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-nunmai-platform"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}

@@ -1,0 +1,207 @@
+{
+  "$defs": {
+    "PromotionAction": {
+      "enum": [
+        "promote",
+        "rollback"
+      ],
+      "title": "PromotionAction",
+      "type": "string"
+    },
+    "PromotionGateEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evaluation_passed": {
+          "title": "Evaluation Passed",
+          "type": "boolean"
+        },
+        "signature_passed": {
+          "title": "Signature Passed",
+          "type": "boolean"
+        },
+        "smoke_test_passed": {
+          "title": "Smoke Test Passed",
+          "type": "boolean"
+        },
+        "rollback_pointer_retained": {
+          "title": "Rollback Pointer Retained",
+          "type": "boolean"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/ResourceReference"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evaluation_passed",
+        "signature_passed",
+        "smoke_test_passed",
+        "rollback_pointer_retained",
+        "evidence"
+      ],
+      "title": "PromotionGateEvidence",
+      "type": "object"
+    },
+    "ResourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_type": {
+          "$ref": "#/$defs/ResourceType"
+        },
+        "resource_id": {
+          "maxLength": 40,
+          "minLength": 40,
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Sha256"
+        }
+      },
+      "required": [
+        "resource_type",
+        "resource_id"
+      ],
+      "title": "ResourceReference",
+      "type": "object"
+    },
+    "ResourceType": {
+      "enum": [
+        "organization",
+        "project",
+        "source",
+        "dataset_version",
+        "profile",
+        "pipeline_plan",
+        "run",
+        "model_version",
+        "deployment",
+        "approval",
+        "promotion",
+        "label_batch",
+        "monitoring_window",
+        "monitoring_evaluation",
+        "retraining_proposal",
+        "artifact"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "promotion_id": {
+      "pattern": "^pmt_[0-9a-f-]{36}$",
+      "title": "Promotion Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "action": {
+      "$ref": "#/$defs/PromotionAction"
+    },
+    "target_model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Target Model Version Id",
+      "type": "string"
+    },
+    "target_model_state": {
+      "const": "accepted",
+      "default": "accepted",
+      "title": "Target Model State",
+      "type": "string"
+    },
+    "expected_current_champion_id": {
+      "anyOf": [
+        {
+          "pattern": "^mdl_[0-9a-f-]{36}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Current Champion Id"
+    },
+    "approval_id": {
+      "pattern": "^apr_[0-9a-f-]{36}$",
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "approval_request_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Approval Request Fingerprint",
+      "type": "string"
+    },
+    "gates": {
+      "$ref": "#/$defs/PromotionGateEvidence"
+    },
+    "requested_by": {
+      "pattern": "^usr_[0-9a-f-]{36}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "requested_at": {
+      "format": "date-time",
+      "title": "Requested At",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "promotion_id",
+    "organization_id",
+    "project_id",
+    "action",
+    "target_model_version_id",
+    "approval_id",
+    "approval_request_fingerprint",
+    "gates",
+    "requested_by",
+    "requested_at",
+    "correlation_id",
+    "idempotency_key"
+  ],
+  "title": "ChampionPromotionCommand",
+  "type": "object"
+}

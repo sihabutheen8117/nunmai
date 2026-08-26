@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "ArtifactOrphanResolutionOutcome": {
+      "enum": [
+        "deleted",
+        "already_missing",
+        "retained_reference",
+        "blocked_fingerprint_mismatch"
+      ],
+      "title": "ArtifactOrphanResolutionOutcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "resolution_id": {
+      "pattern": "^obj_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Resolution Id",
+      "type": "string"
+    },
+    "orphan_id": {
+      "pattern": "^obj_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Orphan Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "candidate_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Candidate Sha256",
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "#/$defs/ArtifactOrphanResolutionOutcome"
+    },
+    "artifact_deleted": {
+      "title": "Artifact Deleted",
+      "type": "boolean"
+    },
+    "resolved_at": {
+      "format": "date-time",
+      "title": "Resolved At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^svc_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Created By",
+      "type": "string"
+    }
+  },
+  "required": [
+    "resolution_id",
+    "orphan_id",
+    "organization_id",
+    "project_id",
+    "candidate_sha256",
+    "outcome",
+    "artifact_deleted",
+    "resolved_at",
+    "created_by"
+  ],
+  "title": "ArtifactOrphanResolution",
+  "type": "object"
+}

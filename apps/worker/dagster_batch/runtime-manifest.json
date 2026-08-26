@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "engines": {
+    "autogluon.tabular": "1.6.1",
+    "bentoml": "1.4.39",
+    "dagster": "1.13.15",
+    "psycopg": "3.3.4"
+  },
+  "target": {
+    "container_platform": "linux/amd64",
+    "python_version": "3.13.15",
+    "base_image": "python:3.13.15-slim-bookworm@sha256:0f16c5d35fe6464ee471792ab3bb9116f911b65b3fbf10120c98d2bdc6332f48"
+  },
+  "lock": {
+    "resolver": "uv 0.12.5",
+    "package_count": 130,
+    "sha256_hash_count": 2644,
+    "sha256": "9c0a28d66b7167aaf5c0bc24cc98a72ca376dd8ff376416767d82106a8548289"
+  },
+  "artifact_sha256": {
+    "requirements.in": "9c53c8e8d801ac562ca1705b9cfa5afb5cc0b0498f22244aac8eadb185ec0a3b",
+    "requirements.lock": "9c0a28d66b7167aaf5c0bc24cc98a72ca376dd8ff376416767d82106a8548289",
+    "Dockerfile": "c4d19460aa5be2c9e48512dd2e18378777417886f1ad4349cc69cef0bcb72ddd",
+    "Dockerfile.dockerignore": "93798b9d51a985c2cf3c88da32d22b3444feae2c17e33fc864faaa2b65b95b11",
+    "acceptance_fixture.py": "e9782485edb823896c0f14b667959aac99db77d3720bf74c2e3adbf8f6162afe",
+    "durable_acceptance_fixture.py": "d2e6a52a28aead9fdf46bc2325d725d4bdbdbb17bbe66c95de889591eec3dbf7",
+    "nunmai_batch_worker/definitions.py": "b82945d8a2ba7b6825e50af2256410a72d50793bf89281455dd4178501d93c8a",
+    "apps/api/nunmai_api": "ab194bd0056d525d97c17e183a0e9e25679eda8398766cfb8adb37e00be5a46d",
+    "packages/python/nunmai_adapters": "d029b615e178fe7ed1b2507c20e62d7abc10ea3d2988d5db6553206995a9e27d",
+    "packages/python/nunmai_contracts": "af6591f5b6fbb8911cd2c9a912f236513e372a1ce0c2b26f3ff999031316b8f9"
+  },
+  "acceptance": {
+    "dagster_job": "nunmai_batch_prediction",
+    "batch_runtime": "bentoml_package",
+    "http_route": "/v1/predict",
+    "probability_tolerance": 1e-12
+  },
+  "local_linux_evidence": {
+    "observed_at": "2026-08-25T16:12:35.9178912Z",
+    "image": {
+      "reference": "nunmai-batch-worker:local",
+      "digest": "sha256:ae3067fcaa5f9aed61dea1f90823242aaf8b60d3bfbfc13ae02216a9cd6dbbfb",
+      "created_at": "2026-08-25T16:10:46.186208747Z",
+      "platform": "linux/amd64",
+      "user": "10001:10001",
+      "byte_size": 430966742
+    },
+    "isolated_acceptance": {
+      "passed": true,
+      "network": "none",
+      "cpu_limit": 2,
+      "memory_limit_gb": 4,
+      "selected_model_name": "WeightedEnsemble_L2",
+      "batch_row_count": 32,
+      "http_row_count": 3,
+      "maximum_batch_probability_delta": 0.0,
+      "maximum_http_probability_delta": 0.0,
+      "package_bundle_sha256": "4a041e5889071f498d30b3f6f13d3ea95c60126fe4c493f5652b88ec1b8d2a94",
+      "transformed_features_sha256": "aa7b26750df64e5b057cf00dc845dc5168f695c5809b3ff3efab20158834487f"
+    },
+    "durable_acceptance": {
+      "passed": true,
+      "state": "succeeded",
+      "batch_job_id": "run_d8950e45-9c4f-55d4-885b-13ea5722be9a",
+      "dagster_run_id": "b5509cdf-8baa-43a4-88c9-9669b7e0e9ab",
+      "deployment_id": "dep_afccb62e-39cc-56c6-bba1-3bb62f814e14",
+      "model_version_id": "mdl_9b4938bd-78b0-57aa-aa83-cc74e4de6cb7",
+      "transition_states": [
+        "submitted",
+        "queued",
+        "running",
+        "succeeded"
+      ],
+      "row_count": 24,
+      "output_sha256": "ac084dce768d2482d0203b70561ffb74c31b843bd161d8d89ae3fa83f09d12e0",
+      "package_sha256": "5d7b4a00fd9923b163ce0e04b5ad46615be318d468577977a9ce96e99fe56c68",
+      "production_traffic_authorized": false
+    }
+  },
+  "release_gate": {
+    "eligible": false,
+    "open_requirements": [
+      "ci_linux_acceptance",
+      "image_sbom_and_license_approval",
+      "high_critical_vulnerability_policy",
+      "immutable_registry_digest",
+      "signature_and_provenance_attestation"
+    ]
+  }
+}

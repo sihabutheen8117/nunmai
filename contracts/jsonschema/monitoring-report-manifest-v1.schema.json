@@ -1,0 +1,527 @@
+{
+  "$defs": {
+    "FeatureDriftMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Feature",
+          "type": "string"
+        },
+        "score": {
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "threshold": {
+          "exclusiveMinimum": 0,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "drift_detected": {
+          "title": "Drift Detected",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "feature",
+        "score",
+        "threshold",
+        "drift_detected"
+      ],
+      "title": "FeatureDriftMetric",
+      "type": "object"
+    },
+    "InputDriftSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "psi",
+          "default": "psi",
+          "title": "Method",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 0.2,
+          "exclusiveMinimum": 0,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "feature_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 2000,
+          "title": "Feature Count",
+          "type": "integer"
+        },
+        "drifted_feature_count": {
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Drifted Feature Count",
+          "type": "integer"
+        },
+        "drifted_feature_share": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Drifted Feature Share",
+          "type": "number"
+        },
+        "dataset_drift_detected": {
+          "title": "Dataset Drift Detected",
+          "type": "boolean"
+        },
+        "top_features": {
+          "items": {
+            "$ref": "#/$defs/FeatureDriftMetric"
+          },
+          "maxItems": 20,
+          "title": "Top Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "feature_count",
+        "drifted_feature_count",
+        "drifted_feature_share",
+        "dataset_drift_detected"
+      ],
+      "title": "InputDriftSummary",
+      "type": "object"
+    },
+    "MetricComparison": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "enum": [
+            "roc_auc",
+            "pr_auc",
+            "brier_score",
+            "log_loss",
+            "accuracy"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "reference_value": {
+          "minimum": 0,
+          "title": "Reference Value",
+          "type": "number"
+        },
+        "current_value": {
+          "minimum": 0,
+          "title": "Current Value",
+          "type": "number"
+        },
+        "delta": {
+          "title": "Delta",
+          "type": "number"
+        },
+        "higher_is_better": {
+          "title": "Higher Is Better",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "metric",
+        "reference_value",
+        "current_value",
+        "delta",
+        "higher_is_better"
+      ],
+      "title": "MetricComparison",
+      "type": "object"
+    },
+    "MonitoringArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "enum": [
+            "application/vnd.apache.parquet",
+            "application/json"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "media_type",
+        "byte_size",
+        "sha256"
+      ],
+      "title": "MonitoringArtifact",
+      "type": "object"
+    },
+    "PerformanceSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "row_count": {
+          "exclusiveMinimum": 1,
+          "maximum": 50000,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "positive_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Positive Count",
+          "type": "integer"
+        },
+        "negative_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Negative Count",
+          "type": "integer"
+        },
+        "threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "true_positive": {
+          "minimum": 0,
+          "title": "True Positive",
+          "type": "integer"
+        },
+        "false_positive": {
+          "minimum": 0,
+          "title": "False Positive",
+          "type": "integer"
+        },
+        "true_negative": {
+          "minimum": 0,
+          "title": "True Negative",
+          "type": "integer"
+        },
+        "false_negative": {
+          "minimum": 0,
+          "title": "False Negative",
+          "type": "integer"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricComparison"
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "title": "Metrics",
+          "type": "array"
+        }
+      },
+      "required": [
+        "row_count",
+        "positive_count",
+        "negative_count",
+        "threshold",
+        "true_positive",
+        "false_positive",
+        "true_negative",
+        "false_negative",
+        "metrics"
+      ],
+      "title": "PerformanceSummary",
+      "type": "object"
+    },
+    "PredictionDriftSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "positive_rate_delta",
+          "default": "positive_rate_delta",
+          "title": "Method",
+          "type": "string"
+        },
+        "reference_positive_rate": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Reference Positive Rate",
+          "type": "number"
+        },
+        "current_positive_rate": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Current Positive Rate",
+          "type": "number"
+        },
+        "absolute_delta": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Absolute Delta",
+          "type": "number"
+        },
+        "threshold": {
+          "default": 0.1,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "drift_detected": {
+          "title": "Drift Detected",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reference_positive_rate",
+        "current_positive_rate",
+        "absolute_delta",
+        "drift_detected"
+      ],
+      "title": "PredictionDriftSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Aggregate report plus a retained native Evidently snapshot.",
+  "properties": {
+    "schema_version": {
+      "default": "1.1.0",
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "monitoring_report_id": {
+      "pattern": "^mon_[0-9a-f-]{36}$",
+      "title": "Monitoring Report Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "batch_job_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Batch Job Id",
+      "type": "string"
+    },
+    "label_batch_id": {
+      "pattern": "^lbl_[0-9a-f-]{36}$",
+      "title": "Label Batch Id",
+      "type": "string"
+    },
+    "deployment_id": {
+      "pattern": "^dep_[0-9a-f-]{36}$",
+      "title": "Deployment Id",
+      "type": "string"
+    },
+    "model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Model Version Id",
+      "type": "string"
+    },
+    "plan_id": {
+      "pattern": "^pln_[0-9a-f-]{36}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "preparation_run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Preparation Run Id",
+      "type": "string"
+    },
+    "package_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Package Manifest Sha256",
+      "type": "string"
+    },
+    "prediction_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prediction Manifest Sha256",
+      "type": "string"
+    },
+    "label_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Label Manifest Sha256",
+      "type": "string"
+    },
+    "label_batch_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50000,
+      "title": "Label Batch Ids",
+      "type": "array"
+    },
+    "label_manifest_sha256s": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50000,
+      "title": "Label Manifest Sha256S",
+      "type": "array"
+    },
+    "prepared_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prepared Manifest Sha256",
+      "type": "string"
+    },
+    "candidate_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Candidate Manifest Sha256",
+      "type": "string"
+    },
+    "reference_partition": {
+      "const": "test",
+      "default": "test",
+      "title": "Reference Partition",
+      "type": "string"
+    },
+    "reference_row_count": {
+      "exclusiveMinimum": 0,
+      "maximum": 50000,
+      "title": "Reference Row Count",
+      "type": "integer"
+    },
+    "current_row_count": {
+      "exclusiveMinimum": 0,
+      "maximum": 50000,
+      "title": "Current Row Count",
+      "type": "integer"
+    },
+    "labeled_row_count": {
+      "exclusiveMinimum": 1,
+      "maximum": 50000,
+      "title": "Labeled Row Count",
+      "type": "integer"
+    },
+    "label_coverage": {
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Label Coverage",
+      "type": "number"
+    },
+    "input_drift": {
+      "$ref": "#/$defs/InputDriftSummary"
+    },
+    "prediction_drift": {
+      "$ref": "#/$defs/PredictionDriftSummary"
+    },
+    "performance": {
+      "$ref": "#/$defs/PerformanceSummary"
+    },
+    "engine": {
+      "const": "evidently",
+      "default": "evidently",
+      "title": "Engine",
+      "type": "string"
+    },
+    "engine_version": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "engine_snapshot": {
+      "$ref": "#/$defs/MonitoringArtifact"
+    },
+    "manifest_uri": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Manifest Uri",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^svc_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    },
+    "requested_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "raw_rows_logged": {
+      "const": false,
+      "default": false,
+      "title": "Raw Rows Logged",
+      "type": "boolean"
+    },
+    "prediction_values_logged": {
+      "const": false,
+      "default": false,
+      "title": "Prediction Values Logged",
+      "type": "boolean"
+    },
+    "label_values_logged": {
+      "const": false,
+      "default": false,
+      "title": "Label Values Logged",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "monitoring_report_id",
+    "organization_id",
+    "project_id",
+    "batch_job_id",
+    "label_batch_id",
+    "deployment_id",
+    "model_version_id",
+    "plan_id",
+    "preparation_run_id",
+    "package_manifest_sha256",
+    "prediction_manifest_sha256",
+    "label_manifest_sha256",
+    "prepared_manifest_sha256",
+    "candidate_manifest_sha256",
+    "reference_row_count",
+    "current_row_count",
+    "labeled_row_count",
+    "label_coverage",
+    "input_drift",
+    "prediction_drift",
+    "performance",
+    "engine_version",
+    "engine_snapshot",
+    "manifest_uri",
+    "created_at",
+    "created_by",
+    "requested_by",
+    "correlation_id",
+    "idempotency_key"
+  ],
+  "title": "MonitoringReportManifest",
+  "type": "object"
+}

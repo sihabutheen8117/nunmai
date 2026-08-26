@@ -1,0 +1,421 @@
+{
+  "$defs": {
+    "AdapterIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "engine_name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Engine Name",
+          "type": "string"
+        },
+        "engine_version": {
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Engine Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "engine_name",
+        "engine_version"
+      ],
+      "title": "AdapterIdentity",
+      "type": "object"
+    },
+    "ColumnDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "logical_type": {
+          "$ref": "#/$defs/LogicalType"
+        },
+        "nullable": {
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "ordinal": {
+          "minimum": 0,
+          "title": "Ordinal",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "logical_type",
+        "nullable",
+        "ordinal"
+      ],
+      "title": "ColumnDefinition",
+      "type": "object"
+    },
+    "FileAssetLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file",
+          "default": "file",
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_uri": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Object Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_uri"
+      ],
+      "title": "FileAssetLocator",
+      "type": "object"
+    },
+    "FileContentWatermark": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file_content",
+          "default": "file_content",
+          "title": "Kind",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content_sha256"
+      ],
+      "title": "FileContentWatermark",
+      "type": "object"
+    },
+    "LogicalType": {
+      "enum": [
+        "boolean",
+        "integer",
+        "number",
+        "string",
+        "date",
+        "datetime",
+        "binary",
+        "json",
+        "unknown"
+      ],
+      "title": "LogicalType",
+      "type": "string"
+    },
+    "PostgreSQLTableLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql_table",
+          "default": "postgresql_table",
+          "title": "Kind",
+          "type": "string"
+        },
+        "schema_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Schema Name",
+          "type": "string"
+        },
+        "table_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Table Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_name",
+        "table_name"
+      ],
+      "title": "PostgreSQLTableLocator",
+      "type": "object"
+    },
+    "PostgreSQLWatermark": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql_snapshot",
+          "default": "postgresql_snapshot",
+          "title": "Kind",
+          "type": "string"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "watermark_column": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Watermark Column"
+        },
+        "upper_bound_inclusive": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Bound Inclusive"
+        }
+      },
+      "required": [
+        "captured_at"
+      ],
+      "title": "PostgreSQLWatermark",
+      "type": "object"
+    },
+    "SnapshotArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "application/vnd.apache.parquet",
+          "default": "application/vnd.apache.parquet",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "byte_size",
+        "sha256"
+      ],
+      "title": "SnapshotArtifact",
+      "type": "object"
+    },
+    "SnapshotAssetManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^ast_[0-9a-f-]{36}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "locator": {
+          "discriminator": {
+            "mapping": {
+              "file": "#/$defs/FileAssetLocator",
+              "postgresql_table": "#/$defs/PostgreSQLTableLocator"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FileAssetLocator"
+            },
+            {
+              "$ref": "#/$defs/PostgreSQLTableLocator"
+            }
+          ],
+          "title": "Locator"
+        },
+        "row_count": {
+          "minimum": 0,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "byte_size": {
+          "minimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/ColumnDefinition"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "watermark": {
+          "discriminator": {
+            "mapping": {
+              "file_content": "#/$defs/FileContentWatermark",
+              "postgresql_snapshot": "#/$defs/PostgreSQLWatermark"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FileContentWatermark"
+            },
+            {
+              "$ref": "#/$defs/PostgreSQLWatermark"
+            }
+          ],
+          "title": "Watermark"
+        },
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/SnapshotArtifact"
+          },
+          "minItems": 1,
+          "title": "Artifacts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "locator",
+        "row_count",
+        "byte_size",
+        "columns",
+        "watermark",
+        "artifacts"
+      ],
+      "title": "SnapshotAssetManifest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "pattern": "^dsv_[0-9a-f-]{36}$",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^src_[0-9a-f-]{36}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "request_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Fingerprint",
+      "type": "string"
+    },
+    "adapter": {
+      "$ref": "#/$defs/AdapterIdentity"
+    },
+    "code_image_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Code Image Digest",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    },
+    "manifest_uri": {
+      "title": "Manifest Uri",
+      "type": "string"
+    },
+    "total_row_count": {
+      "minimum": 0,
+      "title": "Total Row Count",
+      "type": "integer"
+    },
+    "total_byte_size": {
+      "minimum": 0,
+      "title": "Total Byte Size",
+      "type": "integer"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/SnapshotAssetManifest"
+      },
+      "minItems": 1,
+      "title": "Assets",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataset_version_id",
+    "run_id",
+    "organization_id",
+    "project_id",
+    "source_id",
+    "request_fingerprint",
+    "adapter",
+    "code_image_digest",
+    "created_at",
+    "created_by",
+    "manifest_uri",
+    "total_row_count",
+    "total_byte_size",
+    "assets"
+  ],
+  "title": "SnapshotManifest",
+  "type": "object"
+}

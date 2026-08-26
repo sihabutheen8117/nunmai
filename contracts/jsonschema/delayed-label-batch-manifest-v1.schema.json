@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "LabelCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "prediction_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Prediction Count",
+          "type": "integer"
+        },
+        "labeled_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Labeled Count",
+          "type": "integer"
+        },
+        "coverage": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Coverage",
+          "type": "number"
+        }
+      },
+      "required": [
+        "prediction_count",
+        "labeled_count",
+        "coverage"
+      ],
+      "title": "LabelCoverage",
+      "type": "object"
+    },
+    "MonitoringArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "enum": [
+            "application/vnd.apache.parquet",
+            "application/json"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "media_type",
+        "byte_size",
+        "sha256"
+      ],
+      "title": "MonitoringArtifact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One immutable, disjoint label increment for a completed prediction job.",
+  "properties": {
+    "schema_version": {
+      "default": "1.1.0",
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "label_batch_id": {
+      "pattern": "^lbl_[0-9a-f-]{36}$",
+      "title": "Label Batch Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "batch_job_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Batch Job Id",
+      "type": "string"
+    },
+    "deployment_id": {
+      "pattern": "^dep_[0-9a-f-]{36}$",
+      "title": "Deployment Id",
+      "type": "string"
+    },
+    "model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Model Version Id",
+      "type": "string"
+    },
+    "plan_id": {
+      "pattern": "^pln_[0-9a-f-]{36}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "package_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Package Manifest Sha256",
+      "type": "string"
+    },
+    "prediction_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prediction Manifest Sha256",
+      "type": "string"
+    },
+    "prediction_output_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prediction Output Sha256",
+      "type": "string"
+    },
+    "label_artifact": {
+      "$ref": "#/$defs/MonitoringArtifact"
+    },
+    "manifest_uri": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Manifest Uri",
+      "type": "string"
+    },
+    "row_count": {
+      "exclusiveMinimum": 0,
+      "maximum": 50000,
+      "title": "Row Count",
+      "type": "integer"
+    },
+    "positive_count": {
+      "maximum": 50000,
+      "minimum": 0,
+      "title": "Positive Count",
+      "type": "integer"
+    },
+    "negative_count": {
+      "maximum": 50000,
+      "minimum": 0,
+      "title": "Negative Count",
+      "type": "integer"
+    },
+    "coverage": {
+      "$ref": "#/$defs/LabelCoverage"
+    },
+    "sequence_number": {
+      "default": 1,
+      "maximum": 50000,
+      "minimum": 1,
+      "title": "Sequence Number",
+      "type": "integer"
+    },
+    "previous_label_batch_id": {
+      "anyOf": [
+        {
+          "pattern": "^lbl_[0-9a-f-]{36}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Label Batch Id"
+    },
+    "previous_label_manifest_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Label Manifest Sha256"
+    },
+    "cumulative_coverage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LabelCoverage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "earliest_observed_at": {
+      "format": "date-time",
+      "title": "Earliest Observed At",
+      "type": "string"
+    },
+    "latest_observed_at": {
+      "format": "date-time",
+      "title": "Latest Observed At",
+      "type": "string"
+    },
+    "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+    },
+    "requested_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^svc_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "raw_rows_logged": {
+      "const": false,
+      "default": false,
+      "title": "Raw Rows Logged",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "label_batch_id",
+    "organization_id",
+    "project_id",
+    "batch_job_id",
+    "deployment_id",
+    "model_version_id",
+    "plan_id",
+    "package_manifest_sha256",
+    "prediction_manifest_sha256",
+    "prediction_output_sha256",
+    "label_artifact",
+    "manifest_uri",
+    "row_count",
+    "positive_count",
+    "negative_count",
+    "coverage",
+    "earliest_observed_at",
+    "latest_observed_at",
+    "received_at",
+    "requested_by",
+    "created_by",
+    "correlation_id",
+    "idempotency_key"
+  ],
+  "title": "DelayedLabelBatchManifest",
+  "type": "object"
+}

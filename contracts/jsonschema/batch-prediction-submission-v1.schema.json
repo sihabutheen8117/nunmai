@@ -1,0 +1,168 @@
+{
+  "$defs": {
+    "BatchInputArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "text/csv",
+          "default": "text/csv",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "maximum": 10000000,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "row_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2002,
+          "minItems": 2,
+          "title": "Columns",
+          "type": "array"
+        },
+        "entity_key_column": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Entity Key Column",
+          "type": "string"
+        },
+        "event_time_column": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Time Column"
+        }
+      },
+      "required": [
+        "uri",
+        "byte_size",
+        "sha256",
+        "row_count",
+        "columns",
+        "entity_key_column"
+      ],
+      "title": "BatchInputArtifact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable request evidence published before orchestration is contacted.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "batch_job_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Batch Job Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "deployment_id": {
+      "pattern": "^dep_[0-9a-f-]{36}$",
+      "title": "Deployment Id",
+      "type": "string"
+    },
+    "model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Model Version Id",
+      "type": "string"
+    },
+    "package_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Package Manifest Sha256",
+      "type": "string"
+    },
+    "input_artifact": {
+      "$ref": "#/$defs/BatchInputArtifact"
+    },
+    "requested_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "submitted_at": {
+      "format": "date-time",
+      "title": "Submitted At",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "max_attempts": {
+      "const": 3,
+      "default": 3,
+      "title": "Max Attempts",
+      "type": "integer"
+    },
+    "raw_rows_logged": {
+      "const": false,
+      "default": false,
+      "title": "Raw Rows Logged",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "batch_job_id",
+    "organization_id",
+    "project_id",
+    "deployment_id",
+    "model_version_id",
+    "package_manifest_sha256",
+    "input_artifact",
+    "requested_by",
+    "submitted_at",
+    "correlation_id",
+    "idempotency_key"
+  ],
+  "title": "BatchPredictionSubmission",
+  "type": "object"
+}

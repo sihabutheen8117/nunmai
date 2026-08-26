@@ -1,0 +1,280 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One bounded authority to train and compare, with no lifecycle authority.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "authorization_id": {
+      "pattern": "^rta_[0-9a-f-]{36}$",
+      "title": "Authorization Id",
+      "type": "string"
+    },
+    "execution_run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Execution Run Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "proposal_id": {
+      "pattern": "^rtp_[0-9a-f-]{36}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "proposal_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Proposal Sha256",
+      "type": "string"
+    },
+    "comparison_plan_id": {
+      "pattern": "^rcp_[0-9a-f-]{36}$",
+      "title": "Comparison Plan Id",
+      "type": "string"
+    },
+    "comparison_requirements_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Comparison Requirements Sha256",
+      "type": "string"
+    },
+    "approval_id": {
+      "pattern": "^apr_[0-9a-f-]{36}$",
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "approval_request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Approval Request Sha256",
+      "type": "string"
+    },
+    "approval_decision_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Approval Decision Ids",
+      "type": "array"
+    },
+    "approval_decision_sha256s": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Approval Decision Sha256S",
+      "type": "array"
+    },
+    "plan_id": {
+      "pattern": "^pln_[0-9a-f-]{36}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "plan_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Sha256",
+      "type": "string"
+    },
+    "preparation_run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Preparation Run Id",
+      "type": "string"
+    },
+    "prepared_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prepared Manifest Sha256",
+      "type": "string"
+    },
+    "comparison_window_id": {
+      "pattern": "^mon_[0-9a-f-]{36}$",
+      "title": "Comparison Window Id",
+      "type": "string"
+    },
+    "comparison_window_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Comparison Window Sha256",
+      "type": "string"
+    },
+    "prediction_batch_job_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Prediction Batch Job Id",
+      "type": "string"
+    },
+    "prediction_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prediction Manifest Sha256",
+      "type": "string"
+    },
+    "incumbent_deployment_id": {
+      "pattern": "^dep_[0-9a-f-]{36}$",
+      "title": "Incumbent Deployment Id",
+      "type": "string"
+    },
+    "incumbent_model_version_id": {
+      "pattern": "^mdl_[0-9a-f-]{36}$",
+      "title": "Incumbent Model Version Id",
+      "type": "string"
+    },
+    "incumbent_package_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Incumbent Package Sha256",
+      "type": "string"
+    },
+    "label_batch_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50000,
+      "minItems": 1,
+      "title": "Label Batch Ids",
+      "type": "array"
+    },
+    "label_manifest_sha256s": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50000,
+      "minItems": 1,
+      "title": "Label Manifest Sha256S",
+      "type": "array"
+    },
+    "training_data_policy": {
+      "const": "approved_preparation_replay",
+      "default": "approved_preparation_replay",
+      "title": "Training Data Policy",
+      "type": "string"
+    },
+    "requested_by": {
+      "pattern": "^usr_[0-9a-f-]{36}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "actor_roles": {
+      "items": {
+        "$ref": "#/$defs/ActorRole"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Actor Roles",
+      "type": "array"
+    },
+    "rationale": {
+      "maxLength": 1000,
+      "minLength": 12,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "requested_at": {
+      "format": "date-time",
+      "title": "Requested At",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "training_authorized": {
+      "const": true,
+      "default": true,
+      "title": "Training Authorized",
+      "type": "boolean"
+    },
+    "comparison_authorized": {
+      "const": true,
+      "default": true,
+      "title": "Comparison Authorized",
+      "type": "boolean"
+    },
+    "candidate_acceptance_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Candidate Acceptance Authorized",
+      "type": "boolean"
+    },
+    "promotion_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Promotion Authorized",
+      "type": "boolean"
+    },
+    "traffic_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Traffic Authorized",
+      "type": "boolean"
+    },
+    "automatic_execution": {
+      "const": false,
+      "default": false,
+      "title": "Automatic Execution",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "authorization_id",
+    "execution_run_id",
+    "organization_id",
+    "project_id",
+    "proposal_id",
+    "proposal_sha256",
+    "comparison_plan_id",
+    "comparison_requirements_sha256",
+    "approval_id",
+    "approval_request_sha256",
+    "approval_decision_ids",
+    "approval_decision_sha256s",
+    "plan_id",
+    "plan_sha256",
+    "preparation_run_id",
+    "prepared_manifest_sha256",
+    "comparison_window_id",
+    "comparison_window_sha256",
+    "prediction_batch_job_id",
+    "prediction_manifest_sha256",
+    "incumbent_deployment_id",
+    "incumbent_model_version_id",
+    "incumbent_package_sha256",
+    "label_batch_ids",
+    "label_manifest_sha256s",
+    "requested_by",
+    "actor_roles",
+    "rationale",
+    "requested_at",
+    "correlation_id",
+    "idempotency_key"
+  ],
+  "title": "RetrainingExecutionAuthorization",
+  "type": "object"
+}

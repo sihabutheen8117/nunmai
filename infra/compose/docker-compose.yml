@@ -1,0 +1,195 @@
+name: nunmai-local
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: nunmai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${NUNMAI_POSTGRES_ADMIN_PASSWORD:-postgres}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - nunmai-postgres:/var/lib/postgresql/data
+      - ../../db/bootstrap/0000_local_roles.sql:/docker-entrypoint-initdb.d/0000_local_roles.sql:ro
+    networks:
+      - data
+      - loopback-access
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nunmai"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  object-storage:
+    image: chrislusf/seaweedfs:4.41
+    command:
+      - server
+      - -s3
+      - -dir=/data
+      - -ip.bind=0.0.0.0
+      - -s3.ip.bind=0.0.0.0
+      - -s3.port=8333
+      - -s3.config=/etc/seaweedfs/s3.json
+      - -master.volumeSizeLimitMB=1024
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - nunmai-object-storage:/data
+      - ./seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    networks:
+      - data
+      - loopback-access
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "wget -S -O /dev/null http://127.0.0.1:8333 2>&1 | grep -q 'HTTP/'"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  object-storage-init:
+    image: chrislusf/seaweedfs:4.41
+    depends_on:
+      object-storage:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - >-
+        if echo 's3.bucket.list' | timeout 30 weed shell -master=object-storage:9333
+        -filer=object-storage:8888 | grep -q 'nunmai-artifacts'; then exit 0; fi;
+        echo 's3.bucket.create -name nunmai-artifacts' |
+        timeout 30 weed shell -master=object-storage:9333 -filer=object-storage:8888
+    networks:
+      - data
+      # SeaweedFS advertises its default-gateway address to the admin shell.
+      - loopback-access
+    restart: "no"
+
+  batch-worker:
+    image: nunmai-batch-worker:local
+    build:
+      context: ../..
+      dockerfile: apps/worker/dagster_batch/Dockerfile
+    environment:
+      NUNMAI_DATABASE_URL: postgresql://nunmai_app:nunmai@postgres:5432/nunmai
+      NUNMAI_S3_ENDPOINT_URL: http://object-storage:8333
+      NUNMAI_S3_BUCKET: nunmai-artifacts
+      NUNMAI_S3_ACCESS_KEY_ID: nunmai-local
+      NUNMAI_S3_SECRET_ACCESS_KEY: nunmai-local-object-storage
+      AWS_DEFAULT_REGION: us-east-1
+      DAGSTER_POSTGRES_HOST: postgres
+      DAGSTER_POSTGRES_DB: nunmai_dagster
+      DAGSTER_POSTGRES_USER: nunmai_dagster
+      DAGSTER_POSTGRES_PASSWORD: dagster
+    depends_on:
+      postgres:
+        condition: service_healthy
+      object-storage-init:
+        condition: service_completed_successfully
+    networks:
+      - data
+
+  orchestrator-web:
+    image: dagster/dagster-k8s:1.13.15
+    environment: &dagster-environment
+      DAGSTER_HOME: /opt/dagster/dagster_home
+      DAGSTER_POSTGRES_HOST: postgres
+      DAGSTER_POSTGRES_DB: nunmai_dagster
+      DAGSTER_POSTGRES_USER: nunmai_dagster
+      DAGSTER_POSTGRES_PASSWORD: dagster
+    command:
+      - dagster-webserver
+      - -h
+      - 0.0.0.0
+      - -p
+      - "3000"
+      - -w
+      - /opt/dagster/workspace.yaml
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes: &dagster-volumes
+      - ./dagster/dagster.yaml:/opt/dagster/dagster_home/dagster.yaml:ro
+      - ./dagster/workspace.yaml:/opt/dagster/workspace.yaml:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      batch-worker:
+        condition: service_healthy
+    networks:
+      - data
+      - loopback-access
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "python -c \"import socket; socket.create_connection(('127.0.0.1', 3000), 2).close()\""
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  orchestrator-daemon:
+    image: dagster/dagster-k8s:1.13.15
+    environment: *dagster-environment
+    command:
+      - dagster-daemon
+      - run
+      - -w
+      - /opt/dagster/workspace.yaml
+    volumes: *dagster-volumes
+    depends_on:
+      postgres:
+        condition: service_healthy
+      batch-worker:
+        condition: service_healthy
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD", "dagster-daemon", "liveness-check"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  model-tracking:
+    image: ghcr.io/mlflow/mlflow:v3.15.1-full
+    environment:
+      MLFLOW_BACKEND_STORE_URI: postgresql+psycopg2://nunmai_mlflow:mlflow@postgres:5432/nunmai_mlflow
+      MLFLOW_ARTIFACTS_DESTINATION: s3://nunmai-artifacts/mlflow
+      MLFLOW_S3_ENDPOINT_URL: http://object-storage:8333
+      MLFLOW_HOST: 0.0.0.0
+      MLFLOW_PORT: "5000"
+      MLFLOW_SERVER_ALLOWED_HOSTS: localhost:*,127.0.0.1:*,model-tracking:*
+      AWS_ACCESS_KEY_ID: nunmai-local
+      AWS_SECRET_ACCESS_KEY: nunmai-local-object-storage
+      AWS_DEFAULT_REGION: us-east-1
+    command: ["mlflow", "server"]
+    ports:
+      - "127.0.0.1:5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      object-storage-init:
+        condition: service_completed_successfully
+    networks:
+      - data
+      - loopback-access
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2)\""
+      interval: 10s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+
+volumes:
+  nunmai-postgres:
+  nunmai-object-storage:
+
+networks:
+  data:
+    internal: true
+  loopback-access:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.host_binding_ipv4: "127.0.0.1"

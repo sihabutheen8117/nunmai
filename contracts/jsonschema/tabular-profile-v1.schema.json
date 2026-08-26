@@ -1,0 +1,315 @@
+{
+  "$defs": {
+    "ColumnProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "ordinal": {
+          "minimum": 0,
+          "title": "Ordinal",
+          "type": "integer"
+        },
+        "logical_type": {
+          "$ref": "#/$defs/LogicalType"
+        },
+        "nullable": {
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "null_count": {
+          "minimum": 0,
+          "title": "Null Count",
+          "type": "integer"
+        },
+        "null_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Null Fraction",
+          "type": "number"
+        },
+        "distinct_count": {
+          "minimum": 0,
+          "title": "Distinct Count",
+          "type": "integer"
+        },
+        "distinct_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Distinct Fraction",
+          "type": "number"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean"
+        },
+        "minimum_string_length": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum String Length"
+        },
+        "maximum_string_length": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum String Length"
+        },
+        "mean_string_length": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean String Length"
+        },
+        "constant": {
+          "title": "Constant",
+          "type": "boolean"
+        },
+        "potential_identifier": {
+          "title": "Potential Identifier",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "ordinal",
+        "logical_type",
+        "nullable",
+        "null_count",
+        "null_fraction",
+        "distinct_count",
+        "distinct_fraction",
+        "constant",
+        "potential_identifier"
+      ],
+      "title": "ColumnProfile",
+      "type": "object"
+    },
+    "LogicalType": {
+      "enum": [
+        "boolean",
+        "integer",
+        "number",
+        "string",
+        "date",
+        "datetime",
+        "binary",
+        "json",
+        "unknown"
+      ],
+      "title": "LogicalType",
+      "type": "string"
+    },
+    "ProfileWarning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ProfileWarningCode"
+        },
+        "column_name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Name"
+        },
+        "message": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProfileWarning",
+      "type": "object"
+    },
+    "ProfileWarningCode": {
+      "enum": [
+        "empty_dataset",
+        "constant_column",
+        "high_missingness",
+        "potential_identifier"
+      ],
+      "title": "ProfileWarningCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "profile_id": {
+      "pattern": "^pro_[0-9a-f-]{36}$",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "pattern": "^dsv_[0-9a-f-]{36}$",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "snapshot_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Snapshot Manifest Sha256",
+      "type": "string"
+    },
+    "profile_uri": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Profile Uri",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    },
+    "profiler_name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Profiler Name",
+      "type": "string"
+    },
+    "profiler_version": {
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Profiler Version",
+      "type": "string"
+    },
+    "row_count": {
+      "minimum": 0,
+      "title": "Row Count",
+      "type": "integer"
+    },
+    "column_count": {
+      "minimum": 1,
+      "title": "Column Count",
+      "type": "integer"
+    },
+    "columns": {
+      "items": {
+        "$ref": "#/$defs/ColumnProfile"
+      },
+      "minItems": 1,
+      "title": "Columns",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/ProfileWarning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "profile_id",
+    "organization_id",
+    "project_id",
+    "dataset_version_id",
+    "run_id",
+    "snapshot_manifest_sha256",
+    "profile_uri",
+    "created_at",
+    "created_by",
+    "profiler_name",
+    "profiler_version",
+    "row_count",
+    "column_count",
+    "columns"
+  ],
+  "title": "TabularProfile",
+  "type": "object"
+}

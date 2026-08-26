@@ -1,0 +1,405 @@
+{
+  "$defs": {
+    "CsvOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "delimiter": {
+          "default": ",",
+          "maxLength": 1,
+          "minLength": 1,
+          "title": "Delimiter",
+          "type": "string"
+        },
+        "quote_character": {
+          "default": "\"",
+          "maxLength": 1,
+          "minLength": 1,
+          "title": "Quote Character",
+          "type": "string"
+        },
+        "encoding": {
+          "default": "utf-8",
+          "enum": [
+            "utf-8",
+            "utf-8-sig"
+          ],
+          "title": "Encoding",
+          "type": "string"
+        },
+        "has_header": {
+          "default": true,
+          "title": "Has Header",
+          "type": "boolean"
+        }
+      },
+      "title": "CsvOptions",
+      "type": "object"
+    },
+    "ExtractionMode": {
+      "enum": [
+        "full",
+        "incremental"
+      ],
+      "title": "ExtractionMode",
+      "type": "string"
+    },
+    "FileAssetLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file",
+          "default": "file",
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_uri": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Object Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_uri"
+      ],
+      "title": "FileAssetLocator",
+      "type": "object"
+    },
+    "FileFormat": {
+      "enum": [
+        "csv",
+        "parquet"
+      ],
+      "title": "FileFormat",
+      "type": "string"
+    },
+    "FileSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file",
+          "default": "file",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^src_[0-9a-f-]{36}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "object_uri": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Object Uri",
+          "type": "string"
+        },
+        "file_format": {
+          "$ref": "#/$defs/FileFormat"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "byte_size": {
+          "minimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "csv_options": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CsvOptions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "source_id",
+        "organization_id",
+        "project_id",
+        "display_name",
+        "object_uri",
+        "file_format",
+        "content_sha256",
+        "byte_size"
+      ],
+      "title": "FileSource",
+      "type": "object"
+    },
+    "PostgreSQLSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql",
+          "default": "postgresql",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^src_[0-9a-f-]{36}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "credential_reference": {
+          "pattern": "^crd_[0-9a-f-]{36}$",
+          "title": "Credential Reference",
+          "type": "string"
+        },
+        "database": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Database",
+          "type": "string"
+        },
+        "allowed_schemas": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Allowed Schemas",
+          "type": "array"
+        },
+        "ssl_mode": {
+          "$ref": "#/$defs/SslMode",
+          "default": "verify-full"
+        }
+      },
+      "required": [
+        "source_id",
+        "organization_id",
+        "project_id",
+        "display_name",
+        "credential_reference",
+        "database",
+        "allowed_schemas"
+      ],
+      "title": "PostgreSQLSource",
+      "type": "object"
+    },
+    "PostgreSQLTableLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql_table",
+          "default": "postgresql_table",
+          "title": "Kind",
+          "type": "string"
+        },
+        "schema_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Schema Name",
+          "type": "string"
+        },
+        "table_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Table Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_name",
+        "table_name"
+      ],
+      "title": "PostgreSQLTableLocator",
+      "type": "object"
+    },
+    "SnapshotAssetSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^ast_[0-9a-f-]{36}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "locator": {
+          "discriminator": {
+            "mapping": {
+              "file": "#/$defs/FileAssetLocator",
+              "postgresql_table": "#/$defs/PostgreSQLTableLocator"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FileAssetLocator"
+            },
+            {
+              "$ref": "#/$defs/PostgreSQLTableLocator"
+            }
+          ],
+          "title": "Locator"
+        },
+        "extraction_mode": {
+          "$ref": "#/$defs/ExtractionMode",
+          "default": "full"
+        },
+        "watermark_column": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Watermark Column"
+        },
+        "lower_bound_exclusive": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Bound Exclusive"
+        }
+      },
+      "required": [
+        "asset_id",
+        "locator"
+      ],
+      "title": "SnapshotAssetSelection",
+      "type": "object"
+    },
+    "SslMode": {
+      "enum": [
+        "require",
+        "verify-ca",
+        "verify-full"
+      ],
+      "title": "SslMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "pattern": "^dsv_[0-9a-f-]{36}$",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "source": {
+      "discriminator": {
+        "mapping": {
+          "file": "#/$defs/FileSource",
+          "postgresql": "#/$defs/PostgreSQLSource"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FileSource"
+        },
+        {
+          "$ref": "#/$defs/PostgreSQLSource"
+        }
+      ],
+      "title": "Source"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/SnapshotAssetSelection"
+      },
+      "minItems": 1,
+      "title": "Assets",
+      "type": "array"
+    },
+    "requested_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dataset_version_id",
+    "run_id",
+    "organization_id",
+    "project_id",
+    "source",
+    "assets",
+    "requested_by",
+    "correlation_id",
+    "idempotency_key"
+  ],
+  "title": "SnapshotRequest",
+  "type": "object"
+}

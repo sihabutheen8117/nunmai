@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "ArtifactOrphanReason": {
+      "enum": [
+        "delayed_label_publication_race",
+        "partial_publication",
+        "abandoned_staging"
+      ],
+      "title": "ArtifactOrphanReason",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "orphan_id": {
+      "pattern": "^obj_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Orphan Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "artifact_uri": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Artifact Uri",
+      "type": "string"
+    },
+    "artifact_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Artifact Sha256",
+      "type": "string"
+    },
+    "byte_size": {
+      "minimum": 1,
+      "title": "Byte Size",
+      "type": "integer"
+    },
+    "reason": {
+      "$ref": "#/$defs/ArtifactOrphanReason"
+    },
+    "source_resource_type": {
+      "default": "label_batch",
+      "enum": [
+        "label_batch",
+        "run",
+        "dataset_version"
+      ],
+      "title": "Source Resource Type",
+      "type": "string"
+    },
+    "source_resource_id": {
+      "pattern": "^(lbl|run|dsv)_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Source Resource Id",
+      "type": "string"
+    },
+    "discovered_at": {
+      "format": "date-time",
+      "title": "Discovered At",
+      "type": "string"
+    },
+    "delete_after": {
+      "format": "date-time",
+      "title": "Delete After",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^svc_[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Created By",
+      "type": "string"
+    }
+  },
+  "required": [
+    "orphan_id",
+    "organization_id",
+    "project_id",
+    "artifact_uri",
+    "artifact_sha256",
+    "byte_size",
+    "reason",
+    "source_resource_id",
+    "discovered_at",
+    "delete_after",
+    "created_by"
+  ],
+  "title": "ArtifactOrphanCandidate",
+  "type": "object"
+}

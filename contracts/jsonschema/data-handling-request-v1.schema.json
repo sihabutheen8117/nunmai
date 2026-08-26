@@ -1,0 +1,239 @@
+{
+  "$defs": {
+    "DataUseAuthorization": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "dataset_version_id": {
+          "pattern": "^dsv_[0-9a-f-]{36}$",
+          "title": "Dataset Version Id",
+          "type": "string"
+        },
+        "allowed_operations": {
+          "items": {
+            "$ref": "#/$defs/HandlingOperation"
+          },
+          "maxItems": 11,
+          "minItems": 1,
+          "title": "Allowed Operations",
+          "type": "array"
+        },
+        "approval_evaluation_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Approval Evaluation Sha256",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date-time",
+          "title": "Valid Until",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approval_id",
+        "dataset_version_id",
+        "allowed_operations",
+        "approval_evaluation_sha256",
+        "valid_until"
+      ],
+      "title": "DataUseAuthorization",
+      "type": "object"
+    },
+    "FieldUse": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^ast_[0-9a-f-]{36}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "column_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Column Name",
+          "type": "string"
+        },
+        "intended_use": {
+          "$ref": "#/$defs/FieldUseKind"
+        }
+      },
+      "required": [
+        "asset_id",
+        "column_name",
+        "intended_use"
+      ],
+      "title": "FieldUse",
+      "type": "object"
+    },
+    "FieldUseKind": {
+      "enum": [
+        "model_feature",
+        "target",
+        "entity_key",
+        "join_key",
+        "quality_signal",
+        "monitoring_signal"
+      ],
+      "title": "FieldUseKind",
+      "type": "string"
+    },
+    "HandlingDestination": {
+      "enum": [
+        "tenant_raw",
+        "tenant_derived",
+        "isolated_execution",
+        "model_artifact",
+        "serving_runtime",
+        "tenant_telemetry",
+        "customer_destination",
+        "operator_workstation",
+        "approved_third_party"
+      ],
+      "title": "HandlingDestination",
+      "type": "string"
+    },
+    "HandlingOperation": {
+      "enum": [
+        "ingest",
+        "profile",
+        "prepare",
+        "train",
+        "batch_inference",
+        "online_inference",
+        "model_tracking",
+        "telemetry",
+        "customer_export",
+        "support_access",
+        "external_llm"
+      ],
+      "title": "HandlingOperation",
+      "type": "string"
+    },
+    "PayloadForm": {
+      "enum": [
+        "row_values",
+        "tokenized_values",
+        "aggregate_statistics",
+        "schema_metadata"
+      ],
+      "title": "PayloadForm",
+      "type": "string"
+    },
+    "ProtectionControl": {
+      "enum": [
+        "tenant_scope",
+        "access_logging",
+        "encryption_at_rest",
+        "encryption_in_transit",
+        "retention_bound",
+        "workload_identity",
+        "tokenization",
+        "column_masking",
+        "redaction",
+        "aggregation_only",
+        "purpose_binding"
+      ],
+      "title": "ProtectionControl",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^dhq_[0-9a-f-]{36}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "pattern": "^dsv_[0-9a-f-]{36}$",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "requested_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "requested_at": {
+      "format": "date-time",
+      "title": "Requested At",
+      "type": "string"
+    },
+    "purpose": {
+      "maxLength": 500,
+      "minLength": 10,
+      "title": "Purpose",
+      "type": "string"
+    },
+    "operation": {
+      "$ref": "#/$defs/HandlingOperation"
+    },
+    "destination": {
+      "$ref": "#/$defs/HandlingDestination"
+    },
+    "payload_form": {
+      "$ref": "#/$defs/PayloadForm"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/FieldUse"
+      },
+      "minItems": 1,
+      "title": "Fields",
+      "type": "array"
+    },
+    "declared_controls": {
+      "items": {
+        "$ref": "#/$defs/ProtectionControl"
+      },
+      "title": "Declared Controls",
+      "type": "array"
+    },
+    "authorization": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DataUseAuthorization"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "request_id",
+    "organization_id",
+    "project_id",
+    "dataset_version_id",
+    "requested_by",
+    "requested_at",
+    "purpose",
+    "operation",
+    "destination",
+    "payload_form",
+    "fields"
+  ],
+  "title": "DataHandlingRequest",
+  "type": "object"
+}

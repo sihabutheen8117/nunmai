@@ -1,0 +1,229 @@
+{
+  "$defs": {
+    "CsvOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "delimiter": {
+          "default": ",",
+          "maxLength": 1,
+          "minLength": 1,
+          "title": "Delimiter",
+          "type": "string"
+        },
+        "quote_character": {
+          "default": "\"",
+          "maxLength": 1,
+          "minLength": 1,
+          "title": "Quote Character",
+          "type": "string"
+        },
+        "encoding": {
+          "default": "utf-8",
+          "enum": [
+            "utf-8",
+            "utf-8-sig"
+          ],
+          "title": "Encoding",
+          "type": "string"
+        },
+        "has_header": {
+          "default": true,
+          "title": "Has Header",
+          "type": "boolean"
+        }
+      },
+      "title": "CsvOptions",
+      "type": "object"
+    },
+    "FileFormat": {
+      "enum": [
+        "csv",
+        "parquet"
+      ],
+      "title": "FileFormat",
+      "type": "string"
+    },
+    "FileSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file",
+          "default": "file",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^src_[0-9a-f-]{36}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "object_uri": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Object Uri",
+          "type": "string"
+        },
+        "file_format": {
+          "$ref": "#/$defs/FileFormat"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "byte_size": {
+          "minimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "csv_options": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CsvOptions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "source_id",
+        "organization_id",
+        "project_id",
+        "display_name",
+        "object_uri",
+        "file_format",
+        "content_sha256",
+        "byte_size"
+      ],
+      "title": "FileSource",
+      "type": "object"
+    },
+    "PostgreSQLSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql",
+          "default": "postgresql",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^src_[0-9a-f-]{36}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "credential_reference": {
+          "pattern": "^crd_[0-9a-f-]{36}$",
+          "title": "Credential Reference",
+          "type": "string"
+        },
+        "database": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Database",
+          "type": "string"
+        },
+        "allowed_schemas": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Allowed Schemas",
+          "type": "array"
+        },
+        "ssl_mode": {
+          "$ref": "#/$defs/SslMode",
+          "default": "verify-full"
+        }
+      },
+      "required": [
+        "source_id",
+        "organization_id",
+        "project_id",
+        "display_name",
+        "credential_reference",
+        "database",
+        "allowed_schemas"
+      ],
+      "title": "PostgreSQLSource",
+      "type": "object"
+    },
+    "SslMode": {
+      "enum": [
+        "require",
+        "verify-ca",
+        "verify-full"
+      ],
+      "title": "SslMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "discriminator": {
+        "mapping": {
+          "file": "#/$defs/FileSource",
+          "postgresql": "#/$defs/PostgreSQLSource"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FileSource"
+        },
+        {
+          "$ref": "#/$defs/PostgreSQLSource"
+        }
+      ],
+      "title": "Source"
+    }
+  },
+  "required": [
+    "source"
+  ],
+  "title": "SourceContract",
+  "type": "object"
+}

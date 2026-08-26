@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "id": "aud_99999999-9999-4999-8999-999999999999",
+  "organization_id": "org_11111111-1111-4111-8111-111111111111",
+  "actor_id": "usr_66666666-6666-4666-8666-666666666666",
+  "action": "champion.promoted",
+  "resource_type": "model_version",
+  "resource_id": "mdl_44444444-4444-4444-8444-444444444444",
+  "resource_evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "outcome": "success",
+  "occurred_at": "2026-08-24T09:00:00Z",
+  "correlation_id": "corr_audit_promotion",
+  "reason_code": null,
+  "policy_version": "promotion-policy-v1",
+  "previous_event_id": null,
+  "payload_sha256": "40e5afea3989b42574f94301ad7dfdfebabf048890db5f67c469d30f08d7fd4f"
+}

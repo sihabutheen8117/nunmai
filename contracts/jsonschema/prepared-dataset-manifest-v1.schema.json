@@ -1,0 +1,417 @@
+{
+  "$defs": {
+    "PreparedArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "enum": [
+            "application/vnd.apache.parquet",
+            "application/json"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "media_type",
+        "byte_size",
+        "sha256"
+      ],
+      "title": "PreparedArtifact",
+      "type": "object"
+    },
+    "PreparedFeatureLineage": {
+      "additionalProperties": false,
+      "properties": {
+        "source_column": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Source Column",
+          "type": "string"
+        },
+        "output_columns": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "title": "Output Columns",
+          "type": "array"
+        },
+        "transformation": {
+          "enum": [
+            "numeric",
+            "ordinal",
+            "one_hot"
+          ],
+          "title": "Transformation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_column",
+        "output_columns",
+        "transformation"
+      ],
+      "title": "PreparedFeatureLineage",
+      "type": "object"
+    },
+    "PreparedPartition": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "application/vnd.apache.parquet",
+          "default": "application/vnd.apache.parquet",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/PreparedPartitionKind"
+        },
+        "row_count": {
+          "exclusiveMinimum": 0,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "positive_count": {
+          "minimum": 0,
+          "title": "Positive Count",
+          "type": "integer"
+        },
+        "negative_count": {
+          "minimum": 0,
+          "title": "Negative Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "uri",
+        "byte_size",
+        "sha256",
+        "kind",
+        "row_count",
+        "positive_count",
+        "negative_count"
+      ],
+      "title": "PreparedPartition",
+      "type": "object"
+    },
+    "PreparedPartitionKind": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "title": "PreparedPartitionKind",
+      "type": "string"
+    },
+    "QualityCheckResult": {
+      "additionalProperties": false,
+      "properties": {
+        "expectation": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Expectation",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Columns",
+          "type": "array"
+        },
+        "passed": {
+          "const": true,
+          "default": true,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "observed": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Observed",
+          "type": "object"
+        }
+      },
+      "required": [
+        "expectation"
+      ],
+      "title": "QualityCheckResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "preparation_run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Preparation Run Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "plan_id": {
+      "pattern": "^pln_[0-9a-f-]{36}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "pattern": "^dsv_[0-9a-f-]{36}$",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "profile_id": {
+      "pattern": "^pro_[0-9a-f-]{36}$",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "approval_id": {
+      "pattern": "^apr_[0-9a-f-]{36}$",
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "plan_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Sha256",
+      "type": "string"
+    },
+    "snapshot_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Snapshot Manifest Sha256",
+      "type": "string"
+    },
+    "profile_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Profile Sha256",
+      "type": "string"
+    },
+    "approval_request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Approval Request Sha256",
+      "type": "string"
+    },
+    "approval_decision_ids": {
+      "items": {
+        "pattern": "^apd_[0-9a-f-]{36}$",
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Approval Decision Ids",
+      "type": "array"
+    },
+    "approval_decision_sha256s": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Approval Decision Sha256S",
+      "type": "array"
+    },
+    "source_row_count": {
+      "exclusiveMinimum": 0,
+      "title": "Source Row Count",
+      "type": "integer"
+    },
+    "excluded_row_count": {
+      "minimum": 0,
+      "title": "Excluded Row Count",
+      "type": "integer"
+    },
+    "output_row_count": {
+      "exclusiveMinimum": 0,
+      "title": "Output Row Count",
+      "type": "integer"
+    },
+    "target_column": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Target Column",
+      "type": "string"
+    },
+    "entity_columns": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Entity Columns",
+      "type": "array"
+    },
+    "as_of_column": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of Column"
+    },
+    "feature_columns": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2000,
+      "minItems": 1,
+      "title": "Feature Columns",
+      "type": "array"
+    },
+    "feature_lineage": {
+      "items": {
+        "$ref": "#/$defs/PreparedFeatureLineage"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Feature Lineage",
+      "type": "array"
+    },
+    "quality_checks": {
+      "items": {
+        "$ref": "#/$defs/QualityCheckResult"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Quality Checks",
+      "type": "array"
+    },
+    "transformer": {
+      "$ref": "#/$defs/PreparedArtifact"
+    },
+    "partitions": {
+      "items": {
+        "$ref": "#/$defs/PreparedPartition"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Partitions",
+      "type": "array"
+    },
+    "manifest_uri": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Manifest Uri",
+      "type": "string"
+    },
+    "code_image_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Code Image Digest",
+      "type": "string"
+    },
+    "authorized_at": {
+      "format": "date-time",
+      "title": "Authorized At",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Created By",
+      "type": "string"
+    }
+  },
+  "required": [
+    "preparation_run_id",
+    "organization_id",
+    "project_id",
+    "plan_id",
+    "dataset_version_id",
+    "profile_id",
+    "approval_id",
+    "plan_sha256",
+    "snapshot_manifest_sha256",
+    "profile_sha256",
+    "approval_request_sha256",
+    "approval_decision_ids",
+    "approval_decision_sha256s",
+    "source_row_count",
+    "excluded_row_count",
+    "output_row_count",
+    "target_column",
+    "entity_columns",
+    "feature_columns",
+    "feature_lineage",
+    "quality_checks",
+    "transformer",
+    "partitions",
+    "manifest_uri",
+    "code_image_digest",
+    "authorized_at",
+    "created_at",
+    "created_by"
+  ],
+  "title": "PreparedDatasetManifest",
+  "type": "object"
+}

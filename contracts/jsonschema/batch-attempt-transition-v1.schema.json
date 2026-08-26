@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "BatchExecutionState": {
+      "enum": [
+        "submitted",
+        "queued",
+        "running",
+        "cancellation_requested",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ],
+      "title": "BatchExecutionState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One append-only transition for one execution attempt.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "transition_id": {
+      "pattern": "^trn_[0-9a-f-]{36}$",
+      "title": "Transition Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "batch_job_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Batch Job Id",
+      "type": "string"
+    },
+    "attempt_id": {
+      "pattern": "^tsk_[0-9a-f-]{36}$",
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "attempt_number": {
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Attempt Number",
+      "type": "integer"
+    },
+    "sequence": {
+      "maximum": 8,
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "state": {
+      "$ref": "#/$defs/BatchExecutionState"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "actor_id": {
+      "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+      "title": "Actor Id",
+      "type": "string"
+    },
+    "retry_of_attempt_id": {
+      "anyOf": [
+        {
+          "pattern": "^tsk_[0-9a-f-]{36}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Retry Of Attempt Id"
+    },
+    "orchestrator_run_id": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Orchestrator Run Id"
+    },
+    "completed_rows": {
+      "default": 0,
+      "maximum": 50000,
+      "minimum": 0,
+      "title": "Completed Rows",
+      "type": "integer"
+    },
+    "failure_code": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_.-]{1,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failure Code"
+    },
+    "rationale_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rationale Sha256"
+    }
+  },
+  "required": [
+    "transition_id",
+    "organization_id",
+    "project_id",
+    "batch_job_id",
+    "attempt_id",
+    "attempt_number",
+    "sequence",
+    "state",
+    "occurred_at",
+    "actor_id"
+  ],
+  "title": "BatchAttemptTransition",
+  "type": "object"
+}

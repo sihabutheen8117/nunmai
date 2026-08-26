@@ -1,0 +1,99 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "row_count": {
+      "exclusiveMinimum": 1,
+      "maximum": 50000,
+      "title": "Row Count",
+      "type": "integer"
+    },
+    "positive_count": {
+      "exclusiveMinimum": 0,
+      "title": "Positive Count",
+      "type": "integer"
+    },
+    "negative_count": {
+      "exclusiveMinimum": 0,
+      "title": "Negative Count",
+      "type": "integer"
+    },
+    "threshold": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Threshold",
+      "type": "number"
+    },
+    "roc_auc": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Roc Auc",
+      "type": "number"
+    },
+    "pr_auc": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Pr Auc",
+      "type": "number"
+    },
+    "brier_score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Brier Score",
+      "type": "number"
+    },
+    "log_loss": {
+      "minimum": 0,
+      "title": "Log Loss",
+      "type": "number"
+    },
+    "accuracy": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Accuracy",
+      "type": "number"
+    },
+    "true_positive": {
+      "minimum": 0,
+      "title": "True Positive",
+      "type": "integer"
+    },
+    "false_positive": {
+      "minimum": 0,
+      "title": "False Positive",
+      "type": "integer"
+    },
+    "true_negative": {
+      "minimum": 0,
+      "title": "True Negative",
+      "type": "integer"
+    },
+    "false_negative": {
+      "minimum": 0,
+      "title": "False Negative",
+      "type": "integer"
+    },
+    "business_cost": {
+      "minimum": 0,
+      "title": "Business Cost",
+      "type": "number"
+    }
+  },
+  "required": [
+    "row_count",
+    "positive_count",
+    "negative_count",
+    "threshold",
+    "roc_auc",
+    "pr_auc",
+    "brier_score",
+    "log_loss",
+    "accuracy",
+    "true_positive",
+    "false_positive",
+    "true_negative",
+    "false_negative",
+    "business_cost"
+  ],
+  "title": "SharedWindowModelMetrics",
+  "type": "object"
+}

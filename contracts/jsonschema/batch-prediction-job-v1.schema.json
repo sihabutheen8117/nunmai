@@ -1,0 +1,914 @@
+{
+  "$defs": {
+    "BatchAttemptTransition": {
+      "additionalProperties": false,
+      "description": "One append-only transition for one execution attempt.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "transition_id": {
+          "pattern": "^trn_[0-9a-f-]{36}$",
+          "title": "Transition Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "batch_job_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Batch Job Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^tsk_[0-9a-f-]{36}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "attempt_number": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Attempt Number",
+          "type": "integer"
+        },
+        "sequence": {
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "state": {
+          "$ref": "#/$defs/BatchExecutionState"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "actor_id": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "retry_of_attempt_id": {
+          "anyOf": [
+            {
+              "pattern": "^tsk_[0-9a-f-]{36}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retry Of Attempt Id"
+        },
+        "orchestrator_run_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orchestrator Run Id"
+        },
+        "completed_rows": {
+          "default": 0,
+          "maximum": 50000,
+          "minimum": 0,
+          "title": "Completed Rows",
+          "type": "integer"
+        },
+        "failure_code": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{1,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Code"
+        },
+        "rationale_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale Sha256"
+        }
+      },
+      "required": [
+        "transition_id",
+        "organization_id",
+        "project_id",
+        "batch_job_id",
+        "attempt_id",
+        "attempt_number",
+        "sequence",
+        "state",
+        "occurred_at",
+        "actor_id"
+      ],
+      "title": "BatchAttemptTransition",
+      "type": "object"
+    },
+    "BatchExecutionState": {
+      "enum": [
+        "submitted",
+        "queued",
+        "running",
+        "cancellation_requested",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ],
+      "title": "BatchExecutionState",
+      "type": "string"
+    },
+    "BatchInputArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "text/csv",
+          "default": "text/csv",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "maximum": 10000000,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "row_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2002,
+          "minItems": 2,
+          "title": "Columns",
+          "type": "array"
+        },
+        "entity_key_column": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Entity Key Column",
+          "type": "string"
+        },
+        "event_time_column": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Time Column"
+        }
+      },
+      "required": [
+        "uri",
+        "byte_size",
+        "sha256",
+        "row_count",
+        "columns",
+        "entity_key_column"
+      ],
+      "title": "BatchInputArtifact",
+      "type": "object"
+    },
+    "BatchOutputArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "application/vnd.apache.parquet",
+          "default": "application/vnd.apache.parquet",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "row_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "columns": {
+          "items": {
+            "enum": [
+              "prediction_id",
+              "entity_key",
+              "event_time",
+              "scored_at",
+              "positive_probability",
+              "predicted_positive",
+              "deployment_id",
+              "model_version_id",
+              "package_manifest_sha256",
+              "approval_id",
+              "plan_id"
+            ],
+            "type": "string"
+          },
+          "maxItems": 11,
+          "minItems": 11,
+          "title": "Columns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "uri",
+        "byte_size",
+        "sha256",
+        "row_count",
+        "columns"
+      ],
+      "title": "BatchOutputArtifact",
+      "type": "object"
+    },
+    "BatchPhaseTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "$ref": "#/$defs/BatchPredictionPhase"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "completed_rows": {
+          "maximum": 50000,
+          "minimum": 0,
+          "title": "Completed Rows",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "phase",
+        "occurred_at",
+        "completed_rows"
+      ],
+      "title": "BatchPhaseTransition",
+      "type": "object"
+    },
+    "BatchPredictionAttempt": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "pattern": "^tsk_[0-9a-f-]{36}$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "attempt_number": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Attempt Number",
+          "type": "integer"
+        },
+        "retry_of_attempt_id": {
+          "anyOf": [
+            {
+              "pattern": "^tsk_[0-9a-f-]{36}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retry Of Attempt Id"
+        },
+        "state": {
+          "$ref": "#/$defs/BatchExecutionState"
+        },
+        "orchestrator_run_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orchestrator Run Id"
+        },
+        "failure_code": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{1,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Code"
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/BatchAttemptTransition"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Transitions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "attempt_number",
+        "state",
+        "transitions"
+      ],
+      "title": "BatchPredictionAttempt",
+      "type": "object"
+    },
+    "BatchPredictionManifest": {
+      "additionalProperties": false,
+      "description": "A completed immutable batch whose rows remain tenant-scoped artifacts.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "batch_job_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Batch Job Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "deployment_id": {
+          "pattern": "^dep_[0-9a-f-]{36}$",
+          "title": "Deployment Id",
+          "type": "string"
+        },
+        "experiment_id": {
+          "pattern": "^exp_[0-9a-f-]{36}$",
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "model_version_id": {
+          "pattern": "^mdl_[0-9a-f-]{36}$",
+          "title": "Model Version Id",
+          "type": "string"
+        },
+        "plan_id": {
+          "pattern": "^pln_[0-9a-f-]{36}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "preparation_run_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Preparation Run Id",
+          "type": "string"
+        },
+        "acceptance_transition_id": {
+          "pattern": "^mst_[0-9a-f-]{36}$",
+          "title": "Acceptance Transition Id",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "acceptance_decision_id": {
+          "pattern": "^apd_[0-9a-f-]{36}$",
+          "title": "Acceptance Decision Id",
+          "type": "string"
+        },
+        "package_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Package Manifest Sha256",
+          "type": "string"
+        },
+        "candidate_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Candidate Manifest Sha256",
+          "type": "string"
+        },
+        "acceptance_transition_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Acceptance Transition Sha256",
+          "type": "string"
+        },
+        "prepared_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Prepared Manifest Sha256",
+          "type": "string"
+        },
+        "transformer_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Transformer Sha256",
+          "type": "string"
+        },
+        "source_model_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Model Sha256",
+          "type": "string"
+        },
+        "source_signature_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Signature Sha256",
+          "type": "string"
+        },
+        "package_image_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Package Image Digest",
+          "type": "string"
+        },
+        "runtime_name": {
+          "const": "bentoml_package",
+          "default": "bentoml_package",
+          "title": "Runtime Name",
+          "type": "string"
+        },
+        "runtime_version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Runtime Version",
+          "type": "string"
+        },
+        "input_artifact": {
+          "$ref": "#/$defs/BatchInputArtifact"
+        },
+        "output_artifact": {
+          "$ref": "#/$defs/BatchOutputArtifact"
+        },
+        "telemetry": {
+          "$ref": "#/$defs/BatchPredictionTelemetry"
+        },
+        "state": {
+          "const": "succeeded",
+          "default": "succeeded",
+          "title": "State",
+          "type": "string"
+        },
+        "progress": {
+          "$ref": "#/$defs/BatchProgress"
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/BatchPhaseTransition"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Transitions",
+          "type": "array"
+        },
+        "submitted_at": {
+          "format": "date-time",
+          "title": "Submitted At",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "completed_at": {
+          "format": "date-time",
+          "title": "Completed At",
+          "type": "string"
+        },
+        "requested_by": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Requested By",
+          "type": "string"
+        },
+        "executed_by": {
+          "pattern": "^svc_[0-9a-f-]{36}$",
+          "title": "Executed By",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "production_traffic_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Production Traffic Authorized",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "batch_job_id",
+        "organization_id",
+        "project_id",
+        "deployment_id",
+        "experiment_id",
+        "model_version_id",
+        "plan_id",
+        "preparation_run_id",
+        "acceptance_transition_id",
+        "approval_id",
+        "acceptance_decision_id",
+        "package_manifest_sha256",
+        "candidate_manifest_sha256",
+        "acceptance_transition_sha256",
+        "prepared_manifest_sha256",
+        "transformer_sha256",
+        "source_model_sha256",
+        "source_signature_sha256",
+        "package_image_digest",
+        "runtime_version",
+        "input_artifact",
+        "output_artifact",
+        "telemetry",
+        "progress",
+        "transitions",
+        "submitted_at",
+        "started_at",
+        "completed_at",
+        "requested_by",
+        "executed_by",
+        "correlation_id",
+        "idempotency_key"
+      ],
+      "title": "BatchPredictionManifest",
+      "type": "object"
+    },
+    "BatchPredictionPhase": {
+      "enum": [
+        "submitted",
+        "validating",
+        "scoring",
+        "succeeded"
+      ],
+      "title": "BatchPredictionPhase",
+      "type": "string"
+    },
+    "BatchPredictionSubmission": {
+      "additionalProperties": false,
+      "description": "Immutable request evidence published before orchestration is contacted.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "batch_job_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Batch Job Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "deployment_id": {
+          "pattern": "^dep_[0-9a-f-]{36}$",
+          "title": "Deployment Id",
+          "type": "string"
+        },
+        "model_version_id": {
+          "pattern": "^mdl_[0-9a-f-]{36}$",
+          "title": "Model Version Id",
+          "type": "string"
+        },
+        "package_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Package Manifest Sha256",
+          "type": "string"
+        },
+        "input_artifact": {
+          "$ref": "#/$defs/BatchInputArtifact"
+        },
+        "requested_by": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Requested By",
+          "type": "string"
+        },
+        "submitted_at": {
+          "format": "date-time",
+          "title": "Submitted At",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "max_attempts": {
+          "const": 3,
+          "default": 3,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "raw_rows_logged": {
+          "const": false,
+          "default": false,
+          "title": "Raw Rows Logged",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "batch_job_id",
+        "organization_id",
+        "project_id",
+        "deployment_id",
+        "model_version_id",
+        "package_manifest_sha256",
+        "input_artifact",
+        "requested_by",
+        "submitted_at",
+        "correlation_id",
+        "idempotency_key"
+      ],
+      "title": "BatchPredictionSubmission",
+      "type": "object"
+    },
+    "BatchPredictionTelemetry": {
+      "additionalProperties": false,
+      "properties": {
+        "row_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "positive_prediction_count": {
+          "maximum": 50000,
+          "minimum": 0,
+          "title": "Positive Prediction Count",
+          "type": "integer"
+        },
+        "positive_prediction_rate": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Positive Prediction Rate",
+          "type": "number"
+        },
+        "mean_positive_probability": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Mean Positive Probability",
+          "type": "number"
+        },
+        "minimum_positive_probability": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Minimum Positive Probability",
+          "type": "number"
+        },
+        "maximum_positive_probability": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Maximum Positive Probability",
+          "type": "number"
+        },
+        "execution_duration_ms": {
+          "minimum": 0,
+          "title": "Execution Duration Ms",
+          "type": "integer"
+        },
+        "input_byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Input Byte Size",
+          "type": "integer"
+        },
+        "output_byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Output Byte Size",
+          "type": "integer"
+        },
+        "transformed_features_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Transformed Features Sha256",
+          "type": "string"
+        },
+        "raw_rows_logged": {
+          "const": false,
+          "default": false,
+          "title": "Raw Rows Logged",
+          "type": "boolean"
+        },
+        "prediction_values_logged": {
+          "const": false,
+          "default": false,
+          "title": "Prediction Values Logged",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "row_count",
+        "positive_prediction_count",
+        "positive_prediction_rate",
+        "mean_positive_probability",
+        "minimum_positive_probability",
+        "maximum_positive_probability",
+        "execution_duration_ms",
+        "input_byte_size",
+        "output_byte_size",
+        "transformed_features_sha256"
+      ],
+      "title": "BatchPredictionTelemetry",
+      "type": "object"
+    },
+    "BatchProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "total_rows": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Total Rows",
+          "type": "integer"
+        },
+        "completed_rows": {
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Completed Rows",
+          "type": "integer"
+        },
+        "percent_complete": {
+          "const": 100,
+          "default": 100,
+          "title": "Percent Complete",
+          "type": "integer"
+        },
+        "attempt_count": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Attempt Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_rows",
+        "completed_rows"
+      ],
+      "title": "BatchProgress",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Current view derived from immutable submission and transition evidence.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "submission": {
+      "$ref": "#/$defs/BatchPredictionSubmission"
+    },
+    "state": {
+      "$ref": "#/$defs/BatchExecutionState"
+    },
+    "attempts": {
+      "items": {
+        "$ref": "#/$defs/BatchPredictionAttempt"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "title": "Attempts",
+      "type": "array"
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BatchPredictionManifest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "retry_permitted": {
+      "title": "Retry Permitted",
+      "type": "boolean"
+    },
+    "cancellation_permitted": {
+      "title": "Cancellation Permitted",
+      "type": "boolean"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Completed At"
+    }
+  },
+  "required": [
+    "submission",
+    "state",
+    "attempts",
+    "retry_permitted",
+    "cancellation_permitted",
+    "updated_at"
+  ],
+  "title": "BatchPredictionJob",
+  "type": "object"
+}

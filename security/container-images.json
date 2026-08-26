@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-08-24",
+  "scope": "local-development-compose",
+  "release_eligible": false,
+  "release_blockers": [
+    "immutable_image_digests",
+    "image_sbom",
+    "vulnerability_scan",
+    "signature_and_provenance_verification"
+  ],
+  "images": [
+    {
+      "image": "postgres:17-alpine",
+      "license": "PostgreSQL",
+      "source": "https://github.com/docker-library/postgres",
+      "local_only": true,
+      "digest_required_for_release": true
+    },
+    {
+      "image": "chrislusf/seaweedfs:4.41",
+      "license": "Apache-2.0",
+      "source": "https://github.com/seaweedfs/seaweedfs",
+      "local_only": true,
+      "digest_required_for_release": true
+    },
+    {
+      "image": "dagster/dagster-k8s:1.13.15",
+      "license": "Apache-2.0",
+      "source": "https://github.com/dagster-io/dagster",
+      "local_only": true,
+      "digest_required_for_release": true
+    },
+    {
+      "image": "nunmai-batch-worker:local",
+      "license": "Mixed; review required",
+      "source": "apps/worker/dagster_batch/Dockerfile",
+      "local_only": true,
+      "digest_required_for_release": true
+    },
+    {
+      "image": "ghcr.io/mlflow/mlflow:v3.15.1-full",
+      "license": "Apache-2.0",
+      "source": "https://github.com/mlflow/mlflow",
+      "local_only": true,
+      "digest_required_for_release": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version_id": "dsv_66666666-6666-4666-8666-666666666666",
+  "run_id": "run_77777777-7777-4777-8777-777777777777",
+  "organization_id": "org_11111111-1111-4111-8111-111111111111",
+  "project_id": "prj_22222222-2222-4222-8222-222222222222",
+  "source": {
+    "kind": "file",
+    "source_id": "src_33333333-3333-4333-8333-333333333333",
+    "organization_id": "org_11111111-1111-4111-8111-111111111111",
+    "project_id": "prj_22222222-2222-4222-8222-222222222222",
+    "display_name": "Customer churn upload",
+    "object_uri": "nunmai://tenants/org_11111111-1111-4111-8111-111111111111/projects/prj_22222222-2222-4222-8222-222222222222/uploads/src_33333333-3333-4333-8333-333333333333/payload",
+    "file_format": "csv",
+    "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "byte_size": 4096,
+    "csv_options": {
+      "delimiter": ",",
+      "quote_character": "\"",
+      "encoding": "utf-8",
+      "has_header": true
+    }
+  },
+  "assets": [
+    {
+      "asset_id": "ast_55555555-5555-4555-8555-555555555555",
+      "locator": {
+        "kind": "file",
+        "object_uri": "nunmai://tenants/org_11111111-1111-4111-8111-111111111111/projects/prj_22222222-2222-4222-8222-222222222222/uploads/src_33333333-3333-4333-8333-333333333333/payload"
+      },
+      "extraction_mode": "full",
+      "watermark_column": null,
+      "lower_bound_exclusive": null
+    }
+  ],
+  "requested_by": "usr_88888888-8888-4888-8888-888888888888",
+  "correlation_id": "corr_snapshot_example",
+  "idempotency_key": "snapshot-example-0001"
+}

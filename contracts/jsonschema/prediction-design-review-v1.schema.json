@@ -1,0 +1,1267 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    },
+    "ApprovalDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision_id": {
+          "pattern": "^apd_[0-9a-f-]{36}$",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ApprovalDecisionKind"
+        },
+        "decided_by": {
+          "pattern": "^usr_[0-9a-f-]{36}$",
+          "title": "Decided By",
+          "type": "string"
+        },
+        "actor_roles": {
+          "items": {
+            "$ref": "#/$defs/ActorRole"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Actor Roles",
+          "type": "array"
+        },
+        "decided_at": {
+          "format": "date-time",
+          "title": "Decided At",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 1000,
+          "minLength": 10,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "request_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Fingerprint",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "approval_id",
+        "organization_id",
+        "project_id",
+        "decision",
+        "decided_by",
+        "actor_roles",
+        "decided_at",
+        "rationale",
+        "request_fingerprint",
+        "correlation_id"
+      ],
+      "title": "ApprovalDecision",
+      "type": "object"
+    },
+    "ApprovalDecisionKind": {
+      "enum": [
+        "approve",
+        "reject"
+      ],
+      "title": "ApprovalDecisionKind",
+      "type": "string"
+    },
+    "ApprovalEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "request_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Fingerprint",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ApprovalStatus"
+        },
+        "evaluated_at": {
+          "format": "date-time",
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "qualifying_decision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Qualifying Decision Ids",
+          "type": "array"
+        },
+        "unsatisfied_roles": {
+          "items": {
+            "$ref": "#/$defs/ActorRole"
+          },
+          "title": "Unsatisfied Roles",
+          "type": "array"
+        },
+        "remaining_distinct_approvers": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Remaining Distinct Approvers",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "approval_id",
+        "request_fingerprint",
+        "status",
+        "evaluated_at"
+      ],
+      "title": "ApprovalEvaluation",
+      "type": "object"
+    },
+    "ApprovalKind": {
+      "enum": [
+        "data_use",
+        "prediction_design",
+        "candidate_acceptance",
+        "production_promotion",
+        "retraining_promotion",
+        "retraining_proposal"
+      ],
+      "title": "ApprovalKind",
+      "type": "string"
+    },
+    "ApprovalPolicySnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/ApprovalRequirement"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Requirements",
+          "type": "array"
+        },
+        "required_distinct_approvers": {
+          "default": 1,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Required Distinct Approvers",
+          "type": "integer"
+        },
+        "allow_requester_decision": {
+          "default": false,
+          "title": "Allow Requester Decision",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policy_version",
+        "requirements"
+      ],
+      "title": "ApprovalPolicySnapshot",
+      "type": "object"
+    },
+    "ApprovalRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "approval_id": {
+          "pattern": "^apr_[0-9a-f-]{36}$",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ApprovalKind"
+        },
+        "subject": {
+          "$ref": "#/$defs/ResourceReference"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/ResourceReference"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "policy": {
+          "$ref": "#/$defs/ApprovalPolicySnapshot"
+        },
+        "requested_by": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Requested By",
+          "type": "string"
+        },
+        "requested_at": {
+          "format": "date-time",
+          "title": "Requested At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "correlation_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._:-]{16,200}$",
+          "title": "Idempotency Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approval_id",
+        "organization_id",
+        "project_id",
+        "kind",
+        "subject",
+        "evidence",
+        "policy",
+        "requested_by",
+        "requested_at",
+        "expires_at",
+        "correlation_id",
+        "idempotency_key"
+      ],
+      "title": "ApprovalRequest",
+      "type": "object"
+    },
+    "ApprovalRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/ActorRole"
+        },
+        "count": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "ApprovalRequirement",
+      "type": "object"
+    },
+    "ApprovalStatus": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    },
+    "ColumnDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "column_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Column Name",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ColumnDecisionKind"
+        },
+        "reason": {
+          "$ref": "#/$defs/ColumnDecisionReason"
+        },
+        "point_in_time_safe": {
+          "title": "Point In Time Safe",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "column_name",
+        "decision",
+        "reason",
+        "point_in_time_safe"
+      ],
+      "title": "ColumnDecision",
+      "type": "object"
+    },
+    "ColumnDecisionKind": {
+      "enum": [
+        "target",
+        "entity_key",
+        "as_of",
+        "feature",
+        "excluded_user",
+        "excluded_post_outcome",
+        "excluded_leakage_risk",
+        "excluded_profile_policy"
+      ],
+      "title": "ColumnDecisionKind",
+      "type": "string"
+    },
+    "ColumnDecisionReason": {
+      "enum": [
+        "user_selected_target",
+        "user_selected_entity",
+        "user_selected_as_of",
+        "confirmed_at_prediction",
+        "user_excluded",
+        "declared_post_outcome",
+        "suspicious_post_outcome_name",
+        "constant",
+        "excessive_missingness",
+        "potential_identifier",
+        "unsupported_type"
+      ],
+      "title": "ColumnDecisionReason",
+      "type": "string"
+    },
+    "DeploymentSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "modes": {
+          "items": {
+            "enum": [
+              "batch",
+              "online"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Modes",
+          "type": "array"
+        },
+        "canary_percentage": {
+          "default": 10,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Canary Percentage",
+          "type": "integer"
+        },
+        "rollback_model_version_id": {
+          "anyOf": [
+            {
+              "pattern": "^mdl_[0-9a-f-]{36}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rollback Model Version Id"
+        }
+      },
+      "required": [
+        "modes"
+      ],
+      "title": "DeploymentSpec",
+      "type": "object"
+    },
+    "EvaluationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_columns": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Segment Columns",
+          "type": "array"
+        },
+        "require_calibration": {
+          "default": false,
+          "title": "Require Calibration",
+          "type": "boolean"
+        },
+        "require_explanations": {
+          "default": true,
+          "title": "Require Explanations",
+          "type": "boolean"
+        },
+        "require_baseline_improvement": {
+          "default": true,
+          "title": "Require Baseline Improvement",
+          "type": "boolean"
+        },
+        "max_inference_latency_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Max Inference Latency Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_inference_latency_ms"
+      ],
+      "title": "EvaluationSpec",
+      "type": "object"
+    },
+    "FeatureDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "source_columns": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Columns",
+          "type": "array"
+        },
+        "availability_column": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Availability Column"
+        },
+        "encoding": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Encoding"
+        },
+        "point_in_time_safe": {
+          "title": "Point In Time Safe",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "source_columns",
+        "point_in_time_safe"
+      ],
+      "title": "FeatureDefinition",
+      "type": "object"
+    },
+    "MonitoringSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_window": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Reference Window",
+          "type": "string"
+        },
+        "drift_metrics": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Drift Metrics",
+          "type": "array"
+        },
+        "label_join_keys": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Label Join Keys",
+          "type": "array"
+        },
+        "alert_thresholds": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Alert Thresholds",
+          "type": "object"
+        },
+        "retraining_policy": {
+          "default": "proposal_only",
+          "enum": [
+            "proposal_only",
+            "pre_authorized"
+          ],
+          "title": "Retraining Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_window",
+        "drift_metrics",
+        "label_join_keys"
+      ],
+      "title": "MonitoringSpec",
+      "type": "object"
+    },
+    "Objective": {
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "$ref": "#/$defs/TaskType"
+        },
+        "entity_keys": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Entity Keys",
+          "type": "array"
+        },
+        "target": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "positive_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Positive Class"
+        },
+        "as_of_column": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of Column"
+        },
+        "horizon": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Horizon"
+        },
+        "business_cost": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Business Cost",
+          "type": "object"
+        }
+      },
+      "required": [
+        "task_type",
+        "entity_keys",
+        "target"
+      ],
+      "title": "Objective",
+      "type": "object"
+    },
+    "OperatorKind": {
+      "enum": [
+        "parse",
+        "filter",
+        "deduplicate",
+        "impute",
+        "encode",
+        "join",
+        "date_parts",
+        "scale"
+      ],
+      "title": "OperatorKind",
+      "type": "string"
+    },
+    "PipelinePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "plan_id": {
+          "pattern": "^pln_[0-9a-f-]{36}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "objective": {
+          "$ref": "#/$defs/Objective"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Snapshot"
+        },
+        "split": {
+          "$ref": "#/$defs/Split"
+        },
+        "preparation": {
+          "items": {
+            "$ref": "#/$defs/PreparationOperator"
+          },
+          "title": "Preparation",
+          "type": "array"
+        },
+        "quality": {
+          "items": {
+            "$ref": "#/$defs/QualityExpectation"
+          },
+          "title": "Quality",
+          "type": "array"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/FeatureDefinition"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "training": {
+          "$ref": "#/$defs/TrainingSpec"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/EvaluationSpec"
+        },
+        "deployment": {
+          "$ref": "#/$defs/DeploymentSpec"
+        },
+        "monitoring": {
+          "$ref": "#/$defs/MonitoringSpec"
+        }
+      },
+      "required": [
+        "plan_id",
+        "organization_id",
+        "project_id",
+        "objective",
+        "snapshot",
+        "split",
+        "training",
+        "evaluation",
+        "deployment",
+        "monitoring"
+      ],
+      "title": "PipelinePlan",
+      "type": "object"
+    },
+    "PredictionDesignProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "dataset_version_id": {
+          "pattern": "^dsv_[0-9a-f-]{36}$",
+          "title": "Dataset Version Id",
+          "type": "string"
+        },
+        "profile_id": {
+          "pattern": "^pro_[0-9a-f-]{36}$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "request_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Fingerprint",
+          "type": "string"
+        },
+        "profile_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Profile Sha256",
+          "type": "string"
+        },
+        "plan_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan Sha256",
+          "type": "string"
+        },
+        "approval_request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Approval Request Sha256",
+          "type": "string"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/$defs/ColumnDecision"
+          },
+          "minItems": 1,
+          "title": "Decisions",
+          "type": "array"
+        },
+        "plan": {
+          "$ref": "#/$defs/PipelinePlan"
+        },
+        "approval_request": {
+          "$ref": "#/$defs/ApprovalRequest"
+        }
+      },
+      "required": [
+        "organization_id",
+        "project_id",
+        "dataset_version_id",
+        "profile_id",
+        "request_fingerprint",
+        "profile_sha256",
+        "plan_sha256",
+        "approval_request_sha256",
+        "decisions",
+        "plan",
+        "approval_request"
+      ],
+      "title": "PredictionDesignProposal",
+      "type": "object"
+    },
+    "PreparationOperator": {
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "pattern": "^step_[a-z0-9_]+$",
+          "title": "Step Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/OperatorKind"
+        },
+        "inputs": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Inputs",
+          "type": "array"
+        },
+        "outputs": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Outputs",
+          "type": "array"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "reversible": {
+          "title": "Reversible",
+          "type": "boolean"
+        },
+        "expected_row_impact": {
+          "enum": [
+            "none",
+            "decrease",
+            "increase",
+            "unknown"
+          ],
+          "title": "Expected Row Impact",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_id",
+        "kind",
+        "inputs",
+        "outputs",
+        "reversible",
+        "expected_row_impact"
+      ],
+      "title": "PreparationOperator",
+      "type": "object"
+    },
+    "QualityExpectation": {
+      "additionalProperties": false,
+      "properties": {
+        "expectation": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Expectation",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "severity": {
+          "enum": [
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "failure_behavior": {
+          "enum": [
+            "continue",
+            "block"
+          ],
+          "title": "Failure Behavior",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "expectation",
+        "severity",
+        "failure_behavior"
+      ],
+      "title": "QualityExpectation",
+      "type": "object"
+    },
+    "ResourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_type": {
+          "$ref": "#/$defs/ResourceType"
+        },
+        "resource_id": {
+          "maxLength": 40,
+          "minLength": 40,
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Sha256"
+        }
+      },
+      "required": [
+        "resource_type",
+        "resource_id"
+      ],
+      "title": "ResourceReference",
+      "type": "object"
+    },
+    "ResourceType": {
+      "enum": [
+        "organization",
+        "project",
+        "source",
+        "dataset_version",
+        "profile",
+        "pipeline_plan",
+        "run",
+        "model_version",
+        "deployment",
+        "approval",
+        "promotion",
+        "label_batch",
+        "monitoring_window",
+        "monitoring_evaluation",
+        "retraining_proposal",
+        "artifact"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_version_id": {
+          "pattern": "^dsv_[0-9a-f-]{36}$",
+          "title": "Dataset Version Id",
+          "type": "string"
+        },
+        "selected_assets": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Selected Assets",
+          "type": "array"
+        },
+        "row_count": {
+          "minimum": 0,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "column_count": {
+          "exclusiveMinimum": 0,
+          "title": "Column Count",
+          "type": "integer"
+        },
+        "observation_start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observation Start"
+        },
+        "observation_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observation End"
+        }
+      },
+      "required": [
+        "dataset_version_id",
+        "selected_assets",
+        "row_count",
+        "column_count"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
+    "Split": {
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "$ref": "#/$defs/SplitStrategy"
+        },
+        "validation_fraction": {
+          "exclusiveMaximum": 0.5,
+          "exclusiveMinimum": 0,
+          "title": "Validation Fraction",
+          "type": "number"
+        },
+        "test_fraction": {
+          "exclusiveMaximum": 0.5,
+          "exclusiveMinimum": 0,
+          "title": "Test Fraction",
+          "type": "number"
+        },
+        "grouping_keys": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Grouping Keys",
+          "type": "array"
+        },
+        "random_seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Random Seed",
+          "type": "integer"
+        },
+        "leakage_embargo_days": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Leakage Embargo Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "strategy",
+        "validation_fraction",
+        "test_fraction",
+        "random_seed"
+      ],
+      "title": "Split",
+      "type": "object"
+    },
+    "SplitStrategy": {
+      "enum": [
+        "stratified",
+        "group",
+        "time",
+        "rolling_origin"
+      ],
+      "title": "SplitStrategy",
+      "type": "string"
+    },
+    "TaskType": {
+      "enum": [
+        "binary_classification",
+        "multiclass_classification",
+        "regression",
+        "forecasting"
+      ],
+      "title": "TaskType",
+      "type": "string"
+    },
+    "TrainingSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "enum": [
+            "logistic",
+            "median",
+            "linear",
+            "seasonal_naive"
+          ],
+          "title": "Baseline",
+          "type": "string"
+        },
+        "candidate_families": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Candidate Families",
+          "type": "array"
+        },
+        "time_budget_seconds": {
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "title": "Time Budget Seconds",
+          "type": "integer"
+        },
+        "primary_metric": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Primary Metric",
+          "type": "string"
+        },
+        "secondary_metrics": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Secondary Metrics",
+          "type": "array"
+        },
+        "materiality_threshold": {
+          "minimum": 0,
+          "title": "Materiality Threshold",
+          "type": "number"
+        }
+      },
+      "required": [
+        "baseline",
+        "candidate_families",
+        "time_budget_seconds",
+        "primary_metric",
+        "materiality_threshold"
+      ],
+      "title": "TrainingSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A proposal plus immutable decisions and its freshly derived outcome.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "proposal": {
+      "$ref": "#/$defs/PredictionDesignProposal"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/ApprovalDecision"
+      },
+      "title": "Decisions",
+      "type": "array"
+    },
+    "evaluation": {
+      "$ref": "#/$defs/ApprovalEvaluation"
+    }
+  },
+  "required": [
+    "proposal",
+    "evaluation"
+  ],
+  "title": "PredictionDesignReview",
+  "type": "object"
+}

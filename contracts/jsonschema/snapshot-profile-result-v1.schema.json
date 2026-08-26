@@ -1,0 +1,954 @@
+{
+  "$defs": {
+    "AdapterIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "engine_name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Engine Name",
+          "type": "string"
+        },
+        "engine_version": {
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Engine Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "engine_name",
+        "engine_version"
+      ],
+      "title": "AdapterIdentity",
+      "type": "object"
+    },
+    "ColumnDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "logical_type": {
+          "$ref": "#/$defs/LogicalType"
+        },
+        "nullable": {
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "ordinal": {
+          "minimum": 0,
+          "title": "Ordinal",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "logical_type",
+        "nullable",
+        "ordinal"
+      ],
+      "title": "ColumnDefinition",
+      "type": "object"
+    },
+    "ColumnProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "ordinal": {
+          "minimum": 0,
+          "title": "Ordinal",
+          "type": "integer"
+        },
+        "logical_type": {
+          "$ref": "#/$defs/LogicalType"
+        },
+        "nullable": {
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "null_count": {
+          "minimum": 0,
+          "title": "Null Count",
+          "type": "integer"
+        },
+        "null_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Null Fraction",
+          "type": "number"
+        },
+        "distinct_count": {
+          "minimum": 0,
+          "title": "Distinct Count",
+          "type": "integer"
+        },
+        "distinct_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Distinct Fraction",
+          "type": "number"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean"
+        },
+        "minimum_string_length": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum String Length"
+        },
+        "maximum_string_length": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum String Length"
+        },
+        "mean_string_length": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean String Length"
+        },
+        "constant": {
+          "title": "Constant",
+          "type": "boolean"
+        },
+        "potential_identifier": {
+          "title": "Potential Identifier",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "ordinal",
+        "logical_type",
+        "nullable",
+        "null_count",
+        "null_fraction",
+        "distinct_count",
+        "distinct_fraction",
+        "constant",
+        "potential_identifier"
+      ],
+      "title": "ColumnProfile",
+      "type": "object"
+    },
+    "CsvOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "delimiter": {
+          "default": ",",
+          "maxLength": 1,
+          "minLength": 1,
+          "title": "Delimiter",
+          "type": "string"
+        },
+        "quote_character": {
+          "default": "\"",
+          "maxLength": 1,
+          "minLength": 1,
+          "title": "Quote Character",
+          "type": "string"
+        },
+        "encoding": {
+          "default": "utf-8",
+          "enum": [
+            "utf-8",
+            "utf-8-sig"
+          ],
+          "title": "Encoding",
+          "type": "string"
+        },
+        "has_header": {
+          "default": true,
+          "title": "Has Header",
+          "type": "boolean"
+        }
+      },
+      "title": "CsvOptions",
+      "type": "object"
+    },
+    "FileAssetLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file",
+          "default": "file",
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_uri": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Object Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_uri"
+      ],
+      "title": "FileAssetLocator",
+      "type": "object"
+    },
+    "FileContentWatermark": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file_content",
+          "default": "file_content",
+          "title": "Kind",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content_sha256"
+      ],
+      "title": "FileContentWatermark",
+      "type": "object"
+    },
+    "FileFormat": {
+      "enum": [
+        "csv",
+        "parquet"
+      ],
+      "title": "FileFormat",
+      "type": "string"
+    },
+    "FileSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file",
+          "default": "file",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^src_[0-9a-f-]{36}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "object_uri": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Object Uri",
+          "type": "string"
+        },
+        "file_format": {
+          "$ref": "#/$defs/FileFormat"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "byte_size": {
+          "minimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "csv_options": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CsvOptions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "source_id",
+        "organization_id",
+        "project_id",
+        "display_name",
+        "object_uri",
+        "file_format",
+        "content_sha256",
+        "byte_size"
+      ],
+      "title": "FileSource",
+      "type": "object"
+    },
+    "LogicalType": {
+      "enum": [
+        "boolean",
+        "integer",
+        "number",
+        "string",
+        "date",
+        "datetime",
+        "binary",
+        "json",
+        "unknown"
+      ],
+      "title": "LogicalType",
+      "type": "string"
+    },
+    "PostgreSQLSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql",
+          "default": "postgresql",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^src_[0-9a-f-]{36}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "credential_reference": {
+          "pattern": "^crd_[0-9a-f-]{36}$",
+          "title": "Credential Reference",
+          "type": "string"
+        },
+        "database": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Database",
+          "type": "string"
+        },
+        "allowed_schemas": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Allowed Schemas",
+          "type": "array"
+        },
+        "ssl_mode": {
+          "$ref": "#/$defs/SslMode",
+          "default": "verify-full"
+        }
+      },
+      "required": [
+        "source_id",
+        "organization_id",
+        "project_id",
+        "display_name",
+        "credential_reference",
+        "database",
+        "allowed_schemas"
+      ],
+      "title": "PostgreSQLSource",
+      "type": "object"
+    },
+    "PostgreSQLTableLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql_table",
+          "default": "postgresql_table",
+          "title": "Kind",
+          "type": "string"
+        },
+        "schema_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Schema Name",
+          "type": "string"
+        },
+        "table_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Table Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_name",
+        "table_name"
+      ],
+      "title": "PostgreSQLTableLocator",
+      "type": "object"
+    },
+    "PostgreSQLWatermark": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql_snapshot",
+          "default": "postgresql_snapshot",
+          "title": "Kind",
+          "type": "string"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "watermark_column": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Watermark Column"
+        },
+        "upper_bound_inclusive": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Bound Inclusive"
+        }
+      },
+      "required": [
+        "captured_at"
+      ],
+      "title": "PostgreSQLWatermark",
+      "type": "object"
+    },
+    "ProfileWarning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ProfileWarningCode"
+        },
+        "column_name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Name"
+        },
+        "message": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProfileWarning",
+      "type": "object"
+    },
+    "ProfileWarningCode": {
+      "enum": [
+        "empty_dataset",
+        "constant_column",
+        "high_missingness",
+        "potential_identifier"
+      ],
+      "title": "ProfileWarningCode",
+      "type": "string"
+    },
+    "SnapshotArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "application/vnd.apache.parquet",
+          "default": "application/vnd.apache.parquet",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "byte_size": {
+          "exclusiveMinimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "byte_size",
+        "sha256"
+      ],
+      "title": "SnapshotArtifact",
+      "type": "object"
+    },
+    "SnapshotAssetManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^ast_[0-9a-f-]{36}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "locator": {
+          "discriminator": {
+            "mapping": {
+              "file": "#/$defs/FileAssetLocator",
+              "postgresql_table": "#/$defs/PostgreSQLTableLocator"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FileAssetLocator"
+            },
+            {
+              "$ref": "#/$defs/PostgreSQLTableLocator"
+            }
+          ],
+          "title": "Locator"
+        },
+        "row_count": {
+          "minimum": 0,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "byte_size": {
+          "minimum": 0,
+          "title": "Byte Size",
+          "type": "integer"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/ColumnDefinition"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "watermark": {
+          "discriminator": {
+            "mapping": {
+              "file_content": "#/$defs/FileContentWatermark",
+              "postgresql_snapshot": "#/$defs/PostgreSQLWatermark"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FileContentWatermark"
+            },
+            {
+              "$ref": "#/$defs/PostgreSQLWatermark"
+            }
+          ],
+          "title": "Watermark"
+        },
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/SnapshotArtifact"
+          },
+          "minItems": 1,
+          "title": "Artifacts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "locator",
+        "row_count",
+        "byte_size",
+        "columns",
+        "watermark",
+        "artifacts"
+      ],
+      "title": "SnapshotAssetManifest",
+      "type": "object"
+    },
+    "SnapshotManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "dataset_version_id": {
+          "pattern": "^dsv_[0-9a-f-]{36}$",
+          "title": "Dataset Version Id",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^src_[0-9a-f-]{36}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "request_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Fingerprint",
+          "type": "string"
+        },
+        "adapter": {
+          "$ref": "#/$defs/AdapterIdentity"
+        },
+        "code_image_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Code Image Digest",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "created_by": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Created By",
+          "type": "string"
+        },
+        "manifest_uri": {
+          "title": "Manifest Uri",
+          "type": "string"
+        },
+        "total_row_count": {
+          "minimum": 0,
+          "title": "Total Row Count",
+          "type": "integer"
+        },
+        "total_byte_size": {
+          "minimum": 0,
+          "title": "Total Byte Size",
+          "type": "integer"
+        },
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/SnapshotAssetManifest"
+          },
+          "minItems": 1,
+          "title": "Assets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dataset_version_id",
+        "run_id",
+        "organization_id",
+        "project_id",
+        "source_id",
+        "request_fingerprint",
+        "adapter",
+        "code_image_digest",
+        "created_at",
+        "created_by",
+        "manifest_uri",
+        "total_row_count",
+        "total_byte_size",
+        "assets"
+      ],
+      "title": "SnapshotManifest",
+      "type": "object"
+    },
+    "SslMode": {
+      "enum": [
+        "require",
+        "verify-ca",
+        "verify-full"
+      ],
+      "title": "SslMode",
+      "type": "string"
+    },
+    "TabularProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "profile_id": {
+          "pattern": "^pro_[0-9a-f-]{36}$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "organization_id": {
+          "pattern": "^org_[0-9a-f-]{36}$",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^prj_[0-9a-f-]{36}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "dataset_version_id": {
+          "pattern": "^dsv_[0-9a-f-]{36}$",
+          "title": "Dataset Version Id",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^run_[0-9a-f-]{36}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "snapshot_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Manifest Sha256",
+          "type": "string"
+        },
+        "profile_uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Profile Uri",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "created_by": {
+          "pattern": "^(usr|svc)_[0-9a-f-]{36}$",
+          "title": "Created By",
+          "type": "string"
+        },
+        "profiler_name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Profiler Name",
+          "type": "string"
+        },
+        "profiler_version": {
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Profiler Version",
+          "type": "string"
+        },
+        "row_count": {
+          "minimum": 0,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "column_count": {
+          "minimum": 1,
+          "title": "Column Count",
+          "type": "integer"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/ColumnProfile"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/ProfileWarning"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "profile_id",
+        "organization_id",
+        "project_id",
+        "dataset_version_id",
+        "run_id",
+        "snapshot_manifest_sha256",
+        "profile_uri",
+        "created_at",
+        "created_by",
+        "profiler_name",
+        "profiler_version",
+        "row_count",
+        "column_count",
+        "columns"
+      ],
+      "title": "TabularProfile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "discriminator": {
+        "mapping": {
+          "file": "#/$defs/FileSource",
+          "postgresql": "#/$defs/PostgreSQLSource"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FileSource"
+        },
+        {
+          "$ref": "#/$defs/PostgreSQLSource"
+        }
+      ],
+      "title": "Source"
+    },
+    "snapshot": {
+      "$ref": "#/$defs/SnapshotManifest"
+    },
+    "profile": {
+      "$ref": "#/$defs/TabularProfile"
+    }
+  },
+  "required": [
+    "source",
+    "snapshot",
+    "profile"
+  ],
+  "title": "SnapshotProfileResult",
+  "type": "object"
+}

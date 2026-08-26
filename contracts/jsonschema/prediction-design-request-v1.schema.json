@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "ColumnAvailabilityDeclaration": {
+      "additionalProperties": false,
+      "properties": {
+        "column_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Column Name",
+          "type": "string"
+        },
+        "availability": {
+          "$ref": "#/$defs/FeatureAvailability"
+        }
+      },
+      "required": [
+        "column_name",
+        "availability"
+      ],
+      "title": "ColumnAvailabilityDeclaration",
+      "type": "object"
+    },
+    "FeatureAvailability": {
+      "enum": [
+        "at_prediction",
+        "post_outcome",
+        "unknown"
+      ],
+      "title": "FeatureAvailability",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "pattern": "^dsv_[0-9a-f-]{36}$",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "target": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Target",
+      "type": "string"
+    },
+    "positive_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        }
+      ],
+      "title": "Positive Class"
+    },
+    "entity_keys": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Entity Keys",
+      "type": "array"
+    },
+    "as_of_column": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of Column"
+    },
+    "column_availability": {
+      "items": {
+        "$ref": "#/$defs/ColumnAvailabilityDeclaration"
+      },
+      "title": "Column Availability",
+      "type": "array"
+    },
+    "explicit_exclusions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 500,
+      "title": "Explicit Exclusions",
+      "type": "array"
+    },
+    "primary_metric": {
+      "default": "roc_auc",
+      "enum": [
+        "roc_auc",
+        "pr_auc"
+      ],
+      "title": "Primary Metric",
+      "type": "string"
+    },
+    "business_cost": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Business Cost",
+      "type": "object"
+    }
+  },
+  "required": [
+    "dataset_version_id",
+    "target",
+    "positive_class",
+    "entity_keys"
+  ],
+  "title": "PredictionDesignRequest",
+  "type": "object"
+}

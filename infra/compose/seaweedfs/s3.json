@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "nunmai-local",
+      "credentials": [
+        {
+          "accessKey": "nunmai-local",
+          "secretKey": "nunmai-local-object-storage"
+        }
+      ],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ]
+}

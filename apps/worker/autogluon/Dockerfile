@@ -1,0 +1,36 @@
+FROM python:3.13.15-slim-bookworm@sha256:0f16c5d35fe6464ee471792ab3bb9116f911b65b3fbf10120c98d2bdc6332f48
+
+LABEL org.opencontainers.image.title="Nunmai AutoGluon candidate worker" \
+      org.opencontainers.image.version="1.6.1-py313" \
+      org.opencontainers.image.source="https://github.com/nunmai/nunmai" \
+      org.opencontainers.image.licenses="Apache-2.0"
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONHASHSEED=0 \
+    OMP_NUM_THREADS=2 \
+    MKL_NUM_THREADS=2 \
+    OPENBLAS_NUM_THREADS=2 \
+    PYTHONPATH=/opt/nunmai/packages/python \
+    TMPDIR=/tmp/nunmai
+
+RUN groupadd --system --gid 10001 nunmai \
+    && useradd --system --uid 10001 --gid nunmai --home-dir /nonexistent nunmai \
+    && mkdir -p /opt/nunmai /tmp/nunmai \
+    && chown -R nunmai:nunmai /opt/nunmai /tmp/nunmai
+
+COPY apps/worker/autogluon/requirements.lock /opt/nunmai/requirements.lock
+
+RUN python -m pip install --no-cache-dir --only-binary=:all: \
+        --require-hashes -r /opt/nunmai/requirements.lock \
+    && python -m pip check \
+    && python -c "import autogluon.tabular, catboost, lightgbm, xgboost"
+
+COPY --chown=nunmai:nunmai packages/python/nunmai_contracts /opt/nunmai/packages/python/nunmai_contracts
+COPY --chown=nunmai:nunmai packages/python/nunmai_adapters /opt/nunmai/packages/python/nunmai_adapters
+COPY --chown=nunmai:nunmai apps/worker/autogluon/acceptance_fixture.py /opt/nunmai/apps/worker/autogluon/acceptance_fixture.py
+
+USER 10001:10001
+WORKDIR /opt/nunmai
+
+CMD ["python", "/opt/nunmai/apps/worker/autogluon/acceptance_fixture.py"]

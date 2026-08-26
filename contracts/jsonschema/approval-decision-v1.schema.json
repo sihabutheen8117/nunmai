@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "ActorRole": {
+      "enum": [
+        "data_owner",
+        "ml_reviewer",
+        "release_approver",
+        "operations_approver",
+        "security_approver",
+        "organization_admin"
+      ],
+      "title": "ActorRole",
+      "type": "string"
+    },
+    "ApprovalDecisionKind": {
+      "enum": [
+        "approve",
+        "reject"
+      ],
+      "title": "ApprovalDecisionKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "decision_id": {
+      "pattern": "^apd_[0-9a-f-]{36}$",
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "approval_id": {
+      "pattern": "^apr_[0-9a-f-]{36}$",
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/ApprovalDecisionKind"
+    },
+    "decided_by": {
+      "pattern": "^usr_[0-9a-f-]{36}$",
+      "title": "Decided By",
+      "type": "string"
+    },
+    "actor_roles": {
+      "items": {
+        "$ref": "#/$defs/ActorRole"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Actor Roles",
+      "type": "array"
+    },
+    "decided_at": {
+      "format": "date-time",
+      "title": "Decided At",
+      "type": "string"
+    },
+    "rationale": {
+      "maxLength": 1000,
+      "minLength": 10,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "request_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Fingerprint",
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision_id",
+    "approval_id",
+    "organization_id",
+    "project_id",
+    "decision",
+    "decided_by",
+    "actor_roles",
+    "decided_at",
+    "rationale",
+    "request_fingerprint",
+    "correlation_id"
+  ],
+  "title": "ApprovalDecision",
+  "type": "object"
+}

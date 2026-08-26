@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "environment": "local",
+  "deployment_model": "developer_workstation",
+  "runtime": "docker_compose",
+  "namespace": "nunmai-local",
+  "security": {
+    "identity_provider": "development_headers",
+    "authorization_provider": "development_checks",
+    "secret_provider": "local_environment",
+    "development_tenant_header_enabled": true,
+    "tls_required": false,
+    "default_deny_network_policy": false,
+    "postgres_rls_forced": true,
+    "workload_identity_required": false,
+    "image_digests_required": false,
+    "signed_images_required": false,
+    "unrestricted_egress_allowed": false
+  },
+  "data_protection": {
+    "region": null,
+    "residency_policy_reference": null,
+    "encrypted_in_transit": false,
+    "encrypted_at_rest": false,
+    "backups_enabled": false,
+    "restore_test_evidence_reference": null
+  },
+  "services": [
+    {"name": "web", "enabled": true, "mode": "host_process", "exposure": "host_loopback", "replicas": 1, "image": null, "service_account": null, "handles_tenant_data": false},
+    {"name": "api", "enabled": true, "mode": "host_process", "exposure": "host_loopback", "replicas": 1, "image": null, "service_account": null, "handles_tenant_data": true},
+    {"name": "worker", "enabled": false, "mode": "workload", "exposure": "none", "replicas": 0, "image": null, "service_account": null, "handles_tenant_data": true},
+    {"name": "serving", "enabled": false, "mode": "workload", "exposure": "none", "replicas": 0, "image": null, "service_account": null, "handles_tenant_data": true},
+    {"name": "postgresql", "enabled": true, "mode": "workload", "exposure": "host_loopback", "replicas": 1, "image": "postgres:17-alpine", "service_account": null, "handles_tenant_data": true},
+    {"name": "object_storage", "enabled": true, "mode": "workload", "exposure": "host_loopback", "replicas": 1, "image": "chrislusf/seaweedfs:4.41", "service_account": null, "handles_tenant_data": true},
+    {"name": "orchestrator", "enabled": true, "mode": "workload", "exposure": "host_loopback", "replicas": 2, "image": "dagster/dagster-k8s:1.13.15", "service_account": null, "handles_tenant_data": true},
+    {"name": "model_tracking", "enabled": true, "mode": "workload", "exposure": "host_loopback", "replicas": 1, "image": "ghcr.io/mlflow/mlflow:v3.15.1-full", "service_account": null, "handles_tenant_data": true},
+    {"name": "identity", "enabled": false, "mode": "workload", "exposure": "none", "replicas": 0, "image": null, "service_account": null, "handles_tenant_data": false},
+    {"name": "policy", "enabled": false, "mode": "workload", "exposure": "none", "replicas": 0, "image": null, "service_account": null, "handles_tenant_data": false},
+    {"name": "secrets", "enabled": false, "mode": "workload", "exposure": "none", "replicas": 0, "image": null, "service_account": null, "handles_tenant_data": false},
+    {"name": "telemetry", "enabled": false, "mode": "workload", "exposure": "none", "replicas": 0, "image": null, "service_account": null, "handles_tenant_data": false}
+  ],
+  "network_flows": [
+    {"source": "web", "destination": "api", "ports": [8000], "purpose": "Local browser API calls"},
+    {"source": "api", "destination": "postgresql", "ports": [5432], "purpose": "Control-plane metadata persistence"},
+    {"source": "api", "destination": "object_storage", "ports": [8333], "purpose": "Immutable artifact publication"},
+    {"source": "orchestrator", "destination": "postgresql", "ports": [5432], "purpose": "Orchestration run-state persistence"},
+    {"source": "orchestrator", "destination": "object_storage", "ports": [8333], "purpose": "Pipeline artifact access"},
+    {"source": "orchestrator", "destination": "model_tracking", "ports": [5000], "purpose": "Experiment and model logging"},
+    {"source": "model_tracking", "destination": "postgresql", "ports": [5432], "purpose": "Experiment metadata persistence"},
+    {"source": "model_tracking", "destination": "object_storage", "ports": [8333], "purpose": "Experiment artifact storage"}
+  ],
+  "external_egress": [],
+  "release": {
+    "release_eligible": false,
+    "open_decisions": ["local_environment_is_never_release_eligible"]
+  }
+}

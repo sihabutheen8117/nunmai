@@ -1,0 +1,273 @@
+{
+  "$defs": {
+    "BenchmarkColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "logical_type": {
+          "enum": [
+            "boolean",
+            "integer",
+            "number",
+            "string",
+            "date"
+          ],
+          "title": "Logical Type",
+          "type": "string"
+        },
+        "availability": {
+          "$ref": "#/$defs/ColumnAvailability"
+        },
+        "role": {
+          "enum": [
+            "entity",
+            "as_of",
+            "feature",
+            "target",
+            "leakage_trap"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "logical_type",
+        "availability",
+        "role"
+      ],
+      "title": "BenchmarkColumn",
+      "type": "object"
+    },
+    "BenchmarkPartition": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "train",
+            "holdout",
+            "drift"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "row_count": {
+          "maximum": 1000000,
+          "minimum": 100,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "seed_offset": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Seed Offset",
+          "type": "integer"
+        },
+        "expected_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "row_count",
+        "seed_offset",
+        "expected_sha256"
+      ],
+      "title": "BenchmarkPartition",
+      "type": "object"
+    },
+    "BenchmarkThresholds": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum_leakage_recall": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Minimum Leakage Recall",
+          "type": "number"
+        },
+        "minimum_reference_auc": {
+          "maximum": 1,
+          "minimum": 0.5,
+          "title": "Minimum Reference Auc",
+          "type": "number"
+        },
+        "minimum_auc_improvement_over_random": {
+          "maximum": 0.5,
+          "minimum": 0,
+          "title": "Minimum Auc Improvement Over Random",
+          "type": "number"
+        },
+        "minimum_detected_drift_fields": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Minimum Detected Drift Fields",
+          "type": "integer"
+        },
+        "maximum_scoring_ms_per_1000_rows": {
+          "exclusiveMinimum": 0,
+          "maximum": 60000,
+          "title": "Maximum Scoring Ms Per 1000 Rows",
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum_leakage_recall",
+        "minimum_reference_auc",
+        "minimum_auc_improvement_over_random",
+        "minimum_detected_drift_fields",
+        "maximum_scoring_ms_per_1000_rows"
+      ],
+      "title": "BenchmarkThresholds",
+      "type": "object"
+    },
+    "ColumnAvailability": {
+      "enum": [
+        "at_prediction",
+        "post_outcome"
+      ],
+      "title": "ColumnAvailability",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "benchmark_id": {
+      "pattern": "^bmk_[0-9a-f-]{36}$",
+      "title": "Benchmark Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 3,
+      "title": "Name",
+      "type": "string"
+    },
+    "generator_version": {
+      "const": "churn-synthetic-v1",
+      "title": "Generator Version",
+      "type": "string"
+    },
+    "task": {
+      "const": "binary_classification",
+      "title": "Task",
+      "type": "string"
+    },
+    "seed": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "objective": {
+      "maxLength": 500,
+      "minLength": 20,
+      "title": "Objective",
+      "type": "string"
+    },
+    "entity_column": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Entity Column",
+      "type": "string"
+    },
+    "as_of_column": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "As Of Column",
+      "type": "string"
+    },
+    "target_column": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Target Column",
+      "type": "string"
+    },
+    "label_horizon_days": {
+      "maximum": 3650,
+      "minimum": 1,
+      "title": "Label Horizon Days",
+      "type": "integer"
+    },
+    "columns": {
+      "items": {
+        "$ref": "#/$defs/BenchmarkColumn"
+      },
+      "maxItems": 100,
+      "minItems": 5,
+      "title": "Columns",
+      "type": "array"
+    },
+    "safe_feature_columns": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 80,
+      "minItems": 1,
+      "title": "Safe Feature Columns",
+      "type": "array"
+    },
+    "expected_leakage_columns": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Expected Leakage Columns",
+      "type": "array"
+    },
+    "expected_drift_columns": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Expected Drift Columns",
+      "type": "array"
+    },
+    "partitions": {
+      "items": {
+        "$ref": "#/$defs/BenchmarkPartition"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Partitions",
+      "type": "array"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/BenchmarkThresholds"
+    }
+  },
+  "required": [
+    "benchmark_id",
+    "name",
+    "generator_version",
+    "task",
+    "seed",
+    "objective",
+    "entity_column",
+    "as_of_column",
+    "target_column",
+    "label_horizon_days",
+    "columns",
+    "safe_feature_columns",
+    "expected_leakage_columns",
+    "expected_drift_columns",
+    "partitions",
+    "thresholds"
+  ],
+  "title": "BenchmarkDefinition",
+  "type": "object"
+}

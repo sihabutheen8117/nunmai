@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "ExtractionMode": {
+      "enum": [
+        "full",
+        "incremental"
+      ],
+      "title": "ExtractionMode",
+      "type": "string"
+    },
+    "FileAssetLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "file",
+          "default": "file",
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_uri": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Object Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_uri"
+      ],
+      "title": "FileAssetLocator",
+      "type": "object"
+    },
+    "PostgreSQLTableLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "postgresql_table",
+          "default": "postgresql_table",
+          "title": "Kind",
+          "type": "string"
+        },
+        "schema_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Schema Name",
+          "type": "string"
+        },
+        "table_name": {
+          "maxLength": 63,
+          "minLength": 1,
+          "title": "Table Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_name",
+        "table_name"
+      ],
+      "title": "PostgreSQLTableLocator",
+      "type": "object"
+    },
+    "SnapshotPlanAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^ast_[0-9a-f-]{36}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "locator": {
+          "discriminator": {
+            "mapping": {
+              "file": "#/$defs/FileAssetLocator",
+              "postgresql_table": "#/$defs/PostgreSQLTableLocator"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FileAssetLocator"
+            },
+            {
+              "$ref": "#/$defs/PostgreSQLTableLocator"
+            }
+          ],
+          "title": "Locator"
+        },
+        "extraction_mode": {
+          "$ref": "#/$defs/ExtractionMode"
+        },
+        "watermark_column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Watermark Column"
+        },
+        "lower_bound_exclusive": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Bound Exclusive"
+        },
+        "output_prefix": {
+          "title": "Output Prefix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "locator",
+        "extraction_mode",
+        "output_prefix"
+      ],
+      "title": "SnapshotPlanAsset",
+      "type": "object"
+    },
+    "SourceKind": {
+      "enum": [
+        "file",
+        "postgresql"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "pattern": "^dsv_[0-9a-f-]{36}$",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^run_[0-9a-f-]{36}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "organization_id": {
+      "pattern": "^org_[0-9a-f-]{36}$",
+      "title": "Organization Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^prj_[0-9a-f-]{36}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^src_[0-9a-f-]{36}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_kind": {
+      "$ref": "#/$defs/SourceKind"
+    },
+    "request_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Fingerprint",
+      "type": "string"
+    },
+    "manifest_uri": {
+      "title": "Manifest Uri",
+      "type": "string"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/SnapshotPlanAsset"
+      },
+      "minItems": 1,
+      "title": "Assets",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataset_version_id",
+    "run_id",
+    "organization_id",
+    "project_id",
+    "source_id",
+    "source_kind",
+    "request_fingerprint",
+    "manifest_uri",
+    "assets"
+  ],
+  "title": "SnapshotPlan",
+  "type": "object"
+}

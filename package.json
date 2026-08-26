@@ -1,0 +1,20 @@
+{
+  "name": "nunmai-platform",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/typescript/*"
+  ],
+  "scripts": {
+    "build:web": "npm --workspace @nunmai/web run build",
+    "contracts:types": "openapi-typescript contracts/openapi/nunmai-control-plane-v1.json -o packages/typescript/api-client/src/schema.d.ts",
+    "dev:web": "npm --workspace @nunmai/web run dev",
+    "typecheck:contracts": "npm --workspace @nunmai/api-contracts run typecheck",
+    "typecheck:web": "npm --workspace @nunmai/web run typecheck"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}
