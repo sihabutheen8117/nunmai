@@ -39,13 +39,13 @@ The 2026-08-26 backend/release/retention checkpoint passes:
 - Python compilation, topology, data-safety, benchmark, supply-chain, all three worker integrity gates, and the BentoML packager release validator;
 - both TypeScript checks and the optimized Next.js 16.3.2 build.
 
-The seven-service Compose stack passes all four opt-in integrations live. The authoritative worker revision is `2e90b7e91befbf1f5d4bef7d2bf890414e2ed6c8`; authenticated Git SSH/REST work. CI run `32950082804` passes Python, web, AutoGluon, and both remaining workers' build/acceptance paths, then fails only on 36 unfixed Debian findings (31 HIGH, 5 CRITICAL); Python findings are zero without suppressions. The release decision packet shows official Python/Trixie still leaves 16 unfixed findings with three critical, while Google distroless leaves 16 unfixed HIGH findings and changes Python 3.13.15 to 3.13.5. No simple base swap passes the gate. Five license reviews and a named release owner remain unresolved. No release workflow has run; eligibility stays false. Browser QA remains final-phase work.
+The seven-service Compose stack passes all four opt-in integrations live. The authoritative worker revision is `2e90b7e91befbf1f5d4bef7d2bf890414e2ed6c8`; authenticated Git SSH/REST work. CI run `32950082804` passes Python, web, AutoGluon, and both remaining workers' build/acceptance paths, then fails only on 36 unfixed Debian findings (31 HIGH, 5 CRITICAL); Python findings are zero without suppressions. The release decision packet shows official Python/Trixie still leaves 16 unfixed findings with three critical, while Google distroless leaves 16 unfixed HIGH findings and changes Python 3.13.15 to 3.13.5. No simple base swap passes the gate. Sihabutheen Haq is the named project maintainer and release owner; the security path and five license reviews remain unresolved. No release workflow has run; eligibility stays false. Browser QA remains final-phase work.
 
 Retention is closed through checksum-current migrations 0020/0021, forced RLS, guarded live deletion, regenerated contracts, refreshed worker fingerprints, full regression, and product documentation. It is orphan cleanup, not legal retention or production scheduling.
 
 ## Next work, in priority order
 
-1. Complete `docs/product/RELEASE_GATE_DECISION_PACKET.md`: assign the release owner, select the governed security path, and decide the five license groups; only then dispatch/review the four release workflows without changing eligibility before approval.
+1. Complete `docs/product/RELEASE_GATE_DECISION_PACKET.md`: select the governed security path and decide the five license groups; only then dispatch/review the four release workflows without changing eligibility before approval.
 2. Continue champion/promotion policy, deployment/canary/rollback, production identity/OPA, staging evidence, and serving SLO validation.
 3. Complete the guided customer journey and perform browser QA only in the final phase.
 
@@ -54,7 +54,7 @@ Retention is closed through checksum-current migrations 0020/0021, forced RLS, g
 - Select the first design-partner objective and representative dataset.
 - Confirm deployment model, region/residency, compliance expectations, approver ownership, and team availability.
 - Define representative payload, concurrency, model/hardware, latency target, and materiality threshold.
-- Resolve pending legal reviews and release-owner approvals.
+- Resolve the pending security decision and legal reviews under the named release owner's coordination.
 - Preserve the golden-slice gate; broad connectors, Ray, streaming, and optional infrastructure remain deferred unless an acceptance test requires them.
 - The architecture diagram's lifecycle arrows and phase naming remain known documentation corrections when that source is next revised.
 

@@ -1,12 +1,12 @@
 # Release Gate Decision Packet
 
-Status: awaiting named release owner, security decision, and legal review
+Status: release owner assigned; awaiting security decision and legal review
 
 Date: 2026-08-26 (Asia/Calcutta)
 
 ## Decision requested
 
-Assign one accountable release owner and record decisions for:
+The accountable release owner is assigned. Record the remaining decisions for:
 
 1. the 36 unfixed Debian HIGH/CRITICAL occurrences in the current worker images;
 2. the five grouped, release-blocking license reviews representing 17 locked
@@ -127,11 +127,14 @@ remains required even after these source-lock decisions.
 
 ## Required owner record
 
+Release owner declared by the project maintainer on 2026-08-26:
+`Sihabutheen Haq - Project maintainer and release owner`.
+
 Copy this block into the authoritative approval store selected by the project:
 
 ```text
-release_owner_name:
-release_owner_role_and_authority:
+release_owner_name: Sihabutheen Haq
+release_owner_role_and_authority: Project maintainer and release owner
 security_reviewer_name:
 legal_reviewer_name:
 authoritative_record_url_or_id:

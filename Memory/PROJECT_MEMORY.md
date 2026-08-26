@@ -675,3 +675,7 @@ Add a separate candidate-acceptance boundary for a retrained challenger that pas
 - Added a named-owner security/legal decision packet and normalized base-image comparison. Trivy 0.70.0 with `ignore-unfixed=false` finds 16 unfixed occurrences after remediable findings are removed from official Python/Trixie; Google distroless removes critical findings but still has 16 unfixed HIGH occurrences and changes the interpreter to Python 3.13.5.
 - Scoped the five license-review groups to 17 locked entries and distinguished Python worker/package inputs from npm/web-lock decisions without treating scope as approval. No exception, workflow dispatch, image publication, or eligibility change was made.
 - Verification: comparison JSON parses with consistent counts; four release validators, the deterministic 123-dependency supply-chain check, and 11 focused worker/release tests pass. Next: a named release owner, security path, and legal decisions must be recorded before dispatch.
+
+### 2026-08-26 - Release owner assigned
+
+- Recorded Sihabutheen Haq as project maintainer and accountable release owner in the release gate decision packet and current state. Security review, five grouped license decisions, dispatch authority, and release eligibility remain pending; no workflow was dispatched and no gate was weakened. Next: select security path A, B, or C and name the legal reviewer.
