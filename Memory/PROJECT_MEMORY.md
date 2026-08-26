@@ -663,3 +663,9 @@ Add a separate candidate-acceptance boundary for a retrained challenger that pas
 - Pushed `84cd1b004140c8b0b94c79356cdd38ecc338fecc`; CI run `32948880290` proves Python, web, AutoGluon, and both remaining workers' build/isolated acceptance paths, with batch/Evidently failing only Trivy.
 - Trivy reports 36 unfixed Debian HIGH/CRITICAL findings and four Python findings from pip/setuptools vendored code. The local follow-up removes pip, setuptools, and wheel from final worker runtimes, retains patched `msgpack==1.2.1`, and refreshes locks, manifests, validators, and tests without suppressing findings or changing eligibility.
 - Verification: four release validators, the 123-dependency supply-chain check, and all 219 tests pass locally with four expected integration skips. Next: push and inspect Linux CI; unfixed-CVE policy, five legal reviews, and a named release owner remain required before release dispatch.
+
+### 2026-08-26 - Runtime hardening verified in Linux CI; release decisions remain
+
+- Pushed `2e90b7e91befbf1f5d4bef7d2bf890414e2ed6c8`. CI run `32950082804` passes Python, web, AutoGluon, and both remaining workers' image build plus network-disabled acceptance paths.
+- Batch and Evidently fail only the unchanged Trivy OS gate: each has 36 Debian findings (31 HIGH, 5 CRITICAL) without fixed versions and zero Python findings after pip/setuptools/wheel removal. No ignore rule, tag, image publication, or eligibility change was made.
+- Next: name the release owner and record explicit unfixed-CVE and five pending license decisions before dispatching any of the four release workflows.

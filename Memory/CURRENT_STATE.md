@@ -39,13 +39,13 @@ The 2026-08-26 backend/release/retention checkpoint passes:
 - Python compilation, topology, data-safety, benchmark, supply-chain, all three worker integrity gates, and the BentoML packager release validator;
 - both TypeScript checks and the optimized Next.js 16.3.2 build.
 
-The seven-service Compose stack passes all four opt-in integrations live. GitHub `main` is at `84cd1b004140c8b0b94c79356cdd38ecc338fecc`; authenticated Git SSH/REST work. CI run `32948880290` passes Python, web, and AutoGluon; batch/Evidently pass build and isolated acceptance but fail on 36 unfixed Debian findings plus four Python findings originating in runtime build tooling. The next local patch removes pip/setuptools/wheel from final workers, keeps patched runtime `msgpack`, and passes all validators and 219 tests; it awaits push/Linux CI. Unfixed-CVE policy, five license reviews, and a named release owner remain unresolved. No release workflow has run; eligibility stays false. Browser QA remains final-phase work.
+The seven-service Compose stack passes all four opt-in integrations live. GitHub `main` is at `2e90b7e91befbf1f5d4bef7d2bf890414e2ed6c8`; authenticated Git SSH/REST work. CI run `32950082804` passes Python, web, and AutoGluon; batch/Evidently build and pass isolated acceptance, then fail only on 36 Debian findings (31 HIGH, 5 CRITICAL) without fixed versions. Removing pip/setuptools/wheel cleared every Python finding without suppressions. All local validators and 219 tests pass. Unfixed-CVE policy, five license reviews, and a named release owner remain unresolved. No release workflow has run; eligibility stays false. Browser QA remains final-phase work.
 
 Retention is closed through checksum-current migrations 0020/0021, forced RLS, guarded live deletion, regenerated contracts, refreshed worker fingerprints, full regression, and product documentation. It is orphan cleanup, not legal retention or production scheduling.
 
 ## Next work, in priority order
 
-1. Push the build-tool-free worker patch, review Linux CI, decide the unfixed-CVE and license gates with named owners, then dispatch/review all four release workflows without changing eligibility before approval.
+1. Assign the release owner and decide the unfixed-CVE and five license gates; only then dispatch/review all four release workflows without changing eligibility before approval.
 2. Continue champion/promotion policy, deployment/canary/rollback, production identity/OPA, staging evidence, and serving SLO validation.
 3. Complete the guided customer journey and perform browser QA only in the final phase.
 

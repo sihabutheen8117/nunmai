@@ -129,19 +129,17 @@ run after any source, lock, workflow, or policy change.
 
 ## Current checkpoint
 
-GitHub `main` reached commit `84cd1b004140c8b0b94c79356cdd38ecc338fecc`.
-CI run `32948880290` passed Python, web, and AutoGluon. Batch and Evidently built
-and passed network-disabled acceptance, then failed only the vulnerability gate:
-36 Debian HIGH/CRITICAL findings have no fixed version, while four Python
-findings came from build tooling left in the runtime image. Trivy identified the
-old `msgpack`/`setuptools` records from pip's embedded vendored-dependency SBOM;
-the other two came from setuptools' vendored packages. The next local
-remediation removes pip, setuptools, and wheel from every final worker runtime,
-keeps the patched runtime `msgpack`, and passes all validators plus the full
-suite. It still needs authoritative Linux CI. The unfixed Debian findings require
-an explicit product/engineering policy decision; the tracked LGPL/CC-BY reviews
-and named release owner also remain open. No release workflow has run and every
-runtime manifest remains `eligible: false`.
+GitHub `main` reached commit `2e90b7e91befbf1f5d4bef7d2bf890414e2ed6c8`.
+CI run `32950082804` passed Python, web, and AutoGluon. Batch and Evidently both
+built and passed network-disabled acceptance, then failed only the vulnerability
+gate. Removing pip, setuptools, and wheel from the final worker runtimes cleared
+all four Python findings without an ignore rule: both reports contain zero
+language-package vulnerabilities and exactly 36 Debian findings (31 HIGH and 5
+CRITICAL) with no available fixed version. The code-remediable worker failures
+are therefore closed. The remaining Debian findings require an explicit
+product/engineering policy decision; the tracked LGPL/CC-BY reviews and named
+release owner also remain open. No release workflow has run and every runtime
+manifest remains `eligible: false`.
 
 Official operational references:
 
