@@ -81,7 +81,7 @@ jobs:
           nunmai-autogluon-worker:ci
           | tee autogluon-acceptance.jsonl
       - name: Preserve live acceptance evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: autogluon-worker-acceptance
           path: autogluon-acceptance.jsonl
@@ -130,7 +130,7 @@ jobs:
           skip-setup-trivy: "true"
       - name: Preserve batch-scoring runtime and supply-chain evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: batch-scoring-worker-acceptance
           path: |
@@ -180,7 +180,7 @@ jobs:
           skip-setup-trivy: "true"
       - name: Preserve live acceptance and supply-chain evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: evidently-worker-acceptance
           path: |
